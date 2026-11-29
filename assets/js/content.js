@@ -173,7 +173,7 @@
   }
 
   async function getPublications() {
-    const data = await loadJson('assets/data/publications.json?v=20261128-interactive-omni-project');
+    const data = await loadJson('assets/data/publications.json?v=20261128-omni-short-buttons');
     return (data.publications || []).map(withAuthorContributions);
   }
 
