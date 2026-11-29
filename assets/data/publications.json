@@ -91,7 +91,7 @@
       "cover": "assets/images/publications/interactive-omni.webp",
       "doi": "10.20944/preprints202610.1649.v1",
       "links": {
-        "website": "",
+        "website": "https://plan-lab.github.io/projects/interactive-omni/",
         "paper": "https://www.preprints.org/frontend/manuscript/75542a83fb8c51b6870728e005f7ec01/download_pub",
         "code": "https://github.com/ShenYifanS/Awesome-Interactive-Omni",
         "video": "",
