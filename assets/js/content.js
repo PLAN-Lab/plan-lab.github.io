@@ -173,7 +173,7 @@
   }
 
   async function getPublications() {
-    const data = await loadJson('assets/data/publications.json?v=20261023-omni-highlight');
+    const data = await loadJson('assets/data/publications.json?v=20261128-interactive-omni-project');
     return (data.publications || []).map(withAuthorContributions);
   }
 
