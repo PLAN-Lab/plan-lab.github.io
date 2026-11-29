@@ -281,11 +281,12 @@
     }
     if (projectUrl) {
       links.appendChild(makeLinkButton(projectUrl, 'Project', 'btn btn-primary', 'fa-solid fa-link'));
-    } else {
-      if (codeUrl) {
-        const codeClass = pub.highlightCode ? 'btn btn-outline btn-resource-highlight' : 'btn btn-outline';
-        links.appendChild(makeLinkButton(codeUrl, pub.codeLabel || 'Code', codeClass, 'fab fa-github'));
-      }
+    }
+    if (codeUrl && (!projectUrl || pub.highlightCode)) {
+      const codeClass = pub.highlightCode ? 'btn btn-outline btn-resource-highlight' : 'btn btn-outline';
+      links.appendChild(makeLinkButton(codeUrl, pub.codeLabel || 'Code', codeClass, 'fab fa-github'));
+    }
+    if (!projectUrl) {
       if (videoUrl) {
         links.appendChild(makeLinkButton(videoUrl, 'Video', 'btn btn-outline', 'fa-solid fa-video'));
       }
