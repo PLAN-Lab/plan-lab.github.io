@@ -38,7 +38,7 @@ This folder is a standalone static site. Team members, publications, and news ar
 - To link a news item to a filtered publications view instead, use `"link": "publications.html?q=ECCV 2026"` (the publications search supports `?q=` prefill).
 
 ### Adding a publication
-- Edit `assets/data/publications.json` and add images under `assets/images/publications/`.
+- Edit `assets/data/publications.json` and add images under `assets/images/publications/`. GitHub Pages builds the full bibliography into `/publications.html` from this file on each deployment. The standalone HTML also supports a local JavaScript preview.
 ```
     {
       "id": "2025-LastName-paper-title-2-3-words",
