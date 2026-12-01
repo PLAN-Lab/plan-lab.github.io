@@ -1,6 +1,4 @@
 (function () {
-  const BATCH_SIZE = 5;
-
   function normalizeSearchText(text) {
     let s = String(text || '').toLowerCase();
     if (typeof s.normalize === 'function') {
@@ -172,21 +170,7 @@
     const card = document.createElement('article');
     card.className = 'pub-card';
     card.id = `pub-${pub.id}`;
-    card.dataset.search = [
-      pub.title,
-      pub.projectName,
-      (pub.authors || []).join(' '),
-      pub.venue,
-      pub.venueAbbr,
-      pub.year,
-      pub.doi,
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-    if (pub.searchIndex) {
-      card.dataset.search = pub.searchIndex;
-    }
+    card.dataset.search = buildSearchIndex(pub);
 
     const imgWrap = document.createElement('div');
     imgWrap.className = 'pub-img-container';
@@ -256,11 +240,6 @@
       const imgLink = document.createElement('a');
       imgLink.href = primaryUrl;
       imgLink.setAttribute('aria-label', `Open ${pub.projectName || pub.title || 'publication'}`);
-      imgLink.style.display = 'block';
-      imgLink.style.width = '100%';
-      imgLink.style.height = '100%';
-      imgLink.style.color = 'inherit';
-      imgLink.style.textDecoration = 'none';
       while (imgWrap.firstChild) {
         imgLink.appendChild(imgWrap.firstChild);
       }
@@ -269,8 +248,6 @@
       const titleLink = document.createElement('a');
       titleLink.href = primaryUrl;
       titleLink.setAttribute('aria-label', `Open ${pub.projectName || pub.title || 'publication'}`);
-      titleLink.style.color = 'inherit';
-      titleLink.style.textDecoration = 'none';
       titleLink.textContent = title.textContent;
       title.textContent = '';
       title.appendChild(titleLink);
@@ -306,18 +283,11 @@
     return card;
   }
 
-  function getTargetPubIdFromHash() {
-    const raw = String(window.location.hash || '').replace(/^#/, '').trim();
-    if (!raw) return '';
-    if (raw.startsWith('pub-')) return raw.slice(4);
-    return '';
-  }
-
   function scrollToHashTarget() {
     const raw = String(window.location.hash || '').replace(/^#/, '').trim();
-    if (!raw) return;
+    if (!raw.startsWith('pub-')) return;
     const el = document.getElementById(raw);
-    if (!el) return;
+    if (!el || el.hidden) return;
     requestAnimationFrame(() => {
       try {
         el.scrollIntoView({ block: 'start' });
@@ -328,18 +298,60 @@
   }
 
   async function init() {
-    if (!window.PLANContent) return;
-
     const pubList = document.getElementById('pubList');
-    if (!pubList) return;
     const searchInput = document.getElementById('searchInput');
     const noResultsMsg = document.getElementById('noResults');
+    if (!pubList || !searchInput || !noResultsMsg) return;
 
-    pubList.innerHTML = '<div style="padding:10px; color:rgba(255,255,255,0.7)">Loading publications…</div>';
+    const searchWrapper = searchInput.closest('.search-wrapper');
+    let cards = Array.from(pubList.querySelectorAll('.pub-card'));
+    const published = cards.map((card) => {
+      const pub = JSON.parse(card.dataset.publication);
+      card.dataset.search = buildSearchIndex(pub);
+      return pub;
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const author = params.get('author');
+    let deepLinkGroups = null;
+    if (author) {
+      searchInput.value = author;
+      deepLinkGroups = buildAuthorGroups(author, params.get('alias'));
+    } else if (!searchInput.value) {
+      searchInput.value = params.get('q') || '';
+    }
+
+    function setStatus(message) {
+      noResultsMsg.textContent = message;
+      noResultsMsg.hidden = !message;
+    }
+
+    function applySearch() {
+      const groups = deepLinkGroups || parseSearchGroups(searchInput.value);
+      let matches = 0;
+      for (const card of cards) {
+        card.hidden = !groupsMatch(card.dataset.search, groups);
+        if (!card.hidden) matches++;
+      }
+      setStatus(groups.length && !matches ? 'No publications found matching your search.' : '');
+    }
+
+    searchInput.addEventListener('input', () => {
+      deepLinkGroups = null;
+      applySearch();
+    });
+
+    if (cards.length) {
+      applySearch();
+      searchWrapper.hidden = false;
+    }
+    if (!window.PLANContent) return;
 
     try {
       const [pubsRaw, teamRaw] = await Promise.all([
-        window.PLANContent.getPublications(),
+        published.length
+          ? published.map(window.PLANContent.withAuthorContributions)
+          : window.PLANContent.getPublications(),
         window.PLANContent.getTeam(),
       ]);
       const pubs = pubsRaw.slice().sort(byDateDesc);
@@ -369,121 +381,15 @@
           });
       });
 
-      const allPubs = pubs.map((p) => {
-        const searchIndex = buildSearchIndex(p);
-        return Object.assign({}, p, { searchIndex });
-      });
-
-      const sentinel = document.createElement('div');
-      sentinel.className = 'pub-sentinel';
-      sentinel.style.height = '1px';
-      sentinel.style.width = '100%';
-
-      const insertCards = (items) => {
-        if (!items.length) return;
-        const frag = document.createDocumentFragment();
-        items.forEach((p) => frag.appendChild(renderPublicationCard(p)));
-        pubList.insertBefore(frag, sentinel);
-      };
-
-      let filteredPubs = allPubs.slice();
-      let renderedCount = 0;
-      let isLoading = false;
-      let observer = null;
-      let deepLinkGroups = null;
-
-      const renderNextBatch = () => {
-        if (isLoading) return;
-        if (renderedCount >= filteredPubs.length) return;
-        isLoading = true;
-        const next = filteredPubs.slice(renderedCount, renderedCount + BATCH_SIZE);
-        renderedCount += next.length;
-        insertCards(next);
-        isLoading = false;
-      };
-
-      const resetList = () => {
-        pubList.innerHTML = '';
-        pubList.appendChild(sentinel);
-        renderedCount = 0;
-      };
-
-      const updateNoResults = () => {
-        if (!noResultsMsg) return;
-        noResultsMsg.style.display = filteredPubs.length ? 'none' : 'block';
-      };
-
-      const ensureHashTargetVisible = () => {
-        const targetPubId = getTargetPubIdFromHash();
-        if (!targetPubId) return 0;
-        const idx = filteredPubs.findIndex((p) => p && p.id === targetPubId);
-        if (idx >= 0) return idx + 1;
-        return 0;
-      };
-
-      const runSearch = (term) => {
-        const groups = deepLinkGroups || parseSearchGroups(term);
-        if (!groups.length) {
-          filteredPubs = allPubs.slice();
-        } else {
-          filteredPubs = allPubs.filter((p) => groupsMatch(p.searchIndex, groups));
-        }
-      };
-
-      const applySearch = (term) => {
-        runSearch(term);
-        resetList();
-        updateNoResults();
-        const requiredCount = ensureHashTargetVisible();
-        const initialCount = Math.max(BATCH_SIZE, requiredCount);
-        if (filteredPubs.length) {
-          const seed = filteredPubs.slice(0, initialCount);
-          renderedCount = seed.length;
-          insertCards(seed);
-        }
-        if (requiredCount) scrollToHashTarget();
-      };
-
-      pubList.innerHTML = '';
-      pubList.appendChild(sentinel);
-
-      if ('IntersectionObserver' in window) {
-        observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) renderNextBatch();
-          });
-        });
-        observer.observe(sentinel);
-      }
-
-      if (searchInput) {
-        const params = new URLSearchParams(window.location.search);
-        const author = params.get('author');
-        const alias = params.get('alias');
-        const q = params.get('q');
-        if (author) {
-          searchInput.value = author;
-          deepLinkGroups = buildAuthorGroups(author, alias);
-        } else if (q && !searchInput.value) {
-          searchInput.value = q;
-        }
-
-        searchInput.addEventListener('input', () => {
-          deepLinkGroups = null;
-          applySearch(searchInput.value);
-        });
-      }
-
-      applySearch(searchInput ? searchInput.value : '');
-
-      if (!observer) {
-        while (renderedCount < filteredPubs.length) {
-          renderNextBatch();
-        }
-      }
+      // Keep the build-time bibliography visible until the enhanced cards are ready.
+      cards = pubs.map(renderPublicationCard);
+      pubList.replaceChildren(...cards);
+      searchWrapper.hidden = cards.length === 0;
+      applySearch();
+      scrollToHashTarget();
     } catch (e) {
       console.error(e);
-      pubList.innerHTML = '<div style="padding:10px; color:#FF5F05">Could not load publications.</div>';
+      if (!cards.length) setStatus('Could not load publications.');
     }
   }
 

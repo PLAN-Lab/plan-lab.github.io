@@ -32,7 +32,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="fetch" href="assets/data/publications.json" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
@@ -40,11 +39,11 @@
     
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"></noscript>
-    <link rel="stylesheet" href="assets/css/style.css?v=20261023-omni-highlight">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261201-publications">
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
     <script src="assets/js/content.js?v=20261128-omni-short-buttons" defer></script>
-    <script src="assets/js/page-publications-content.js?v=20261128-interactive-omni-project" defer></script>
+    <script src="assets/js/page-publications-content.js?v=20261201-publications" defer></script>
 </head>
 <body class="page-publications">
 
@@ -97,18 +96,17 @@
         <h1>Publications</h1>
     </header>
 
-    <div class="search-wrapper">
-        <input type="text" id="searchInput" class="search-bar" placeholder="Search publications...">
+    <div class="search-wrapper" hidden>
+        <input type="text" id="searchInput" class="search-bar" aria-label="Search publications" placeholder="Search publications...">
         <div class="search-icon">🔍</div>
     </div>
 
     <div class="container">
         
-        <div id="noResults" class="no-results">
-            No publications found matching your search.
-        </div>
+        <div id="noResults" class="no-results" role="status" hidden></div>
 
         <div class="pub-list" id="pubList">
+            <!-- Publication cards -->
         </div>
     </div>
 

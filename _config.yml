@@ -1,0 +1,6 @@
+# Use the existing public JSON files as Jekyll data as well.
+data_dir: assets/data
+
+# The Pages template emits this standalone page at its original URL.
+exclude:
+  - publications.html

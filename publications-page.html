@@ -1,0 +1,55 @@
+---
+layout: null
+permalink: /publications.html
+---
+{%- comment -%}
+  Reuse the standalone page so a plain HTTP server can still preview the site.
+  Only the bibliography slot is filled by the GitHub Pages build.
+{%- endcomment -%}
+{%- capture shell -%}{% include_relative publications.html %}{%- endcapture -%}
+{%- assign shell_parts = shell | split: '<!-- Publication cards -->' -%}
+{{ shell_parts.first }}
+{%- assign by_date = site.data.publications.publications | sort: 'date' | reverse -%}
+{%- assign pinned = by_date | where: 'pinned', true | sort: 'pinnedOrder', 'first' -%}
+{%- assign unpinned = by_date | where_exp: 'pub', 'pub.pinned != true' -%}
+{%- assign publications = pinned | concat: unpinned -%}
+{% for pub in publications %}
+  {%- assign paper = pub.links.paper | strip -%}
+  {%- if paper == '' and pub.doi and pub.doi != '' -%}
+    {%- assign paper = pub.doi | strip -%}
+    {%- unless paper contains '://' -%}{%- assign paper = paper | prepend: 'https://doi.org/' -%}{%- endunless -%}
+  {%- endif -%}
+  {%- assign project = pub.links.website | strip -%}
+  {%- assign primary = project | default: paper -%}
+  {%- assign title = pub.title | default: pub.projectName | default: 'Untitled' -%}
+  {%- assign year = pub.year | append: '' -%}
+  {%- assign venue = pub.venueAbbr | default: pub.venue | strip -%}
+  <article class="pub-card" id="pub-{{ pub.id | escape }}" data-publication="{{ pub | jsonify | escape }}">
+    <div class="pub-img-container">
+      {% if pub.cover and pub.cover != '' %}
+        {% if primary != '' %}<a href="{{ primary | escape }}" aria-label="Open {{ title | escape }}">{% endif %}
+        <img class="pub-img" src="{{ pub.cover | escape }}" alt="{{ pub.coverAlt | default: pub.projectName | default: title | escape }}" loading="lazy" decoding="async">
+        {% if primary != '' %}</a>{% endif %}
+      {% endif %}
+    </div>
+    <div class="pub-content">
+      <div class="pub-venue">{{ venue | escape }}{% unless venue contains year %} {{ year | escape }}{% endunless %}</div>
+      <h2 class="pub-title">{% if primary != '' %}<a href="{{ primary | escape }}">{{ title | escape }}</a>{% else %}{{ title | escape }}{% endif %}</h2>
+      <p class="pub-authors">{{ pub.authors | join: ', ' | escape }}</p>
+      <div class="pub-links">
+        {% if paper != '' %}<a class="btn btn-outline" href="{{ paper | escape }}">Paper</a>{% endif %}
+        {% if project != '' %}<a class="btn btn-primary" href="{{ project | escape }}">Project</a>{% endif %}
+        {% if pub.links.code and pub.links.code != '' %}
+          {% if project == '' or pub.highlightCode %}
+            <a class="btn btn-outline{% if pub.highlightCode %} btn-resource-highlight{% endif %}" href="{{ pub.links.code | escape }}">{{ pub.codeLabel | default: 'Code' | escape }}</a>
+          {% endif %}
+        {% endif %}
+        {% if project == '' %}
+          {% if pub.links.video and pub.links.video != '' %}<a class="btn btn-outline" href="{{ pub.links.video | escape }}">Video</a>{% endif %}
+          {% if pub.links.data and pub.links.data != '' %}<a class="btn btn-outline" href="{{ pub.links.data | escape }}">Data</a>{% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </article>
+{% endfor %}
+{{ shell_parts.last }}
