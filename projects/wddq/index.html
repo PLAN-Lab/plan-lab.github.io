@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-48J3PYKGQ6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-48J3PYKGQ6');
+    </script>
+
+    <meta charset="utf-8">
+    <script>document.documentElement.classList.add('wddq-js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="WDDQ (World Diffusion Done Quick): a recipe for training an expressive video diffusion world model for Minecraft from scratch in under 50 GPU hours on one GH200. It outperforms open-weight Minecraft world models in generation quality and action controllability.">
+
+    <title>WDDQ: Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours | PLAN Lab</title>
+
+    <!-- Open Graph -->
+    <meta property="og:title"
+        content="WDDQ: Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours">
+    <meta property="og:description"
+        content="WDDQ (World Diffusion Done Quick) trains a Minecraft video diffusion world model from scratch in under 50 GPU hours on one GH200, outperforming open-weight Minecraft world models in video quality and action controllability.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://plan-lab.github.io/wddq/">
+    <meta property="og:image" content="https://plan-lab.github.io/projects/wddq/static/images/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/projects.css?v=project-pages-static-v4">
+    <script src="../../assets/js/project-pages.js?v=project-pages-static-v4" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+    <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
+    <script src="../../assets/js/project-interactions.js?v=project-pages-static-v4" defer></script>
+    <link rel="stylesheet" href="./static/css/wddq.css?v=wddq-v33">
+    <script src="./static/js/wddq.js?v=wddq-v15" defer></script>
+
+    <meta name="citation_title"
+        content="Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours">
+    <meta name="citation_author" content="Jerry Xiong">
+    <meta name="citation_author" content="Ying Shen">
+    <meta name="citation_author" content="Ismini Lourentzou">
+    <meta name="citation_publication_date" content="2026">
+</head>
+
+<body class="page-project project-studio studio-wddq" data-project-presentation="static">
+    <div id="canvas-container"></div>
+    <div class="project-bg"></div>
+    <div class="project-grid"></div>
+
+    <nav class="glass-nav">
+        <a href="../../index.html#hero" class="nav-logo">
+            <img src="../../assets/images/logo.svg" alt="PLAN Lab Logo">
+        </a>
+        <div class="nav-menu">
+            <a href="../../publications.html" class="nav-item" aria-label="Publications">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Publications</span>
+            </a>
+            <a href="../../index.html#team" class="nav-item" aria-label="Team">
+                <i class="fa-solid fa-users"></i>
+                <span>Team</span>
+            </a>
+            <a href="../../game.html" class="nav-item" aria-label="PLAN Cubes Game">
+                <i class="fa-solid fa-cube"></i>
+                <span>PLAN Cubes</span>
+            </a>
+            <a href="../../index.html#partners" class="nav-item" aria-label="Partner">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span>Partner</span>
+            </a>
+            <a href="../../index.html#contact" class="nav-item" aria-label="Join">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Join</span>
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ===================== HEADER ===================== -->
+        <section class="hero studio-header">
+            <div class="hero-body">
+                <div class="container is-max-desktop">
+                    <div class="columns is-centered">
+                        <div class="column has-text-centered">
+                            <h1 class="title is-1 publication-title">
+                                <span class="studio-name">World Diffusion Done Quick</span><span
+                                    class="studio-subtitle">Training Expressive
+                                    Video Diffusion World Models from Scratch in Under 50 GPU Hours</span>
+                            </h1>
+
+                            <div class="is-size-5 publication-authors studio-author-list">
+                                <div class="studio-author-row"><span class="author-block studio-author"
+                                        data-affiliations="uiuc"><a href="/team/jerry-xiong">Jerry Xiong</a><sup
+                                            class="studio-affiliation-marker studio-plan-marker"
+                                            title="University of Illinois Urbana-Champaign"
+                                            aria-label="University of Illinois Urbana-Champaign">♦&#xFE0E;</sup>,
+                                    </span><span class="author-block studio-author" data-affiliations="uiuc"><a
+                                            href="/team/ying-shen">Ying Shen</a><sup
+                                            class="studio-affiliation-marker studio-plan-marker"
+                                            title="University of Illinois Urbana-Champaign"
+                                            aria-label="University of Illinois Urbana-Champaign">♦&#xFE0E;</sup>,
+                                    </span><span class="author-block studio-author" data-affiliations="uiuc"><a
+                                            href="/team/ismini-lourentzou">Ismini Lourentzou</a><sup
+                                            class="studio-affiliation-marker studio-plan-marker"
+                                            title="University of Illinois Urbana-Champaign"
+                                            aria-label="University of Illinois Urbana-Champaign">♦&#xFE0E;</sup></span>
+                                </div>
+                            </div>
+                            <div class="is-size-5 publication-authors studio-affiliations"><span
+                                    class="studio-affiliation" data-institution="uiuc"><sup
+                                        class="studio-affiliation-marker studio-plan-marker"
+                                        title="University of Illinois Urbana-Champaign"
+                                        aria-label="University of Illinois Urbana-Champaign">♦&#xFE0E;</sup><span
+                                        class="studio-affiliation-name">University of Illinois
+                                        Urbana-Champaign</span></span></div>
+
+                            <div class="publication-links">
+                                <a class="button is-rounded studio-primary is-dark" data-resource="Paper"
+                                    aria-disabled="true" title="The paper PDF is not available yet."><span class="icon"
+                                        aria-hidden="true"><i
+                                            class="fa-solid fa-file-pdf"></i></span><span>Paper (coming soon)</span></a><a
+                                    class="button is-rounded is-dark" data-resource="arXiv" aria-disabled="true"
+                                    title="The arXiv link is not available yet."><span class="icon"
+                                        aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span><span>arXiv
+                                        (coming
+                                        soon)</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TL;DR ===================== -->
+        <section class="section studio-opening-summary" data-studio-section="tldr" id="studio-tldr"
+            aria-labelledby="studio-tldr-title">
+            <div class="container is-max-desktop">
+                <h2 class="title is-3" id="studio-tldr-title">TL;DR</h2>
+                <div class="content studio-tldr-box">
+                    <p><span>WDDQ (<strong>World Diffusion Done Quick</strong>) is a recipe for training a Minecraft
+                            world model from scratch in under 50 GPU hours on one GH200, that
+                            outperforms open-weight Minecraft world models in terms of video quality
+                            and action controllability without distilling pretrained encoders or
+                            leveraging game-engine state.</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== EXAMPLES: rollout wall ===================== -->
+        <section class="section studio-opening-examples" data-studio-section="examples" aria-label="WDDQ examples">
+            <div class="container">
+                <figure class="wddq-wall" aria-labelledby="wddq-wall-title">
+                    <div class="wddq-wall-media">
+                        <video id="wddq-wall-video" autoplay muted loop playsinline preload="auto"
+                            data-studio-autoplay="true" poster="./static/images/rollout-wall-poster.webp"
+                            aria-label="Nine Minecraft rollouts generated by WDDQ, playing in a loop">
+                            <source src="./static/videos/rollout-wall.mp4?v=3" type="video/mp4">
+                        </video>
+                    </div>
+                    <figcaption class="wddq-wall-caption">
+                        <div class="wddq-caption-text" id="wddq-wall-title">Autoregressive rollouts
+                            generated by WDDQ at 640×360. Each rollout is conditioned on a single
+                            ground-truth starting frame and a sequence of input actions, with
+                            all subsequent frames generated by the model.</div>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ===================== METHOD ===================== -->
+        <section class="section" data-studio-section="method" id="studio-method" aria-labelledby="studio-method-title">
+            <div class="container is-max-desktop">
+                <h2 class="title is-3" id="studio-method-title">Method</h2>
+                <div class="wddq-walkthrough">
+                    <div class="wddq-editorial-heading">
+                        <div class="wddq-step-body">
+                            WDDQ has two components, both trained from scratch. A video autoencoder
+                            maps each chunk of four frames to a highly compressed latent frame and
+                            reconstructs frames generatively via a pixel diffusion decoder. The
+                            world model combines a masked causal predictor, which predicts the next
+                            latent from past latents and actions, with a framewise diffusion model
+                            that generates the next latent frame conditional on the detached
+                            prediction.
+                        </div>
+                    </div>
+                    <div class="wddq-figure wddq-teaser"><img src="./static/images/teaser.webp"
+                            alt="From compressed video to generated pixels. Actions condition masked prediction and spatial diffusion in a compact latent space, followed by causal pixel diffusion decoding. The predictor output is detached before conditioning the diffuser."
+                            loading="lazy" decoding="async" width="2000" height="1050"></div>
+
+                    <div class="wddq-step-panel">
+                        <h4>Autoencoder</h4>
+                        <div class="wddq-step-body">
+                            <p>We train a video autoencoder with a highly compressed latent space
+                                that maps each chunk of frames to a 32-channel latent with 4×
+                                temporal and 32× spatial downsampling, giving a compression ratio <span class="wddq-phrase-end">of
+                                384×.</span></p>
+                            <p>To preserve visual fidelity, the decoder is parameterized as a
+                                hierarchical pixel diffusion model that produces reconstructions
+                                generatively, conditional on the latent and previous <span class="wddq-phrase-end">reconstructed
+                                frame.</span></p>
+                            <p>During inference, the RGB frames are decoded one at a time,
+                                with the latent re-sampled from the same initial noise vector
+                                conditional on each new input action, enabling low-latency inference
+                                despite using temporally <span class="wddq-phrase-end">compressed latents.</span></p>
+                        </div>
+                        <div class="wddq-figure"><img src="./static/images/fig1_autoencoder.webp"
+                                alt="Autoencoder architecture: the encoder maps four input frames to one latent; the pixel diffusion decoder denoises each frame conditioned on the latent and the previous frame."
+                                loading="lazy" decoding="async" width="2000" height="1103"></div>
+                    </div>
+
+                    <div class="wddq-step-panel">
+                        <h4>World model</h4>
+                        <div class="wddq-step-body">
+                            <p>We develop an efficient world model training recipe that combines
+                                a causal masked predictor with a framewise diffusion model.
+                                During training, a random half of the input tokens to the predictor
+                                are dropped, with learnable mask embeddings re-inserted before the
+                                last <span class="wddq-phrase-end">four layers.</span></p>
+                            <p>Instead of full 3D attention, we alternate between spatial attention
+                                within each frame and temporal Gated DeltaNet blocks at each spatial
+                                position.
+                                The predictor is trained purely via a next-frame prediction MSE
+                                objective, without receiving grads from the <span class="wddq-phrase-end">diffusion model.</span></p>
+                            <p>Meanwhile, the diffusion model is trained to generate a single
+                                latent frame conditional on the predictor's output; since the
+                                predictor receives masked inputs, the diffusion model learns to
+                                generate conditional on imperfect predictions <span class="wddq-phrase-end">during training.</span></p>
+                        </div>
+                        <div class="wddq-figure"><img src="./static/images/fig2_world_model.webp"
+                                alt="World model architecture: a masked predictor (spatial attention, Gated DeltaNet, FFN) predicts the next latent; a spatial-only diffuser generates it from a noised latent, conditioned on the detached prediction."
+                                loading="lazy" decoding="async" width="1800" height="1130"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SIDE-BY-SIDE ROLLOUTS ===================== -->
+        <section class="section" data-studio-section="qualitative" id="studio-qualitative"
+            aria-labelledby="studio-qualitative-title">
+            <div class="container is-max-desktop">
+                <h2 class="title is-3" id="studio-qualitative-title">Side-by-Side Rollouts</h2>
+                <div class="wddq-compare" id="wddq-compare">
+                    <div class="wddq-compare-labels" aria-hidden="true"><span>Open
+                            Oasis</span><span>MineWorld</span><span class="is-ours">WDDQ (ours)</span></div>
+                    <div class="wddq-compare-stage">
+                        <video id="wddq-compare-video" muted loop playsinline preload="metadata"
+                            data-studio-autoplay="true" poster="./static/images/compare-07.webp?v=2"
+                            aria-label="Lava cave: Open Oasis, MineWorld, and WDDQ rollouts from the same start frame and actions">
+                            <source src="./static/videos/compare-07.mp4?v=2" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <div class="wddq-transport" data-wddq-enhancement>
+                        <button type="button" class="wddq-icon-button" data-compare-play aria-label="Pause">❚❚</button>
+                        <label class="wddq-scrub"><span class="sr-only">Frame</span><input type="range" min="0"
+                                max="127" step="1" value="0" data-compare-scrub aria-label="Frame"></label>
+                        <output class="wddq-frame-readout" data-compare-frame>frame 1 <span>/ 128</span></output>
+                    </div>
+
+                    <div class="wddq-scene-list" role="list" aria-label="Choose a scene">
+                        <a role="listitem" class="wddq-scene" href="./static/videos/compare-07.mp4?v=2" data-scene="07"
+                            data-title="Lava cave" aria-current="true"><img src="./static/images/thumb-07.webp?v=2"
+                                alt="Lava cave" loading="lazy" width="320" height="180"></a>
+                        <a role="listitem" class="wddq-scene" href="./static/videos/compare-06.mp4?v=2" data-scene="06"
+                            data-title="Forest"><img src="./static/images/thumb-06.webp?v=2" alt="Forest" loading="lazy"
+                                width="320" height="180"></a>
+                        <a role="listitem" class="wddq-scene" href="./static/videos/compare-04.mp4?v=2" data-scene="04"
+                            data-title="Outdoor terrain"><img src="./static/images/thumb-04.webp?v=2"
+                                alt="Outdoor terrain" loading="lazy" width="320" height="180"></a>
+                        <a role="listitem" class="wddq-scene" href="./static/videos/compare-01.mp4?v=2" data-scene="01"
+                            data-title="Torch-lit cave"><img src="./static/images/thumb-01.webp?v=2"
+                                alt="Torch-lit cave" loading="lazy" width="320" height="180"></a>
+                        <a role="listitem" class="wddq-scene" href="./static/videos/compare-00.mp4?v=2" data-scene="00"
+                            data-title="Birch trees"><img src="./static/images/thumb-00.webp?v=2" alt="Birch trees"
+                                loading="lazy" width="320" height="180"></a>
+                        <a role="listitem" class="wddq-scene" href="./static/videos/compare-03.mp4?v=2" data-scene="03"
+                            data-title="Oak trees"><img src="./static/images/thumb-03.webp?v=2" alt="Oak trees"
+                                loading="lazy" width="320" height="180"></a>
+                        <a role="listitem" class="wddq-scene" href="./static/videos/compare-02.mp4?v=2" data-scene="02"
+                            data-title="Underground passage"><img src="./static/images/thumb-02.webp?v=2"
+                                alt="Underground passage" loading="lazy" width="320" height="180"></a>
+                        <a role="listitem" class="wddq-scene" href="./static/videos/compare-05.mp4?v=2" data-scene="05"
+                            data-title="Tree canopy"><img src="./static/images/thumb-05.webp?v=2" alt="Tree canopy"
+                                loading="lazy" width="320" height="180"></a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== QUANTITATIVE ===================== -->
+        <section class="section studio-quantitative" data-studio-section="quantitative" id="studio-quantitative"
+            aria-labelledby="studio-quantitative-title">
+            <div class="container is-max-desktop">
+                <h2 class="title is-3 has-text-centered" id="studio-quantitative-title">Quantitative Results</h2>
+                <div class="studio-result-stack">
+                    <figure class="studio-native-result studio-result-card wddq-metric-card"
+                        aria-labelledby="wddq-metric-fvd">
+                        <h3 class="studio-result-title" id="wddq-metric-fvd">Video Quality</h3>
+                        <div class="wddq-metric-desc">Fréchet Video Distance · lower is better</div>
+                        <ul class="wddq-bars" aria-label="Fréchet Video Distance by model">
+                            <li class="wddq-bar-row"><span class="wddq-bar-label">Open Oasis</span><span
+                                    class="wddq-bar-track"><span
+                                        style="width:100.0%"></span></span><strong>365.1</strong></li>
+                            <li class="wddq-bar-row"><span class="wddq-bar-label">MineWorld</span><span
+                                    class="wddq-bar-track"><span
+                                        style="width:28.7%"></span></span><strong>104.9</strong></li>
+                            <li class="wddq-bar-row wddq-bar-ours"><span class="wddq-bar-label">WDDQ (ours)</span><span
+                                    class="wddq-bar-track"><span style="width:17.4%"></span></span><strong>63.4</strong>
+                            </li>
+                        </ul>
+                        <div class="wddq-chart-note">Computed on 500 autoregressive rollouts of
+                            length 128, each divided into eight 16-frame clips and resized to
+                            224×224 before computing I3D features.</div>
+                    </figure>
+
+                    <figure class="studio-native-result studio-result-card wddq-metric-card"
+                        aria-labelledby="wddq-metric-actions">
+                        <h3 class="studio-result-title" id="wddq-metric-actions">Action Controllability</h3>
+                        <div class="wddq-metric-sub">
+                        <h4 class="wddq-metric-subtitle">Discrete actions</h4>
+                        <div class="wddq-metric-desc">Action F1 over discrete action groups ·
+                            higher is better</div>
+                        <ul class="wddq-bars" aria-label="Action F1 · Mean of 7 groups by model">
+                            <li class="wddq-bar-row"><span class="wddq-bar-label">Open Oasis</span><span
+                                    class="wddq-bar-track"><span
+                                        style="width:60.4%"></span></span><strong>0.604</strong></li>
+                            <li class="wddq-bar-row"><span class="wddq-bar-label">MineWorld</span><span
+                                    class="wddq-bar-track"><span
+                                        style="width:76.4%"></span></span><strong>0.764</strong></li>
+                            <li class="wddq-bar-row wddq-bar-ours"><span class="wddq-bar-label">WDDQ (ours)</span><span
+                                    class="wddq-bar-track"><span
+                                        style="width:81.2%"></span></span><strong>0.812</strong></li>
+                        </ul>
+                        <div class="wddq-chart-note">F1 scores between input actions and
+                            predictions from VPT's inverse dynamics model, macro-averaged over
+                            discrete action groups following MineWorld's evaluation protocol.</div>
+                        </div>
+                        <div class="wddq-metric-sub">
+                        <h4 class="wddq-metric-subtitle">Mouse movement</h4>
+                        <div class="wddq-metric-desc">Mouse L1 error · lower is better</div>
+                        <ul class="wddq-bars" aria-label="Mouse-control error (L1) by model">
+                            <li class="wddq-bar-row"><span class="wddq-bar-label">Open Oasis</span><span
+                                    class="wddq-bar-track"><span
+                                        style="width:99.5%"></span></span><strong>0.597</strong></li>
+                            <li class="wddq-bar-row"><span class="wddq-bar-label">MineWorld</span><span
+                                    class="wddq-bar-track"><span
+                                        style="width:89.0%"></span></span><strong>0.534</strong></li>
+                            <li class="wddq-bar-row wddq-bar-ours"><span class="wddq-bar-label">WDDQ (ours)</span><span
+                                    class="wddq-bar-track"><span
+                                        style="width:43.5%"></span></span><strong>0.261</strong></li>
+                        </ul>
+                        <div class="wddq-chart-note">L1 error between the input mouse actions and predicted mouse
+                            actions from VPT's inverse dynamics model (after binning), following MineWorld's evaluation
+                            protocol.</div>
+                        </div>
+                    </figure>
+
+                    <figure class="studio-native-result studio-result-card wddq-metric-card"
+                        aria-labelledby="wddq-metric-fps">
+                        <h3 class="studio-result-title" id="wddq-metric-fps">Throughput</h3>
+                        <div class="wddq-metric-desc">Frames per second · higher is better</div>
+                        <ul class="wddq-bars" aria-label="End-to-end throughput by model">
+                            <li class="wddq-bar-row"><span class="wddq-bar-label">Open Oasis</span><span
+                                    class="wddq-bar-track"><span style="width:96.0%"></span></span><strong>9.60</strong>
+                            </li>
+                            <li class="wddq-bar-row"><span class="wddq-bar-label">MineWorld</span><span
+                                    class="wddq-bar-track"><span style="width:35.9%"></span></span><strong>3.59</strong>
+                            </li>
+                            <li class="wddq-bar-row wddq-bar-ours"><span class="wddq-bar-label">WDDQ (ours)</span><span
+                                    class="wddq-bar-track"><span style="width:88.1%"></span></span><strong>8.81</strong>
+                            </li>
+                        </ul>
+                        <div class="wddq-chart-note">End-to-end throughput during interactive
+                            generation, including autoencoder decoding, measured on a GH200.
+                        </div>
+                    </figure>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== BIBTEX ===================== -->
+        <section class="section" id="BibTeX" data-studio-section="bibtex" aria-labelledby="BibTeX-title">
+            <div class="container is-max-desktop content">
+                <h2 class="title is-3" style="justify-content: left; display: flex;" id="BibTeX-title">BibTeX</h2>
+                <div class="wddq-bibtex"><button type="button" class="wddq-copy" data-copy-target="wddq-bibtex-code"
+                        hidden>Copy</button>
+                    <pre><code id="wddq-bibtex-code">@misc{xiong2026wddq,
+  title={Training Expressive Video Diffusion World Models from Scratch in Under 50 {GPU} Hours},
+  author={Jerry Xiong and Ying Shen and Ismini Lourentzou},
+  year={2026},
+  note={arXiv preprint}
+}</code></pre>
+                </div>
+            </div>
+        </section>
+        <details class="studio-attribution">
+            <summary>Template acknowledgements</summary>
+            <p>
+                This site is built upon the work of
+                <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>,
+                made available under the
+                <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+                    Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+        </details>
+    </main>
+    <footer class="studio-footer">
+        <div class="footer-logo">PLAN Lab</div>
+        <div class="footer-socials">
+            <a href="https://github.com/PLAN-Lab" target="_blank" rel="noreferrer" class="footer-link"><i
+                    class="fa-brands fa-github footer-icon"></i><span>GitHub</span></a>
+            <a href="https://huggingface.co/PLAN-Lab" target="_blank" rel="noreferrer" class="footer-link"><span
+                    class="footer-icon">🤗</span><span>Hugging Face</span></a>
+        </div>
+        <div class="footer-copy">Website built by <a href="../../member.html?id=adheesh-juvekar">Adheesh Juvekar</a>, <a
+                href="../../member.html?id=kiet-nguyen">Kiet A. Nguyen</a>, <a
+                href="../../member.html?id=ismini-lourentzou">Ismini Lourentzou</a> | Logo Designed by <a
+                href="../../member.html?id=kiet-nguyen">Kiet Nguyen</a>
+        </div>
+        <div class="footer-copy">© 2026 PLAN Lab</div>
+    </footer>
+
+</body>
+
+</html>
