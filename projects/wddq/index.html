@@ -40,7 +40,7 @@
     <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
     <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
     <script src="../../assets/js/project-interactions.js?v=project-pages-static-v4" defer></script>
-    <link rel="stylesheet" href="./static/css/wddq.css?v=wddq-v33">
+    <link rel="stylesheet" href="./static/css/wddq.css?v=wddq-v34">
     <script src="./static/js/wddq.js?v=wddq-v15" defer></script>
 
     <meta name="citation_title"
@@ -201,16 +201,16 @@
                         <div class="wddq-step-body">
                             <p>We train a video autoencoder with a highly compressed latent space
                                 that maps each chunk of frames to a 32-channel latent with 4×
-                                temporal and 32× spatial downsampling, giving a compression ratio <span class="wddq-phrase-end">of
-                                384×.</span></p>
+                                temporal and 32× spatial downsampling, giving a compression ratio of
+                                384×.</p>
                             <p>To preserve visual fidelity, the decoder is parameterized as a
                                 hierarchical pixel diffusion model that produces reconstructions
-                                generatively, conditional on the latent and previous <span class="wddq-phrase-end">reconstructed
-                                frame.</span></p>
+                                generatively, conditional on the latent and previous reconstructed
+                                frame.</p>
                             <p>During inference, the RGB frames are decoded one at a time,
                                 with the latent re-sampled from the same initial noise vector
                                 conditional on each new input action, enabling low-latency inference
-                                despite using temporally <span class="wddq-phrase-end">compressed latents.</span></p>
+                                despite using temporally compressed latents.</p>
                         </div>
                         <div class="wddq-figure"><img src="./static/images/fig1_autoencoder.webp"
                                 alt="Autoencoder architecture: the encoder maps four input frames to one latent; the pixel diffusion decoder denoises each frame conditioned on the latent and the previous frame."
@@ -224,16 +224,16 @@
                                 a causal masked predictor with a framewise diffusion model.
                                 During training, a random half of the input tokens to the predictor
                                 are dropped, with learnable mask embeddings re-inserted before the
-                                last <span class="wddq-phrase-end">four layers.</span></p>
+                                last four layers.</p>
                             <p>Instead of full 3D attention, we alternate between spatial attention
                                 within each frame and temporal Gated DeltaNet blocks at each spatial
                                 position.
                                 The predictor is trained purely via a next-frame prediction MSE
-                                objective, without receiving grads from the <span class="wddq-phrase-end">diffusion model.</span></p>
+                                objective, without receiving grads from the diffusion model.</p>
                             <p>Meanwhile, the diffusion model is trained to generate a single
                                 latent frame conditional on the predictor's output; since the
                                 predictor receives masked inputs, the diffusion model learns to
-                                generate conditional on imperfect predictions <span class="wddq-phrase-end">during training.</span></p>
+                                generate conditional on imperfect predictions during training.</p>
                         </div>
                         <div class="wddq-figure"><img src="./static/images/fig2_world_model.webp"
                                 alt="World model architecture: a masked predictor (spatial attention, Gated DeltaNet, FFN) predicts the next latent; a spatial-only diffuser generates it from a noised latent, conditioned on the detached prediction."

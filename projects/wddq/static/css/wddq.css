@@ -32,9 +32,8 @@ html:not(.wddq-js) .studio-wddq [data-wddq-enhancement] { display:none !importan
 .studio-wddq .wddq-step-panel .wddq-figure { display:flex; align-items:center; align-self:stretch; min-width:0; margin:0; }
 .studio-wddq .wddq-step-panel h4 { grid-column:1 / -1; font-size:clamp(20px,2vw,25px); line-height:1.25; letter-spacing:-.035em; font-weight:600; color:#f1f5fc; margin:0; }
 .studio-wddq .wddq-step-body { color:#b7c7dd; font-size:16px; line-height:1.7; text-align:justify; text-align-last:left; }
-.page-project.project-studio.studio-wddq main #studio-method .wddq-step-body p { margin:0 !important; font-size:inherit; line-height:inherit; text-align:justify !important; text-align-last:left; text-wrap:pretty; hyphens:manual; }
+.page-project.project-studio.studio-wddq main #studio-method .wddq-step-body p { margin:0 !important; font-size:inherit; line-height:inherit; text-align:justify !important; text-align-last:left; text-wrap:pretty; hyphens:auto; hyphenate-limit-chars:8 4 4; }
 .page-project.project-studio.studio-wddq main #studio-method .wddq-step-body p + p { margin-top:14px !important; }
-.studio-wddq .wddq-phrase-end { white-space:nowrap; hyphens:none; }
 .studio-wddq .wddq-step-body + .wddq-step-body { margin-top:14px; }
 
 /* ---------- Comparison player ---------- */
@@ -85,7 +84,6 @@ html:not(.wddq-js) .studio-wddq [data-wddq-enhancement] { display:none !importan
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .studio-wddq .wddq-step-panel { grid-template-columns:1fr; gap:20px; }
-  .page-project.project-studio.studio-wddq main #studio-method .wddq-step-body p { hyphens:auto; }
 }
 @media (max-width: 720px) {
   .studio-wddq .wddq-wall-caption { flex-direction:column; align-items:start; gap:10px; }
