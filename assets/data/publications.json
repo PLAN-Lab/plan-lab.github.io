@@ -1,6 +1,32 @@
 {
   "publications": [
     {
+      "id": "2026-Xiong-wddq",
+      "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+      "projectName": "WDDQ",
+      "authors": [
+        "Jerry Xiong",
+        "Ying Shen",
+        "Ismini Lourentzou"
+      ],
+      "year": 2026,
+      "date": "2026-12-03",
+      "venue": "arXiv",
+      "type": "paper",
+      "cover": "projects/wddq/static/images/teaser.webp",
+      "doi": "10.48550/arXiv.2612.06312",
+      "links": {
+        "website": "/projects/wddq/",
+        "paper": "https://arxiv.org/pdf/2612.06312",
+        "code": "https://github.com/PLAN-Lab/WDDQ",
+        "video": "",
+        "data": "https://huggingface.co/PLAN-Lab/WDDQ",
+        "arxiv": "https://arxiv.org/abs/2612.06312"
+      },
+      "venueAbbr": "arXiv",
+      "coverAlt": "WDDQ architecture and Minecraft world model overview"
+    },
+    {
       "id": "2027-Deshmukh-flowshift",
       "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models with FlowShift",
       "projectName": "FlowShift",
