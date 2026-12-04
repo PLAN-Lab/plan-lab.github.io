@@ -24,7 +24,9 @@
         "arxiv": "https://arxiv.org/abs/2612.06312"
       },
       "venueAbbr": "arXiv",
-      "coverAlt": "WDDQ architecture and Minecraft world model overview"
+      "coverAlt": "WDDQ architecture and Minecraft world model overview",
+      "pinned": true,
+      "pinnedOrder": 1
     },
     {
       "id": "2027-Deshmukh-flowshift",
@@ -64,7 +66,7 @@
       "codeLabel": "Awesome List",
       "highlightCode": true,
       "pinned": true,
-      "pinnedOrder": 2,
+      "pinnedOrder": 3,
       "authors": [
         "Yifan Shen",
         "Zhuoqing Zhong",
@@ -164,7 +166,8 @@
         "data": ""
       },
       "venueAbbr": "arXiv",
-      "pinned": true
+      "pinned": true,
+      "pinnedOrder": 2
     },
     {
       "id": "2026-Yuan-dextacwam",
