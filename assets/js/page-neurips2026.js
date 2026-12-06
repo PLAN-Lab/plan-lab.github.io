@@ -117,11 +117,14 @@
         ['Download .ics', path, false, true]
       ];
     }
-    const card = byId.get(id);if (!card || !card.dataset.startUtc || !card.dataset.endUtc) return [];
-    const data = card.dataset;
-    const paper = card.querySelector('h2,h3').textContent.trim();
+    // Invited talks have a schedule row but no paper card.
+    const entry = byId.get(id) || document.getElementById(id);
+    const data = entry?.dataset;
+    if (!data?.startUtc || !data.endUtc) return [];
     const title = data.calendarTitle || 'PLAN Lab @ NeurIPS 2026: ' + data.short + ' Poster';
-    const details = paper + '\n\n' + (data.calendarDescription || data.session) + '\nOfficial NeurIPS page: ' + data.officialUrl;
+    const details = data.calendarDescription
+      ? data.calendarDescription + '\nWorkshop schedule: ' + data.officialUrl
+      : entry.querySelector('h2,h3').textContent.trim() + '\n\n' + data.session + '\nOfficial NeurIPS page: ' + data.officialUrl;
     const google = new URL('https://calendar.google.com/calendar/render');
     google.search = new URLSearchParams({ action: 'TEMPLATE', text: title, dates: stamp(data.startUtc) + '/' + stamp(data.endUtc), ctz: data.timezone, details, location: data.location });
     const outlook = new URL('https://outlook.office.com/calendar/0/deeplink/compose');

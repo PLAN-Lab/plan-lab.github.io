@@ -91,15 +91,29 @@ URL:https://neurips.cc/virtual/2026/poster/149726
 END:VEVENT
 BEGIN:VEVENT
 UID:robowm-workshop-neurips2026@plan-lab.github.io
-DTSTAMP:20261122T010625Z
+DTSTAMP:20261206T220411Z
+LAST-MODIFIED:20261206T220411Z
+SEQUENCE:1
+DTSTART:20261210T230000Z
+DTEND:20261210T231000Z
+SUMMARY:LIBERO-MAX: Do Robot Policies Adapt When the World Changes?
+LOCATION:Parkside 2\, Level 2\, ICC Sydney
+DESCRIPTION:Oral presentation at the NeurIPS 2026 Robot Learning with World
+  Models workshop.\nWorkshop schedule: https://robowm-ws.github.io/
+URL:https://robowm-ws.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:evorobust-talk-neurips2026@plan-lab.github.io
+DTSTAMP:20261206T220411Z
+LAST-MODIFIED:20261206T220411Z
 SEQUENCE:0
-DTSTART:20261210T210000Z
-DTEND:20261211T060000Z
-SUMMARY:Robot Learning with World Models - NeurIPS 2026 Workshop
-LOCATION:Parkside 2\, Sydney
-DESCRIPTION:Full workshop hours: December 11\, 08:00-17:00 AEDT.\nLIBERO-MA
- X is a workshop paper. Its individual presentation time and poster number
-  are to be announced.
-URL:https://neurips.cc/virtual/2026/loc/sydney/workshop/137517
+DTSTART:20261211T023000Z
+DTEND:20261211T030000Z
+SUMMARY:Self-Improving Agents Through Failure Discovery and Feedback
+LOCATION:Room C4.2\, ICC Sydney (virtual speaker)
+DESCRIPTION:Virtual invited talk by Ismini Lourentzou at the NeurIPS 2026 E
+ voRobust workshop.\nWorkshop schedule: https://liuj-2023.github.io/EvoRobu
+ st-NeurIPS2026/
+URL:https://liuj-2023.github.io/EvoRobust-NeurIPS2026/
 END:VEVENT
 END:VCALENDAR

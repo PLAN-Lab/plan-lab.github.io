@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PLAN Lab//NeurIPS 2026//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:evorobust-talk-neurips2026@plan-lab.github.io
+DTSTAMP:20261206T220411Z
+LAST-MODIFIED:20261206T220411Z
+SEQUENCE:0
+DTSTART:20261211T023000Z
+DTEND:20261211T030000Z
+SUMMARY:Self-Improving Agents Through Failure Discovery and Feedback
+LOCATION:Room C4.2\, ICC Sydney (virtual speaker)
+DESCRIPTION:Virtual invited talk by Ismini Lourentzou at the NeurIPS 2026 E
+ voRobust workshop.\nWorkshop schedule: https://liuj-2023.github.io/EvoRobu
+ st-NeurIPS2026/
+URL:https://liuj-2023.github.io/EvoRobust-NeurIPS2026/
+END:VEVENT
+END:VCALENDAR
