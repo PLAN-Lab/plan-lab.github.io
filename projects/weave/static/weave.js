@@ -183,20 +183,45 @@
   const fullPhoto = document.querySelector('.inscription-photo');
   const playback = document.querySelector('#playback');
   const steps = [...crops.querySelectorAll('button:not([data-photo="gt"])')];
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reducedMotion.matches;
   let inView = false;
   let timer;
   let step = -1;
 
+  // Stack the lazy-loaded views so the full image and its crop fade together.
+  const template = fullPhoto.querySelector('a');
+  const slides = new Map();
+  for (const button of crops.children) {
+    const slide = template.cloneNode(true);
+    const photo = slide.querySelector('img');
+    slide.href = photo.src = images + 'inscription/' + button.dataset.photo + '.webp';
+    photo.alt = 'Reichstag façade · ' + button.textContent;
+    slide.querySelector('.inscription-detail').src = button.querySelector('img').src;
+    slide.inert = true;
+    slides.set(button, slide);
+  }
+  template.replaceWith(...slides.values());
+  let activeSlide;
+
   function showInscription(button) {
     step = steps.indexOf(button);
     const truth = button.dataset.photo === 'gt';
-    const caption = (truth ? '' : 'WEAVE · ') + button.textContent;
-    const photo = fullPhoto.querySelector('img');
-    fullPhoto.querySelector('a').href = photo.src = images + 'inscription/' + button.dataset.photo + '.webp';
-    photo.alt = 'Reichstag façade · ' + caption;
-    fullPhoto.querySelector('.inscription-detail').src = button.querySelector('img').src;
-    fullPhoto.querySelector('figcaption').textContent = caption;
+    const slide = slides.get(button);
+    if (activeSlide === slide) return;
+    if (activeSlide) {
+      activeSlide.inert = true;
+      if (!reducedMotion.matches) {
+        activeSlide.animate([{opacity: 1, zIndex: 1}, {opacity: 0, zIndex: 1}],
+          {duration: 700, easing: 'ease-in-out'});
+      }
+    }
+    slide.getAnimations().forEach(animation => animation.cancel());
+    slide.inert = false;
+    activeSlide = slide;
+    fullPhoto.querySelector('figcaption').textContent = (truth ? '' : 'WEAVE · ') + button.textContent;
+    document.querySelector('#detail-psnr').textContent = truth ? '—' : button.dataset.detailPsnr + ' dB';
+    document.querySelector('#mask-psnr').textContent = truth ? '—' : button.dataset.maskPsnr + ' dB';
     document.querySelectorAll('.inscription-inputs figure').forEach((figure, i) => {
       figure.classList.toggle('unused', i > step + 1);
     });
@@ -212,7 +237,7 @@
     clearInterval(timer);
     playback.textContent = playing ? 'Pause' : 'Play';
     if (playing && inView && !document.hidden) {
-      timer = setInterval(advanceInscription, 2600);
+      timer = setInterval(advanceInscription, 4200);
     }
   }
   playback.addEventListener('click', () => {
@@ -245,59 +270,6 @@
     warp.alt = 'Pixels from view ' + view + ' projected into the target view';
   });
 
-  const geometryNote = document.querySelector('#geometry-note');
-  const grid = document.querySelector('.geometry-grid');
-  const regions = document.querySelector('.region-picker');
-  const examples = {
-    natural: {
-      note: geometryNote.textContent,
-      details: [
-        {name: 'Elephant', origin: '75% 0%', zoom: 2},
-        {name: 'Counter', origin: '100% 85%', zoom: 2},
-      ],
-    },
-    perturbed: {
-      note: 'Here we deliberately changed the camera pose and depth for the Q-Warp alone. Without R-Warps, the paintings overlap on the left and the rightmost frame is too wide. The full model separates the frames and recovers more of the wall.',
-      details: [
-        {name: 'Left frames', origin: '0% 45%', zoom: 1.45},
-        {name: 'Musicians', origin: '100% 45%', zoom: 1.4},
-      ],
-    },
-  };
-  let example = examples.natural;
-  function zoomRegion(button) {
-    const detail = example.details[[...regions.children].indexOf(button) - 1];
-    grid.style.setProperty('--origin', detail ? detail.origin : 'center');
-    grid.style.setProperty('--zoom', detail ? detail.zoom : 1);
-  }
-  document.querySelector('.geometry-controls').hidden = false;
-  document.querySelector('#geometry-hint').hidden = false;
-  choose(regions, zoomRegion);
-  choose(document.querySelector('.geometry-picker'), button => {
-    const name = button.dataset.case;
-    example = examples[name];
-    example.details.forEach((detail, i) => regions.children[i + 1].textContent = detail.name);
-    markSelected(regions, regions.firstElementChild);
-    zoomRegion(regions.firstElementChild);
-    grid.querySelectorAll('a').forEach(link => {
-      const image = link.querySelector('img');
-      const url = link.getAttribute('href').replace(/(natural|perturbed)-/, name + '-');
-      link.href = image.src = url;
-      image.alt = button.textContent + ' · ' + link.nextElementSibling.textContent;
-    });
-    geometryNote.textContent = example.note;
-  });
-  grid.querySelectorAll('a').forEach(link => {
-    link.addEventListener('pointermove', event => {
-      if (event.pointerType === 'touch') return;
-      const rect = link.getBoundingClientRect();
-      grid.style.setProperty('--spot-x', (event.clientX - rect.left) / rect.width * 100 + '%');
-      grid.style.setProperty('--spot-y', (event.clientY - rect.top) / rect.height * 100 + '%');
-      grid.classList.add('inspecting');
-    });
-    link.addEventListener('pointerleave', () => grid.classList.remove('inspecting'));
-  });
-
   const tables = document.querySelectorAll('#results .studio-table-scroll');
   function showBenchmark(button) {
     for (const table of tables) table.hidden = table.id !== button.getAttribute('aria-controls');
@@ -308,7 +280,7 @@
 
   const dialog = document.querySelector('.studio-lightbox');
   document.addEventListener('click', event => {
-    const link = event.target.closest('main a[href*=".webp"], .masked-photo');
+    const link = event.target.closest('main a[href*=".webp"], .generalization-grid a, .masked-photo');
     if (!link || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (link.closest('#inscription')) {

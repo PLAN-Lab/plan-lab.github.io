@@ -142,40 +142,28 @@
 .weave-page .unused { opacity: .32; }
 .references a:hover { outline: 2px solid var(--studio-turquoise); }
 #drag-hint { margin-top: 12px; color: var(--studio-muted); font-size: 14px; line-height: 1.5; }
-.warp-picker, .geometry-controls { margin: 24px 0 16px; }
-.warp-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 26px; }
-.warp-grid figure { margin: 0; }
-.warp-grid img, .architecture img { display: block; width: 100%; border-radius: 10px; }
-.warp-grid figcaption { color: var(--studio-muted); margin-top: 8px; font-size: 15px; }
-.warp-grid:not(.geometry-grid) figure:last-child figcaption,
-.geometry-grid figure:nth-child(3) figcaption { color: var(--studio-turquoise); }
-.geometry-grid a, .inscription-grid a { display: block; cursor: zoom-in; }
-.geometry-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-#geometry-hint { margin-bottom: 16px; font-size: 14px; color: var(--studio-muted); line-height: 1.5; }
-.geometry-grid a { position: relative; overflow: hidden; border-radius: 10px; }
-.geometry-grid img {
-  transform-origin: var(--origin, center);
-  transform: scale(var(--zoom, 1));
+.warp-picker { margin: 24px 0 16px; }
+.warp-grid, .generalization-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 26px; }
+.warp-grid figure, .generalization-grid figure { margin: 0; }
+.warp-grid img, .generalization-grid img, .architecture img { display: block; width: 100%; border-radius: 10px; }
+.warp-grid figcaption, .generalization-grid figcaption { color: var(--studio-muted); margin-top: 8px; font-size: 15px; }
+.warp-grid figure:last-child figcaption,
+.generalization-grid figure:nth-child(3) figcaption { color: var(--studio-turquoise); }
+.generalization-grid a, .inscription-grid a { display: block; cursor: zoom-in; }
+.generalization-grid a { overflow: hidden; border-radius: 10px; }
+/* Keep the paper's white layout margins outside each thumbnail. */
+#realestate10k a { aspect-ratio: 1; }
+#realestate10k img { transform: scale(1.19); }
+#completeme a { aspect-ratio: 0.68; }
+#completeme img { width: 147.06%; max-width: none; margin-left: -23.53%; }
+#completeme figure:first-child img { transform: scale(1.07); }
+#generalization summary {
+  cursor: pointer;
+  color: var(--studio-turquoise);
+  font-size: 15px;
+  font-weight: 600;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .geometry-grid img { transition: transform .28s, transform-origin .28s; }
-}
-.geometry-grid.inspecting a::after {
-  content: "";
-  position: absolute;
-  left: var(--spot-x);
-  top: var(--spot-y);
-  transform: translate(-50%, -50%);
-  width: 28%;
-  aspect-ratio: 1;
-  border: 2px solid var(--studio-turquoise);
-  border-radius: 50%;
-  box-shadow: 0 0 0 100vmax #02081965;
-  pointer-events: none;
-}
-@media (hover: none) {
-  #geometry-hint span { display: none; }
-}
+#generalization details[open] summary { margin-bottom: 16px; }
 .inscription-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -197,7 +185,30 @@
 }
 .inscription-inputs figcaption { text-align: center !important; color: var(--studio-muted); font-size: 13px; }
 .inscription-inputs .unused:hover, .inscription-inputs .unused:focus-within { opacity: 1; }
-.inscription-photo { position: relative; margin-top: 12px !important; }
+.inscription-photo { display: grid; position: relative; isolation: isolate; margin-top: 12px !important; }
+.inscription-photo a { position: relative; grid-area: 1 / 1; }
+.inscription-photo a[inert] { opacity: 0; pointer-events: none; }
+.inscription-scores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--studio-muted);
+}
+.inscription-scores div { padding: 10px 2px; border: 1px solid #b7d9ff38; border-radius: 10px; background: #0c1c32; }
+.inscription-scores strong {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(17px, 2vw, 22px);
+  font-variant-numeric: tabular-nums;
+  color: var(--studio-turquoise);
+}
+.weave-page #inscription .studio-result-note { max-width: 1080px; margin: 18px auto 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .inscription-inputs figure { transition: opacity .5s; }
+}
 .inscription-photo .inscription-detail {
   position: absolute;
   bottom: 3%;
@@ -208,6 +219,8 @@
   box-shadow: 0 2px 12px #0009;
 }
 .inscription-photo figcaption {
+  z-index: 2;
+  pointer-events: none;
   position: absolute;
   inset: 12px auto auto 12px;
   padding: 5px 10px;
@@ -268,10 +281,8 @@
   .weave-page main button { font-size: 13px; padding: 10px; }
   #drag-hint { font-size: 13px; }
   .reference-header { flex-wrap: wrap; gap: 8px; }
-  .warp-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-  .warp-grid figcaption { font-size: 13px; }
-  .geometry-controls [role=group] { width: 100%; gap: 5px; }
-  .weave-page .geometry-controls button { flex: 1; padding: 9px 2px; font-size: 12px; }
+  .warp-grid, .generalization-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .warp-grid figcaption, .generalization-grid figcaption { font-size: 13px; }
   .inscription-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .inscription-inputs { gap: 5px; }
   .inscription-inputs figcaption { font-size: 12px; }

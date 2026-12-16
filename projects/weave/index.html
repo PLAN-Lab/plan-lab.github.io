@@ -16,10 +16,10 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/projects.css?v=project-pages-static-v4">
   <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
-  <link rel="stylesheet" href="static/weave.css?v=3">
+  <link rel="stylesheet" href="static/weave.css?v=4">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
   <script src="../../assets/js/project-pages.js?v=project-pages-static-v4" defer></script>
-  <script src="static/weave.js?v=3" defer></script>
+  <script src="static/weave.js?v=4" defer></script>
 </head>
 <body class="page-project project-studio weave-page" data-project-presentation="static">
   <div id="canvas-container"></div>
@@ -148,7 +148,7 @@
       <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#inscription">More references</a>
-      <a href="#geometry">Geometry errors</a>
+      <a href="#generalization">Generalization</a>
     </nav>
 
     <section class="section" id="abstract" data-studio-section="abstract">
@@ -291,6 +291,7 @@
         <h2 class="title is-3" id="inscription-title">WEAVE recovers finer details with more reference photos</h2>
         <div class="content">
           <p>The mask hides the start of the inscription <strong>DEM DEUTSCHEN VOLKE</strong> on the Reichstag in Berlin. The first reference shows the façade at a steep angle. As WEAVE gets more frontal views, the marks on the stone become recognizable letters.</p>
+          <p>Higher PSNR means a closer match to the original pixels. Each new view improves the score on the lettering. Across the full mask, the score dips with the second view before rising again.</p>
         </div>
         <div class="inscription-grid">
           <div>
@@ -314,51 +315,101 @@
               </a>
               <figcaption>WEAVE · 4 references</figcaption>
             </figure>
+            <div class="inscription-scores">
+              <div>Inscription PSNR<strong id="detail-psnr">16.35 dB</strong></div>
+              <div>Full mask PSNR<strong id="mask-psnr">16.99 dB</strong></div>
+            </div>
           </div>
           <div class="inscription-crops">
             <div id="crop-hint" hidden>
               <button id="playback" aria-controls="inscription-steps">Pause</button>
               <span>Select a detail to pause and inspect the full photo.</span>
             </div>
+            <!-- RGB PSNR against md_diverse/034/target.png, using pred_flux_ord1–4.png
+                 before compression. Intersect mask.png with [25,305) × [298,360) for the detail. -->
             <div id="inscription-steps" class="crop-picker" role="group" aria-label="Show a full view of the inscription">
-              <button data-photo="flux_pred1" aria-pressed="false">1 reference<img loading="lazy" src="static/images/inscription/flux_zoom1.webp" alt="Distorted lettering"></button>
-              <button data-photo="flux_pred2" aria-pressed="false">2 references<img loading="lazy" src="static/images/inscription/flux_zoom2.webp" alt="The first word becomes clearer"></button>
-              <button data-photo="flux_pred3" aria-pressed="false">3 references<img loading="lazy" src="static/images/inscription/flux_zoom3.webp" alt="The letter shapes approach the original"></button>
-              <button data-photo="flux_pred4" aria-pressed="true">4 references<img loading="lazy" src="static/images/inscription/flux_zoom4.webp" alt="DEM DEUTSCHEN"></button>
+              <button data-photo="flux_pred1" data-detail-psnr="14.19" data-mask-psnr="15.28" aria-pressed="false">1 reference<img loading="lazy" src="static/images/inscription/flux_zoom1.webp" alt="Distorted lettering"></button>
+              <button data-photo="flux_pred2" data-detail-psnr="14.62" data-mask-psnr="14.84" aria-pressed="false">2 references<img loading="lazy" src="static/images/inscription/flux_zoom2.webp" alt="The first word becomes clearer"></button>
+              <button data-photo="flux_pred3" data-detail-psnr="15.34" data-mask-psnr="15.96" aria-pressed="false">3 references<img loading="lazy" src="static/images/inscription/flux_zoom3.webp" alt="The letter shapes approach the original"></button>
+              <button data-photo="flux_pred4" data-detail-psnr="16.35" data-mask-psnr="16.99" aria-pressed="true">4 references<img loading="lazy" src="static/images/inscription/flux_zoom4.webp" alt="DEM DEUTSCHEN"></button>
               <button data-photo="gt" aria-pressed="false">Ground truth<img loading="lazy" src="static/images/inscription/gt_zoom.webp" alt="Original inscription reading DEM DEUTSCHEN"></button>
             </div>
           </div>
         </div>
+        <p class="studio-result-note">We measured PSNR against ground truth before image compression. The inscription score covers the masked pixels in the enlarged crop. The full mask also includes the stonework and columns.</p>
       </div>
     </section>
 
-    <section class="section" id="geometry" data-studio-section="qualitative" aria-labelledby="geometry-title">
+    <section class="section studio-quantitative" id="generalization" data-studio-section="generalization" aria-labelledby="generalization-title">
       <div class="container is-max-desktop">
-        <h2 class="title is-3" id="geometry-title">What if the <span style="white-space:nowrap">Q-Warp</span> is wrong?</h2>
-        <div class="content">
-          <p>The merged Q-Warp can put a surface in the wrong place. Compare two versions of WEAVE with the same reference photos and Q-Warp. Only the full model can also consult the separate R-Warps.</p>
-        </div>
-        <div class="geometry-controls" hidden>
-          <div class="geometry-picker" role="group" aria-label="Choose a projection error">
-            <button data-case="natural" aria-pressed="true">Neon sign</button>
-            <button data-case="perturbed" aria-pressed="false">Gallery wall</button>
-          </div>
-          <div class="region-picker" role="group" aria-label="Zoom all four images">
-            <button aria-pressed="true">Full view</button>
-            <button aria-pressed="false">Elephant</button>
-            <button aria-pressed="false">Counter</button>
-          </div>
-        </div>
-        <div id="geometry-hint" hidden>Choose a detail to zoom all four views. <span>Move over a photo to highlight the same spot in each view. </span>Select a photo to enlarge it.</div>
-        <div class="warp-grid geometry-grid">
-          <figure><a href="static/images/geometry/natural-qwarp.webp?v=3"><img loading="lazy" src="static/images/geometry/natural-qwarp.webp?v=3" alt="Neon sign · Merged Q-Warp"></a><figcaption>Merged Q-Warp</figcaption></figure>
-          <figure><a href="static/images/geometry/natural-weave_no_rwarps.webp?v=3"><img loading="lazy" src="static/images/geometry/natural-weave_no_rwarps.webp?v=3" alt="Neon sign · Without R-Warps"></a><figcaption>Without R-Warps</figcaption></figure>
-          <figure><a href="static/images/geometry/natural-weave.webp?v=3"><img loading="lazy" src="static/images/geometry/natural-weave.webp?v=3" alt="Neon sign · Full WEAVE"></a><figcaption>Full WEAVE</figcaption></figure>
-          <figure><a href="static/images/geometry/natural-ground_truth.webp?v=3"><img loading="lazy" src="static/images/geometry/natural-ground_truth.webp?v=3" alt="Neon sign · Ground truth"></a><figcaption>Ground truth</figcaption></figure>
-        </div>
-        <div class="content">
-          <p id="geometry-note" aria-live="polite">In this scene, the geometry model misaligns the neon elephant and the counter. With R-Warps, WEAVE brings the sign’s outline and the back edge of the counter closer to the original photograph.</p>
-          <p>Across RealBench, adding R-Warps to the original photos and Q-Warp raises masked PSNR from <strong>17.02 to 18.35 dB</strong>.</p>
+        <h2 class="title is-3" id="generalization-title">Generalization to new scenes and poses</h2>
+        <p class="studio-results-intro">We tested the same MegaDepth-trained model on two new benchmarks using one reference photo and no additional training.</p>
+        <div class="studio-result-stack">
+          <article id="realestate10k" class="studio-result-card">
+            <h3 class="studio-result-title">RealEstate10K Small Set</h3>
+            <p class="studio-result-description">The reference and target are just ten video frames apart. Across 300 pairs, WEAVE achieves <strong>38.94 dB</strong> PSNR and <strong>0.007</strong> LPIPS. Compare the window and door frames with the original photo.</p>
+            <div class="generalization-grid">
+              <figure><a href="static/images/generalization/realestate10k-reference.jpg"><img loading="lazy" src="static/images/generalization/realestate10k-reference.jpg" alt="Patio and house viewed from a nearby camera position"></a><figcaption>Reference</figcaption></figure>
+              <figure><a href="static/images/generalization/realestate10k-masked-input.jpg"><img loading="lazy" src="static/images/generalization/realestate10k-masked-input.jpg" alt="A purple mask covers the window and part of the doorway"></a><figcaption>Masked input</figcaption></figure>
+              <figure><a href="static/images/generalization/realestate10k-weave.jpg"><img loading="lazy" src="static/images/generalization/realestate10k-weave.jpg" alt="WEAVE reconstruction of the window and doorway"></a><figcaption>WEAVE</figcaption></figure>
+              <figure><a href="static/images/generalization/realestate10k-ground-truth.jpg"><img loading="lazy" src="static/images/generalization/realestate10k-ground-truth.jpg" alt="Original view across the patio"></a><figcaption>Ground truth</figcaption></figure>
+            </div>
+            <details>
+              <summary>Compare all methods on RealEstate10K Small Set</summary>
+              <div class="studio-table-scroll" tabindex="0" role="region" aria-label="RealEstate10K Small Set results">
+                <table class="studio-native-table">
+                  <thead>
+                    <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DreamSim ↓</th><th scope="col">CLIP ↑</th><th scope="col">DINO ↑</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="studio-ours"><th scope="row">WEAVE</th><td>38.94</td><td>0.989</td><td>0.007</td><td>0.003</td><td>0.993</td><td>0.997</td></tr>
+                    <tr><th scope="row">TransFill</th><td>38.83</td><td>0.988</td><td>0.013</td><td>0.004</td><td>0.994</td><td>0.997</td></tr>
+                    <tr><th scope="row">DFG</th><td>36.17</td><td>0.987</td><td>0.016</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><th scope="row">GPT Image 2</th><td>33.79</td><td>0.971</td><td>0.026</td><td>0.021</td><td>0.972</td><td>0.990</td></tr>
+                    <tr><th scope="row">OPN</th><td>33.40</td><td>0.977</td><td>0.021</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><th scope="row">Nano Banana Pro</th><td>32.18</td><td>0.959</td><td>0.040</td><td>0.033</td><td>0.972</td><td>0.979</td></tr>
+                    <tr><th scope="row">APAP</th><td>31.94</td><td>0.974</td><td>0.025</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><th scope="row">ProFill</th><td>30.95</td><td>0.969</td><td>0.042</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><th scope="row">FLUX.2 [dev] 32B</th><td>30.45</td><td>0.956</td><td>0.042</td><td>0.055</td><td>0.963</td><td>0.964</td></tr>
+                    <tr><th scope="row">FLUX.1 Fill [dev] 12B</th><td>29.48</td><td>0.956</td><td>0.042</td><td>0.022</td><td>0.967</td><td>0.982</td></tr>
+                    <tr><th scope="row">FLUX.2 [klein] 4B</th><td>28.73</td><td>0.947</td><td>0.041</td><td>0.034</td><td>0.968</td><td>0.976</td></tr>
+                    <tr><th scope="row">FLUX.2 [klein] 9B</th><td>27.92</td><td>0.943</td><td>0.051</td><td>0.042</td><td>0.960</td><td>0.973</td></tr>
+                    <tr><th scope="row">Qwen Image Edit 2511</th><td>22.08</td><td>0.913</td><td>0.134</td><td>0.234</td><td>0.845</td><td>0.880</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="studio-result-note">Arrows indicate whether higher or lower is better. A dash indicates an unreported score.</p>
+            </details>
+          </article>
+          <article id="completeme" class="studio-result-card">
+            <h3 class="studio-result-title">CompleteMe</h3>
+            <p class="studio-result-description">The person changes pose between photos. Across 417 pairs, WEAVE leads on four of seven metrics, including masked PSNR at <strong>13.21 dB</strong>. Here the reference shows a seated person, while the target shows him standing.</p>
+            <div class="generalization-grid">
+              <figure><a href="static/images/generalization/completeme-reference.jpg"><img loading="lazy" src="static/images/generalization/completeme-reference.jpg" alt="A seated man in a green hoodie"></a><figcaption>Reference</figcaption></figure>
+              <figure><a href="static/images/generalization/completeme-masked-input.jpg"><img loading="lazy" src="static/images/generalization/completeme-masked-input.jpg" alt="The standing man’s sleeve and hand are masked in purple"></a><figcaption>Masked input</figcaption></figure>
+              <figure><a href="static/images/generalization/completeme-weave.jpg"><img loading="lazy" src="static/images/generalization/completeme-weave.jpg" alt="WEAVE reconstructs the sleeve and hand near the pocket"></a><figcaption>WEAVE</figcaption></figure>
+              <figure><a href="static/images/generalization/completeme-ground-truth.jpg"><img loading="lazy" src="static/images/generalization/completeme-ground-truth.jpg" alt="Original standing pose with a hand in the pocket"></a><figcaption>Ground truth</figcaption></figure>
+            </div>
+            <details>
+              <summary>Compare all methods on CompleteMe</summary>
+              <div class="studio-table-scroll" tabindex="0" role="region" aria-label="CompleteMe results">
+                <table class="studio-native-table">
+                  <thead>
+                    <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DINO ↑</th><th scope="col">DreamSim ↓</th><th scope="col">CLIP-I ↑</th><th scope="col">CLIP-T ↑</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="studio-ours"><th scope="row">WEAVE</th><td>13.21</td><td>0.349</td><td>0.479</td><td>0.960</td><td>0.040</td><td>0.970</td><td>0.339</td></tr>
+                    <tr><th scope="row">LeftRefill</th><td>12.73</td><td>0.337</td><td>0.490</td><td>0.948</td><td>0.055</td><td>0.953</td><td>0.335</td></tr>
+                    <tr><th scope="row">CompleteMe</th><td>12.57</td><td>0.300</td><td>0.470</td><td>0.958</td><td>0.040</td><td>0.972</td><td>0.338</td></tr>
+                    <tr><th scope="row">Paint-by-Example</th><td>12.48</td><td>0.286</td><td>0.485</td><td>0.954</td><td>0.047</td><td>0.959</td><td>0.332</td></tr>
+                    <tr><th scope="row">MimicBrush</th><td>10.96</td><td>0.228</td><td>0.557</td><td>0.934</td><td>0.066</td><td>0.951</td><td>0.333</td></tr>
+                    <tr><th scope="row">AnyDoor</th><td>9.72</td><td>0.173</td><td>0.629</td><td>0.915</td><td>0.101</td><td>0.905</td><td>0.318</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="studio-result-note">We evaluated all released baseline predictions and WEAVE under the same protocol. PSNR, SSIM and LPIPS use only the masked region. For the remaining metrics, we restored the known pixels from the original photo.</p>
+            </details>
+          </article>
         </div>
       </div>
     </section>
