@@ -23,6 +23,26 @@
       title: 'Horse sculpture', counts: [1, 4], split: 34,
       note: 'The lamp and the framed print are visible in the input. Compare how one and four reference photos guide the reconstruction of the horse beneath the lamp.',
     },
+    mosaic: {
+      title: 'Mosaic lizard', counts: [1, 2, 3, 4], split: 44, dataset: 'MegaDepth',
+      note: 'A brushstroke crosses the blue and yellow tiles. Follow the grout lines across the mask, then compare individual tile shapes with the original.',
+    },
+    feeder: {
+      title: 'Cat feeder', counts: [3], split: 38,
+      note: 'The mask follows the outline of the feeder and its bowls. Look for the curved metal rims and the shadows they cast on the floor.',
+    },
+    spires: {
+      title: 'Cathedral tracery', counts: [1, 2, 3, 4], split: 47, dataset: 'MegaDepth',
+      note: 'Several thin strokes cross the stonework and the sky. Drag across the central window to see how WEAVE connects the carved patterns on either side.',
+    },
+    board: {
+      title: 'Tabletop game', counts: [2], split: 51,
+      note: 'The whole circular board is missing. Compare the colors and grouping of the pieces with the original photograph.',
+    },
+    market: {
+      title: 'Market signs', counts: [1, 2, 3, 4], split: 49, dataset: 'MegaDepth',
+      note: 'The mask crosses two signs at different heights. Compare how the lettering changes as the model gets more views of the market.',
+    },
   };
 
   const images = 'static/images/';
@@ -31,6 +51,8 @@
   const mask = document.querySelector('#mask');
   const target = document.querySelector('#target');
   const prediction = document.querySelector('#prediction');
+  const completion = document.querySelector('#completion');
+  const fill = completion.cloneNode();
   const label = document.querySelector('#left-label');
   const resultLabel = document.querySelector('.comparison-right .photo-label');
   const counts = document.querySelector('#counts');
@@ -63,8 +85,9 @@
 
   function showPrediction(count) {
     const title = scenes[current].title;
-    prediction.src = images + current + '-weave-' + count + '.webp';
+    prediction.src = images + current + '-weave-' + count + '.webp' + (current === 'horse' ? '?v=2' : '');
     prediction.alt = title + ' reconstructed by WEAVE with ' + count + (count === 1 ? ' reference' : ' references');
+    renderCompletion(prediction.src);
     [...references.children].forEach((link, index) => {
       link.classList.toggle('unused', index >= count);
       link.querySelector('img').alt = title + ', reference ' + (index + 1) + (index >= count ? ' (unused)' : '');
@@ -77,10 +100,43 @@
     updateSplit();
   }
 
+  // Composite the raw MegaDepth runs at native resolution before scaling.
+  // Only the prediction supplies pixels inside the white part of the mask.
+  async function renderCompletion(src) {
+    completion.hidden = true;
+    if (scenes[current].dataset !== 'MegaDepth') return;
+    try {
+      await Promise.all([mask.decode(), target.decode(), prediction.decode()]);
+    } catch {
+      return; // A different scene may have started loading.
+    }
+    if (prediction.src !== src) return;
+    // Use canvas blend modes so opening the page locally needs no pixel readback.
+    // The two terms (prediction × mask and target × inverse mask) never overlap.
+    const hole = fill.getContext('2d');
+    hole.globalCompositeOperation = 'copy';
+    hole.drawImage(mask, 0, 0);
+    hole.globalCompositeOperation = 'multiply';
+    hole.drawImage(prediction, 0, 0);
+
+    const ctx = completion.getContext('2d');
+    ctx.globalCompositeOperation = 'copy';
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, completion.width, completion.height);
+    ctx.globalCompositeOperation = 'difference';
+    ctx.drawImage(mask, 0, 0);
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(target, 0, 0);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.drawImage(fill, 0, 0);
+    completion.hidden = false;
+  }
+
   function loadScene(name) {
     current = name;
     const scene = scenes[name];
     const total = scene.counts[scene.counts.length - 1];
+    document.querySelector('#dataset').textContent = scene.dataset || 'RealBench';
     document.querySelector('#scene-title').textContent = scene.title;
     document.querySelector('#scene-note').textContent = scene.note;
     slider.value = scene.split;
@@ -115,6 +171,22 @@
   });
   loadScene(current);
 
+  const crops = document.querySelector('.crop-picker');
+  const fullPhoto = document.querySelector('.inscription-photo');
+  document.querySelector('#crop-hint').hidden = false;
+  choose(crops, button => {
+    const truth = button.dataset.photo === 'gt';
+    const caption = (truth ? '' : 'WEAVE · ') + button.textContent;
+    const photo = fullPhoto.querySelector('img');
+    photo.src = images + 'inscription/' + button.dataset.photo + '.webp';
+    photo.alt = 'Reichstag façade · ' + caption;
+    fullPhoto.querySelector('figcaption').textContent = caption;
+    const count = [...crops.children].indexOf(button) + 1;
+    document.querySelectorAll('.inscription-inputs figure').forEach((figure, i) => {
+      figure.classList.toggle('unused', i > 0 && (truth || i > count));
+    });
+  });
+
   const views = document.querySelector('.warp-picker');
   choose(views, button => {
     const view = [...views.children].indexOf(button) + 1;
@@ -124,6 +196,22 @@
     raw.alt = 'Horse sculpture, view ' + view;
     warp.src = images + 'horse-warp-' + view + '.webp';
     warp.alt = 'Pixels from view ' + view + ' projected into the target view';
+  });
+
+  const geometryNote = document.querySelector('#geometry-note');
+  const geometryNotes = {
+    natural: geometryNote.textContent,
+    perturbed: 'Here the researchers deliberately perturbed camera pose and depth for the Q-Warp alone. Without R-Warps, the paintings overlap on the left and the rightmost frame is too wide. The full model separates the frames and recovers more of the wall.',
+  };
+  choose(document.querySelector('.geometry-picker'), button => {
+    const example = button.dataset.case;
+    document.querySelectorAll('.geometry-grid a').forEach(link => {
+      const image = link.querySelector('img');
+      const url = link.getAttribute('href').replace(/(natural|perturbed)-/, example + '-');
+      link.href = image.src = url;
+      image.alt = button.textContent + ' · ' + link.nextElementSibling.textContent;
+    });
+    geometryNote.textContent = geometryNotes[example];
   });
 
   const tables = document.querySelectorAll('#results .studio-table-scroll');
@@ -136,7 +224,7 @@
 
   const dialog = document.querySelector('.studio-lightbox');
   document.addEventListener('click', event => {
-    const link = event.target.closest('.references a, .architecture');
+    const link = event.target.closest('main a[href$=".webp"]');
     if (!link || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const image = dialog.querySelector('img');

@@ -52,7 +52,7 @@
   user-select: none;
   -webkit-user-select: none;
 }
-.comparison img, .comparison-left, .comparison-right, #split {
+.comparison img, #completion, .comparison-left, .comparison-right, #split {
   display: block;
   position: absolute;
   inset: 0;
@@ -126,15 +126,51 @@
 .references { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; }
 .references a { display: block; cursor: zoom-in; border-radius: 8px; }
 .references img { display: block; width: 100%; }
-.references .unused { opacity: .32; }
+.weave-page .unused { opacity: .32; }
 .references a:hover { outline: 2px solid var(--studio-turquoise); }
 #drag-hint { margin-top: 12px; color: var(--studio-muted); font-size: 14px; line-height: 1.5; }
-.warp-picker { margin: 24px 0 16px; }
+.warp-picker, .geometry-picker { margin: 24px 0 16px; }
 .warp-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 26px; }
 .warp-grid figure { margin: 0; }
 .warp-grid img, .architecture img { display: block; width: 100%; border-radius: 10px; }
 .warp-grid figcaption { color: var(--studio-muted); margin-top: 8px; font-size: 15px; }
-.warp-grid figure:last-child figcaption { color: var(--studio-turquoise); }
+.warp-grid:not(.geometry-grid) figure:last-child figcaption,
+.geometry-grid figure:nth-child(3) figcaption { color: var(--studio-turquoise); }
+.geometry-grid a, .inscription-inputs a { display: block; cursor: zoom-in; }
+.inscription-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(20px, 4vw, 60px);
+  margin: 26px auto 0;
+  max-width: 1080px;
+}
+.inscription-grid figure { margin: 0; }
+.inscription-grid img { display: block; width: 100%; }
+.inscription-inputs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.inscription-inputs figcaption { text-align: center !important; color: var(--studio-muted); font-size: 13px; }
+.inscription-inputs .unused:hover, .inscription-inputs .unused:focus-within { opacity: 1; }
+.inscription-photo { position: relative; margin-top: 12px !important; }
+.inscription-photo figcaption {
+  position: absolute;
+  inset: 12px auto auto 12px;
+  padding: 5px 10px;
+  background: #030917db;
+  color: white;
+  font-size: 13px;
+  border-radius: 6px;
+}
+#crop-hint { margin-bottom: 14px; color: var(--studio-muted); font-size: 15px; }
+.weave-page .crop-picker { display: grid; }
+.weave-page .crop-picker button {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 10px;
+}
+.crop-picker img { aspect-ratio: 280 / 62; }
 .architecture { display: block; margin-top: 28px; cursor: zoom-in; }
 .weave-page .studio-lightbox img { max-width: 100%; max-height: 75vh; }
 .benchmark-picker { margin-bottom: 20px; }
@@ -175,6 +211,11 @@
   .reference-header { flex-wrap: wrap; gap: 8px; }
   .warp-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
   .warp-grid figcaption { font-size: 13px; }
+  .inscription-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .inscription-inputs { gap: 5px; }
+  .inscription-inputs figcaption { font-size: 12px; }
+  .weave-page .crop-picker button { font-size: 12px; padding: 6px; gap: 4px; min-height: 44px; }
+  #crop-hint { font-size: 13px; margin-bottom: 8px; }
   .weave-page .warp-picker button { flex: 1; padding-inline: 4px; }
   .weave-page .benchmark-picker button { width: 100%; }
 }
