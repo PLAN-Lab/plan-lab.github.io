@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-48J3PYKGQ6"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-48J3PYKGQ6');</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WEAVE uses 3D geometry to reconstruct missing parts of a photo from other views of the same scene.">
+  <meta property="og:title" content="WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion">
+  <meta property="og:description" content="Explore how WEAVE reconstructs a scene from different viewpoints.">
+  <meta property="og:image" content="https://plan-lab.github.io/projects/weave/static/images/milan-weave-3.webp">
+  <title>WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion | PLAN Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/projects.css?v=project-pages-static-v4">
+  <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
+  <link rel="stylesheet" href="static/weave.css">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <script src="../../assets/js/project-pages.js?v=project-pages-static-v4" defer></script>
+  <script src="static/weave.js" defer></script>
+</head>
+<body class="page-project project-studio weave-page" data-project-presentation="static">
+  <div id="canvas-container"></div>
+  <div class="project-bg"></div>
+  <div class="project-grid"></div>
+  <nav class="glass-nav">
+    <a href="../../index.html#hero" class="nav-logo"><img src="../../assets/images/logo.svg" alt="PLAN Lab Logo"></a>
+    <div class="nav-menu">
+      <a href="../../publications.html" class="nav-item" aria-label="Publications"><i class="fa-solid fa-layer-group"></i><span>Publications</span></a>
+      <a href="../../index.html#team" class="nav-item" aria-label="Team"><i class="fa-solid fa-users"></i><span>Team</span></a>
+      <a href="../../game.html" class="nav-item" aria-label="PLAN Cubes Game"><i class="fa-solid fa-cube"></i><span>PLAN Cubes</span></a>
+      <a href="../../index.html#partners" class="nav-item" aria-label="Partner"><i class="fa-solid fa-circle-nodes"></i><span>Partner</span></a>
+      <a href="../../index.html#contact" class="nav-item" aria-label="Join"><i class="fa-solid fa-paper-plane"></i><span>Join</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero project-hero studio-header">
+      <div class="hero-body">
+        <div class="container is-max-desktop has-text-centered">
+          <h1 class="publication-title">
+            <span class="studio-name">WEAVE<span class="studio-sr-only">:</span></span>
+            <span class="studio-subtitle">Warp Every Angle via 3D Geometry for Reference-Guided Image Completion</span>
+          </h1>
+          <div class="publication-authors studio-author-list">
+            <div class="studio-author-row">
+              <span class="author-block studio-author"><a href="/team/kiet-nguyen">Kiet A. Nguyen</a><sup class="studio-plan-marker">1*</sup>,</span>
+              <span class="author-block studio-author">Aneesh Vartakavi<sup>2</sup>,</span>
+              <span class="author-block studio-author">Serdar Cellat<sup>2</sup>,</span>
+              <span class="author-block studio-author"><a href="/team/ismini-lourentzou">Ismini Lourentzou</a><sup class="studio-plan-marker">1</sup></span>
+            </div>
+          </div>
+          <div class="publication-authors studio-affiliations">
+            <span class="studio-affiliation"><sup class="studio-plan-marker">1</sup><a class="studio-lab-name" href="../../index.html">PLAN Lab</a> · University of Illinois Urbana-Champaign</span>
+            <span class="studio-affiliation"><sup>2</sup>Netflix</span>
+          </div>
+          <div class="studio-contribution-note">* Work done during an internship at Netflix.</div>
+          <div class="publication-links">
+            <span class="button is-rounded is-dark" role="link" aria-disabled="true"><span class="icon" aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></span>Paper · Coming soon</span>
+            <a class="button is-rounded is-dark" href="#examples"><span class="icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>Interactive examples</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section studio-opening-summary" data-studio-section="tldr" id="studio-tldr">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">TL;DR</h2>
+        <div class="content studio-tldr-box">
+          <p>WEAVE uses 3D geometry to fill missing parts of a photo from other views of the same scene. A single model works with one or more reference photos without per-scene fine-tuning.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-feature" id="examples" data-studio-section="examples" aria-label="Interactive RealBench examples">
+      <div class="scene-picker" role="group" aria-label="Select a scene" hidden>
+        <button data-scene="milan" aria-pressed="true"><img src="static/images/milan-weave-3.webp" alt="">Milan</button>
+        <button data-scene="cat" aria-pressed="false"><img src="static/images/cat-weave-4.webp" alt="">Cat</button>
+        <button data-scene="dessert" aria-pressed="false"><img src="static/images/dessert-weave-3.webp" alt="">Dessert</button>
+        <button data-scene="petra" aria-pressed="false"><img src="static/images/petra-weave-4.webp" alt="">Petra</button>
+        <button data-scene="horse" aria-pressed="false"><img src="static/images/horse-weave-4.webp" alt="">Horse</button>
+      </div>
+      <div class="demo">
+        <div class="comparison">
+          <img id="prediction" src="static/images/milan-weave-3.webp" alt="WEAVE reconstruction of Milan Cathedral" width="512" height="512" loading="eager">
+          <div class="comparison-left">
+            <img id="target" src="static/images/milan-target.webp" alt="Milan Cathedral with the center of the façade masked out" loading="eager">
+            <img id="mask" src="static/images/milan-mask.webp" alt="" loading="eager">
+            <span class="photo-label" id="left-label">Masked input</span>
+          </div>
+          <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
+          <input id="split" type="range" min="0" max="100" value="46" aria-label="Comparison divider" aria-describedby="drag-hint" hidden>
+          <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
+        </div>
+        <div class="demo-info">
+          <div class="scene-text" aria-live="polite">
+            <span class="eyebrow">RealBench</span>
+            <h2 id="scene-title">Milan Cathedral</h2>
+            <p id="scene-note">The reference photos show the cathedral in daylight and at night. Look at how the spires meet the evening sky in the completed photo.</p>
+          </div>
+          <div class="reference-set">
+            <div class="reference-header">
+              <h3 id="ref-heading">Reference photos</h3>
+              <div id="counts" role="group" aria-label="Number of reference photos" hidden></div>
+            </div>
+            <div class="references" aria-labelledby="ref-heading">
+              <a href="static/images/milan-ref-1.webp"><img src="static/images/milan-ref-1.webp" alt="Daytime view of Milan Cathedral"></a>
+              <a href="static/images/milan-ref-2.webp"><img src="static/images/milan-ref-2.webp" alt="Milan Cathedral lit up at night"></a>
+              <a href="static/images/milan-ref-3.webp"><img src="static/images/milan-ref-3.webp" alt="The cathedral from across the square"></a>
+            </div>
+          </div>
+          <div class="comparison-controls" hidden>
+            <div class="compare-mode" role="group" aria-label="Compare WEAVE with">
+              <button aria-pressed="true" data-mode="input">Masked input</button>
+              <button aria-pressed="false" data-mode="truth">Ground truth</button>
+            </div>
+            <div id="drag-hint">Drag the divider or use the arrow keys to compare.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="studio-section-nav" aria-label="On this project page">
+      <a href="#examples">Examples</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+    </nav>
+
+    <section class="section" id="abstract" data-studio-section="abstract">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content">
+          <p>Reference-guided image completion uses auxiliary views of a scene to reconstruct missing image content faithfully. Existing approaches often require per-scene optimization, pairwise alignment, or a fixed number of reference images, limiting their flexibility and practical use. We introduce WEAVE, a feed-forward framework that supports variable numbers of references without per-scene fine-tuning. WEAVE uses camera poses and depths predicted by a strong frozen geometry model to reproject each reference into the target view. These projections form two complementary conditioning inputs: a merged query warp (Q-Warp) providing a target-aligned estimate, and separate reference warps (R-Warps) retaining view-specific details and disagreements that merging would discard. WEAVE combines these inputs with the original references to resolve cross-view discrepancies and synthesize the missing content. Experiments on MegaDepth and RealBench show consistent improvements with both MM-DiT and U-Net backbones. WEAVE achieves state-of-the-art reconstruction performance on both benchmarks, outperforming scene-finetuned methods on RealBench without test-time optimization.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method" data-studio-section="method">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">How <span class="studio-method-name">WEAVE</span> works</h2>
+        <div class="content">
+          <p>Each reference shows a different part of the horse sculpture. A frozen geometry model, VGGT-Ω, estimates camera poses and depth so WEAVE can project the visible surfaces into the target view.</p>
+        </div>
+        <div class="warp-picker" role="group" aria-label="Choose a reference for the R-Warp" hidden>
+          <button aria-pressed="true">View 1</button>
+          <button aria-pressed="false">View 2</button>
+          <button aria-pressed="false">View 3</button>
+          <button aria-pressed="false">View 4</button>
+        </div>
+        <div class="warp-grid">
+          <figure>
+            <img id="raw" src="static/images/horse-ref-1.webp" alt="Reference photo of a horse sculpture under a lamp">
+            <figcaption>Reference photo</figcaption>
+          </figure>
+          <figure>
+            <img id="warp" src="static/images/horse-warp-1.webp" alt="Pixels from the first reference projected into the target view">
+            <figcaption>R-Warp · one view</figcaption>
+          </figure>
+          <figure>
+            <img src="static/images/horse-query.webp" alt="Target photo with the merged projections filling the missing region">
+            <figcaption>Q-Warp · all views</figcaption>
+          </figure>
+          <figure>
+            <img src="static/images/horse-weave-4.webp" alt="Completed photo of the horse sculpture and lamp">
+            <figcaption>WEAVE output</figcaption>
+          </figure>
+        </div>
+        <div class="content">
+          <p><strong>R-Warps</strong> keep each projection separate. Black areas show where a view provides no pixels. The <strong>Q-Warp</strong> fills the masked region by taking the nearest projected surface at each pixel across all four views. Switching views above changes the individual projection while the merged result stays fixed.</p>
+          <p>The generator attends to the Q-Warp, the individual R-Warps and the original photos together. It can use a detail visible in one photo even if another surface obscures it in the merged projection.</p>
+        </div>
+        <a class="architecture" href="static/images/architecture.webp" aria-label="Enlarge the WEAVE architecture diagram">
+          <img src="static/images/architecture.webp" alt="WEAVE architecture showing geometry estimation, both warp paths, joint MM-DiT attention and the U-Net adaptation">
+        </a>
+      </div>
+    </section>
+
+    <section class="section studio-quantitative" id="results" data-studio-section="quantitative">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">Quantitative results</h2>
+        <p class="studio-results-intro">After training on MegaDepth, WEAVE reached <strong>18.35 dB</strong> masked PSNR on RealBench without fine-tuning on individual scenes. It took an average of <strong>16.1 seconds per scene</strong> on an NVIDIA A100. On MegaDepth, PSNR increased from 27.49 dB with one reference to 28.28 dB with four.</p>
+        <div class="studio-result-card">
+          <div class="benchmark-picker" role="group" aria-label="Choose benchmark" hidden>
+            <button aria-pressed="true" aria-controls="realbench">RealBench</button>
+            <button aria-pressed="false" aria-controls="single">MegaDepth · 1 reference</button>
+            <button aria-pressed="false" aria-controls="multi">MegaDepth · 4 references</button>
+          </div>
+          <div id="realbench" class="studio-table-scroll" tabindex="0" role="region" aria-label="RealBench · multiple references">
+            <table class="studio-native-table">
+              <caption>RealBench · multiple references</caption>
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DreamSim ↓</th><th scope="col">CLIP ↑</th><th scope="col">DINO ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr class="studio-ours"><th scope="row">WEAVE</th><td>18.35</td><td>0.576</td><td>0.166</td><td>0.027</td><td>0.976</td><td>0.976</td></tr>
+                <tr class="studio-ours"><th scope="row">WEAVE (U-Net)</th><td>15.58</td><td>0.450</td><td>0.342</td><td>0.077</td><td>0.926</td><td>0.931</td></tr>
+                <tr><th scope="row">GeoComplete*</th><td>17.32</td><td>0.578</td><td>0.197</td><td>0.036</td><td>0.987</td><td>0.986</td></tr>
+                <tr><th scope="row">RealFill*</th><td>14.78</td><td>0.424</td><td>0.431</td><td>0.077</td><td>0.962</td><td>0.948</td></tr>
+                <tr><th scope="row">Nano Banana Pro</th><td>13.56</td><td>0.371</td><td>0.434</td><td>0.077</td><td>0.943</td><td>0.937</td></tr>
+                <tr><th scope="row">TransFill</th><td>13.28</td><td>0.404</td><td>0.542</td><td>0.192</td><td>0.866</td><td>0.860</td></tr>
+                <tr><th scope="row">FLUX.1 Fill [dev]</th><td>12.81</td><td>0.334</td><td>0.534</td><td>0.168</td><td>0.847</td><td>0.828</td></tr>
+                <tr><th scope="row">LeftRefill†</th><td>12.29</td><td>0.364</td><td>0.461</td><td>0.108</td><td>0.900</td><td>0.916</td></tr>
+                <tr><th scope="row">FLUX.2 [klein] 9B</th><td>12.17</td><td>0.311</td><td>0.517</td><td>0.109</td><td>0.921</td><td>0.910</td></tr>
+                <tr><th scope="row">GPT Image 2</th><td>12.14</td><td>0.339</td><td>0.478</td><td>0.090</td><td>0.940</td><td>0.923</td></tr>
+                <tr><th scope="row">CorrFill†</th><td>12.10</td><td>0.360</td><td>0.451</td><td>0.095</td><td>0.919</td><td>0.916</td></tr>
+                <tr><th scope="row">FLUX.2 [klein] 4B</th><td>11.65</td><td>0.288</td><td>0.549</td><td>0.104</td><td>0.925</td><td>0.911</td></tr>
+                <tr><th scope="row">FLUX.2 [dev]</th><td>10.97</td><td>0.280</td><td>0.583</td><td>0.116</td><td>0.918</td><td>0.904</td></tr>
+                <tr><th scope="row">Adobe Generative Fill</th><td>10.92</td><td>0.311</td><td>0.598</td><td>0.212</td><td>0.898</td><td>0.851</td></tr>
+                <tr><th scope="row">SD2-Inpaint</th><td>10.63</td><td>0.282</td><td>0.605</td><td>0.213</td><td>0.874</td><td>0.831</td></tr>
+                <tr><th scope="row">Qwen Image Edit 2511</th><td>10.34</td><td>0.255</td><td>0.668</td><td>0.211</td><td>0.851</td><td>0.820</td></tr>
+                <tr><th scope="row">BAGEL</th><td>10.33</td><td>0.250</td><td>0.628</td><td>0.179</td><td>0.873</td><td>0.857</td></tr>
+                <tr><th scope="row">Paint-by-Example</th><td>10.13</td><td>0.244</td><td>0.642</td><td>0.196</td><td>0.837</td><td>0.808</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="single" class="studio-table-scroll" tabindex="0" role="region" aria-label="MegaDepth · 1 reference">
+            <table class="studio-native-table">
+              <caption>MegaDepth · 1 reference</caption>
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DreamSim ↓</th><th scope="col">CLIP ↑</th><th scope="col">DINO ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr class="studio-ours"><th scope="row">WEAVE</th><td>27.49</td><td>0.918</td><td>0.037</td><td>0.014</td><td>0.990</td><td>0.990</td></tr>
+                <tr class="studio-ours"><th scope="row">WEAVE (U-Net)</th><td>26.01</td><td>0.907</td><td>0.049</td><td>0.019</td><td>0.987</td><td>0.982</td></tr>
+                <tr><th scope="row">LeftRefill</th><td>24.75</td><td>0.897</td><td>0.051</td><td>0.021</td><td>0.992</td><td>0.981</td></tr>
+                <tr><th scope="row">CorrFill</th><td>24.72</td><td>0.897</td><td>0.052</td><td>0.021</td><td>0.992</td><td>0.981</td></tr>
+                <tr><th scope="row">FLUX.1 Fill [dev]</th><td>24.99</td><td>0.901</td><td>0.062</td><td>0.034</td><td>0.978</td><td>0.973</td></tr>
+                <tr><th scope="row">Nano Banana Pro</th><td>24.48</td><td>0.894</td><td>0.088</td><td>0.058</td><td>0.971</td><td>0.956</td></tr>
+                <tr><th scope="row">GPT Image 2</th><td>24.41</td><td>0.893</td><td>0.057</td><td>0.022</td><td>0.988</td><td>0.983</td></tr>
+                <tr><th scope="row">FLUX.2 [dev]</th><td>22.30</td><td>0.872</td><td>0.098</td><td>0.073</td><td>0.957</td><td>0.940</td></tr>
+                <tr><th scope="row">FLUX.2 [klein] 9B</th><td>21.06</td><td>0.850</td><td>0.112</td><td>0.071</td><td>0.962</td><td>0.944</td></tr>
+                <tr><th scope="row">FLUX.2 [klein] 4B</th><td>19.11</td><td>0.831</td><td>0.140</td><td>0.101</td><td>0.944</td><td>0.911</td></tr>
+                <tr><th scope="row">Qwen Image Edit 2511</th><td>17.64</td><td>0.830</td><td>0.192</td><td>0.245</td><td>0.849</td><td>0.840</td></tr>
+                <tr><th scope="row">BAGEL</th><td>16.12</td><td>0.813</td><td>0.203</td><td>0.225</td><td>0.863</td><td>0.841</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="multi" class="studio-table-scroll" tabindex="0" role="region" aria-label="MegaDepth · 4 references">
+            <table class="studio-native-table">
+              <caption>MegaDepth · 4 references</caption>
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DreamSim ↓</th><th scope="col">CLIP ↑</th><th scope="col">DINO ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr class="studio-ours"><th scope="row">WEAVE</th><td>28.28</td><td>0.925</td><td>0.033</td><td>0.012</td><td>0.991</td><td>0.991</td></tr>
+                <tr class="studio-ours"><th scope="row">WEAVE (U-Net)</th><td>26.48</td><td>0.911</td><td>0.046</td><td>0.016</td><td>0.992</td><td>0.984</td></tr>
+                <tr><th scope="row">LeftRefill†</th><td>23.80</td><td>0.890</td><td>0.062</td><td>0.034</td><td>0.988</td><td>0.970</td></tr>
+                <tr><th scope="row">CorrFill†</th><td>23.71</td><td>0.890</td><td>0.063</td><td>0.034</td><td>0.988</td><td>0.970</td></tr>
+                <tr><th scope="row">Nano Banana Pro</th><td>25.09</td><td>0.901</td><td>0.078</td><td>0.047</td><td>0.976</td><td>0.964</td></tr>
+                <tr><th scope="row">GPT Image 2</th><td>24.17</td><td>0.891</td><td>0.060</td><td>0.022</td><td>0.988</td><td>0.982</td></tr>
+                <tr><th scope="row">FLUX.2 [klein] 9B</th><td>19.50</td><td>0.832</td><td>0.141</td><td>0.112</td><td>0.945</td><td>0.913</td></tr>
+                <tr><th scope="row">FLUX.2 [dev]</th><td>18.65</td><td>0.830</td><td>0.162</td><td>0.136</td><td>0.924</td><td>0.894</td></tr>
+                <tr><th scope="row">FLUX.2 [klein] 4B</th><td>17.70</td><td>0.813</td><td>0.177</td><td>0.146</td><td>0.925</td><td>0.881</td></tr>
+                <tr><th scope="row">Qwen Image Edit 2511</th><td>15.74</td><td>0.803</td><td>0.231</td><td>0.362</td><td>0.759</td><td>0.754</td></tr>
+                <tr><th scope="row">BAGEL</th><td>16.19</td><td>0.808</td><td>0.208</td><td>0.250</td><td>0.865</td><td>0.816</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="studio-result-note">Arrows indicate whether higher or lower is better. RealBench measures PSNR, SSIM and LPIPS in the masked region. * Per-scene fine-tuning. † Single-reference checkpoint evaluated with one sampled reference.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <dialog class="studio-lightbox" aria-labelledby="photo-title">
+    <div class="studio-lightbox-header">
+      <span id="photo-title"></span>
+      <form method="dialog"><button class="studio-control">Close</button></form>
+    </div>
+    <img alt="">
+  </dialog>
+
+  <footer class="studio-footer">
+  <div class="footer-logo">PLAN Lab</div>
+  <div class="footer-socials">
+    <a href="https://github.com/PLAN-Lab" target="_blank" rel="noreferrer" class="footer-link"><i class="fa-brands fa-github footer-icon"></i><span>GitHub</span></a>
+    <a href="https://huggingface.co/PLAN-Lab" target="_blank" rel="noreferrer" class="footer-link"><span class="footer-icon">🤗</span><span>Hugging Face</span></a>
+  </div>
+  <div class="footer-copy">Website built by <a href="../../member.html?id=adheesh-juvekar">Adheesh Juvekar</a>, <a href="../../member.html?id=kiet-nguyen">Kiet A. Nguyen</a>, <a href="../../member.html?id=ismini-lourentzou">Ismini Lourentzou</a> | Logo Designed by <a href="../../member.html?id=kiet-nguyen">Kiet Nguyen</a>
+</div>
+  <div class="footer-copy">© 2026 PLAN Lab</div>
+</footer>
+
+
+</body>
+</html>
