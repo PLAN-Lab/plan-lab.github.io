@@ -1100,9 +1100,9 @@
       "links": {
         "website": "/projects/prima/",
         "paper": "https://arxiv.org/pdf/2412.15209",
-        "code": "",
+        "code": "https://github.com/PLAN-Lab/PRIMA",
         "video": "",
-        "data": ""
+        "data": "https://huggingface.co/datasets/PLAN-Lab/M4Seg"
       },
       "venueAbbr": "WACV 2027"
     },
