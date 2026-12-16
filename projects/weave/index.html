@@ -16,10 +16,10 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/projects.css?v=project-pages-static-v4">
   <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
-  <link rel="stylesheet" href="static/weave.css?v=2">
+  <link rel="stylesheet" href="static/weave.css?v=3">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
   <script src="../../assets/js/project-pages.js?v=project-pages-static-v4" defer></script>
-  <script src="static/weave.js?v=2" defer></script>
+  <script src="static/weave.js?v=3" defer></script>
 </head>
 <body class="page-project project-studio weave-page" data-project-presentation="static">
   <div id="canvas-container"></div>
@@ -77,23 +77,37 @@
     <section class="studio-feature" id="examples" data-studio-section="examples" aria-label="Interactive RealBench and MegaDepth examples">
       <div class="scene-picker" role="group" aria-label="Select a scene" hidden>
         <button data-scene="milan" aria-pressed="true"><img src="static/images/milan-weave-3.webp" alt="">Milan</button>
-        <button data-scene="cat" aria-pressed="false"><img src="static/images/cat-weave-4.webp" alt="">Cat</button>
+        <button data-scene="arch" aria-pressed="false"><img src="static/images/arch-weave-4.webp" alt="">Paris</button>
         <button data-scene="dessert" aria-pressed="false"><img src="static/images/dessert-weave-3.webp" alt="">Dessert</button>
-        <button data-scene="petra" aria-pressed="false"><img src="static/images/petra-weave-4.webp" alt="">Petra</button>
+        <button data-scene="venice" aria-pressed="false"><img src="static/images/venice-weave-4.webp" alt="">Venice</button>
         <button data-scene="horse" aria-pressed="false"><img src="static/images/horse-weave-4.webp?v=2" alt="">Horse</button>
-        <button data-scene="mosaic" aria-pressed="false"><img src="static/images/mosaic-weave-4.webp" alt="">Mosaic</button>
-        <button data-scene="feeder" aria-pressed="false"><img src="static/images/feeder-weave-3.webp" alt="">Feeder</button>
-        <button data-scene="spires" aria-pressed="false"><img src="static/images/spires-weave-4.webp" alt="">Spires</button>
-        <button data-scene="board" aria-pressed="false"><img src="static/images/board-weave-2.webp" alt="">Board</button>
-        <button data-scene="market" aria-pressed="false"><img src="static/images/market-weave-4.webp" alt="">Market</button>
+        <button data-scene="station" aria-pressed="false"><img src="static/images/station-weave-4.webp" alt="">Station</button>
+        <button data-scene="trevi" aria-pressed="false"><img src="static/images/trevi-weave-4.webp" alt="">Trevi</button>
+        <button data-scene="mural" aria-pressed="false"><img src="static/images/mural-weave-4.webp" alt="">Mural</button>
+        <button data-scene="munich" aria-pressed="false"><img src="static/images/munich-weave-4.webp" alt="">Munich</button>
+        <button data-scene="bridge" aria-pressed="false"><img src="static/images/bridge-weave-4.webp" alt="">Bridge</button>
       </div>
+      <!-- Turn each binary benchmark mask into the paper's overlay without changing the mask data. -->
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <filter id="paint-mask" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feColorMatrix type="luminanceToAlpha" result="hole"/>
+            <feMorphology in="hole" operator="dilate" radius="2.5" result="edge"/>
+            <feFlood flood-color="#a81cdc"/>
+            <feComposite in2="edge" operator="in" result="outline"/>
+            <feFlood flood-color="#533084"/>
+            <feComposite in2="hole" operator="in" result="fill"/>
+            <feMerge><feMergeNode in="outline"/><feMergeNode in="fill"/></feMerge>
+          </filter>
+        </defs>
+      </svg>
       <div class="demo">
         <div class="comparison">
           <img id="prediction" src="static/images/milan-weave-3.webp" alt="WEAVE reconstruction of Milan Cathedral" width="512" height="512" loading="eager">
           <canvas id="completion" width="512" height="512" aria-hidden="true" hidden></canvas>
           <div class="comparison-left">
             <img id="target" src="static/images/milan-target.webp" alt="Milan Cathedral with the center of the façade masked out" loading="eager">
-            <img id="mask" src="static/images/milan-mask.webp" alt="" loading="eager">
+            <img id="mask" class="query-mask" src="static/images/milan-mask.webp" alt="" loading="eager">
             <span class="photo-label" id="left-label">Masked input</span>
           </div>
           <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
@@ -122,7 +136,7 @@
               <button aria-pressed="true" data-mode="input">Masked input</button>
               <button aria-pressed="false" data-mode="truth">Ground truth</button>
             </div>
-            <div id="drag-hint">Drag the divider or use the arrow keys to compare.</div>
+            <div id="drag-hint"><span class="mask-key">Masked region</span>Drag the divider or use the arrow keys to compare.</div>
           </div>
         </div>
       </div>
@@ -130,46 +144,12 @@
 
     <nav class="studio-section-nav" aria-label="On this project page">
       <a href="#examples">Examples</a>
-      <a href="#inscription">Inscription</a>
       <a href="#abstract">Abstract</a>
       <a href="#method">Method</a>
-      <a href="#geometry">Geometry errors</a>
       <a href="#results">Results</a>
+      <a href="#inscription">More references</a>
+      <a href="#geometry">Geometry errors</a>
     </nav>
-
-    <section class="section" id="inscription" data-studio-section="qualitative" aria-labelledby="inscription-title">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3" id="inscription-title">Reading the Reichstag inscription</h2>
-        <div class="content">
-          <p>The mask hides the first letters of <strong>DEM DEUTSCHEN VOLKE</strong>. The first reference shows the façade at a steep angle. As WEAVE gets more frontal views, the marks on the stone become recognizable letters.</p>
-        </div>
-        <div class="inscription-grid">
-          <div>
-            <div class="inscription-inputs">
-              <figure><a href="static/images/inscription/masked.webp"><img loading="lazy" src="static/images/inscription/masked.webp" alt="The purple mask hides the left side of the Reichstag façade"></a><figcaption>Input</figcaption></figure>
-              <figure><a href="static/images/inscription/added1.webp"><img loading="lazy" src="static/images/inscription/added1.webp" alt="First reference, a steep side view of the columns"></a><figcaption>Ref 1</figcaption></figure>
-              <figure><a href="static/images/inscription/added2.webp"><img loading="lazy" src="static/images/inscription/added2.webp" alt="Second reference of the Reichstag"></a><figcaption>Ref 2</figcaption></figure>
-              <figure><a href="static/images/inscription/added3.webp"><img loading="lazy" src="static/images/inscription/added3.webp" alt="Third reference of the Reichstag"></a><figcaption>Ref 3</figcaption></figure>
-              <figure><a href="static/images/inscription/added4.webp"><img loading="lazy" src="static/images/inscription/added4.webp" alt="Fourth reference, a frontal view of the inscription"></a><figcaption>Ref 4</figcaption></figure>
-            </div>
-            <figure class="inscription-photo">
-              <img loading="lazy" width="512" height="512" src="static/images/inscription/flux_pred4.webp" alt="Reichstag façade reconstructed with four references">
-              <figcaption aria-live="polite">WEAVE · 4 references</figcaption>
-            </figure>
-          </div>
-          <div class="inscription-crops">
-            <p id="crop-hint" hidden>Select a detail to see the full photograph.</p>
-            <div class="crop-picker" role="group" aria-label="Show a full view of the inscription">
-              <button data-photo="flux_pred1" aria-pressed="false">1 reference<img loading="lazy" src="static/images/inscription/flux_zoom1.webp" alt="Distorted lettering"></button>
-              <button data-photo="flux_pred2" aria-pressed="false">2 references<img loading="lazy" src="static/images/inscription/flux_zoom2.webp" alt="The first word becomes clearer"></button>
-              <button data-photo="flux_pred3" aria-pressed="false">3 references<img loading="lazy" src="static/images/inscription/flux_zoom3.webp" alt="The letter shapes approach the original"></button>
-              <button data-photo="flux_pred4" aria-pressed="true">4 references<img loading="lazy" src="static/images/inscription/flux_zoom4.webp" alt="DEM DEUTSCHEN"></button>
-              <button data-photo="gt" aria-pressed="false">Ground truth<img loading="lazy" src="static/images/inscription/gt_zoom.webp" alt="Original inscription reading DEM DEUTSCHEN"></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="section" id="abstract" data-studio-section="abstract">
       <div class="container is-max-desktop">
@@ -217,29 +197,6 @@
         <a class="architecture" href="static/images/architecture.webp" aria-label="Enlarge the WEAVE architecture diagram">
           <img src="static/images/architecture.webp" alt="WEAVE architecture showing geometry estimation, both warp paths, joint MM-DiT attention and the U-Net adaptation">
         </a>
-      </div>
-    </section>
-
-    <section class="section" id="geometry" data-studio-section="qualitative" aria-labelledby="geometry-title">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3" id="geometry-title">What if the projection is wrong?</h2>
-        <div class="content">
-          <p>The merged Q-Warp can put a surface in the wrong place. Compare two versions of WEAVE with the same reference photos and Q-Warp. Only the full model can also consult the separate R-Warps.</p>
-        </div>
-        <div class="geometry-picker" role="group" aria-label="Choose a projection error" hidden>
-          <button data-case="natural" aria-pressed="true">Neon sign</button>
-          <button data-case="perturbed" aria-pressed="false">Gallery wall</button>
-        </div>
-        <div class="warp-grid geometry-grid">
-          <figure><a href="static/images/geometry/natural-qwarp.webp"><img loading="lazy" src="static/images/geometry/natural-qwarp.webp" alt="Neon sign · Merged Q-Warp"></a><figcaption>Merged Q-Warp</figcaption></figure>
-          <figure><a href="static/images/geometry/natural-weave_no_rwarps.webp"><img loading="lazy" src="static/images/geometry/natural-weave_no_rwarps.webp" alt="Neon sign · Without R-Warps"></a><figcaption>Without R-Warps</figcaption></figure>
-          <figure><a href="static/images/geometry/natural-weave.webp"><img loading="lazy" src="static/images/geometry/natural-weave.webp" alt="Neon sign · Full WEAVE"></a><figcaption>Full WEAVE</figcaption></figure>
-          <figure><a href="static/images/geometry/natural-ground_truth.webp"><img loading="lazy" src="static/images/geometry/natural-ground_truth.webp" alt="Neon sign · Ground truth"></a><figcaption>Ground truth</figcaption></figure>
-        </div>
-        <div class="content">
-          <p id="geometry-note" aria-live="polite">In this scene, the geometry model misaligns the neon elephant and the counter. Look inside the purple boxes. With R-Warps, WEAVE brings the sign’s outline and the back edge of the counter closer to the original photograph.</p>
-          <p>Across RealBench, adding R-Warps to the original photos and Q-Warp raises masked PSNR from <strong>17.02 to 18.35 dB</strong>.</p>
-        </div>
       </div>
     </section>
 
@@ -329,13 +286,90 @@
       </div>
     </section>
 
+    <section class="section" id="inscription" data-studio-section="qualitative" aria-labelledby="inscription-title">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3" id="inscription-title">WEAVE recovers finer details with more reference photos</h2>
+        <div class="content">
+          <p>The mask hides the start of the inscription <strong>DEM DEUTSCHEN VOLKE</strong> on the Reichstag in Berlin. The first reference shows the façade at a steep angle. As WEAVE gets more frontal views, the marks on the stone become recognizable letters.</p>
+        </div>
+        <div class="inscription-grid">
+          <div>
+            <div class="inscription-inputs">
+              <figure>
+                <button class="masked-photo" aria-label="Enlarge the masked input">
+                  <img loading="lazy" src="static/images/inscription/gt.webp" alt="The purple mask hides the left side of the Reichstag façade">
+                  <img loading="lazy" class="query-mask" src="static/images/inscription/mask.webp" alt="">
+                </button>
+                <figcaption>Input</figcaption>
+              </figure>
+              <figure><a href="static/images/inscription/added1.webp"><img loading="lazy" src="static/images/inscription/added1.webp" alt="First reference, a steep side view of the columns"></a><figcaption>Ref 1</figcaption></figure>
+              <figure><a href="static/images/inscription/added2.webp"><img loading="lazy" src="static/images/inscription/added2.webp" alt="Second reference of the Reichstag"></a><figcaption>Ref 2</figcaption></figure>
+              <figure><a href="static/images/inscription/added3.webp"><img loading="lazy" src="static/images/inscription/added3.webp" alt="Third reference of the Reichstag"></a><figcaption>Ref 3</figcaption></figure>
+              <figure><a href="static/images/inscription/added4.webp"><img loading="lazy" src="static/images/inscription/added4.webp" alt="Fourth reference, a frontal view of the inscription"></a><figcaption>Ref 4</figcaption></figure>
+            </div>
+            <figure class="inscription-photo">
+              <a href="static/images/inscription/flux_pred4.webp">
+                <img loading="lazy" width="512" height="512" src="static/images/inscription/flux_pred4.webp" alt="Reichstag façade reconstructed with four references">
+                <img loading="lazy" class="inscription-detail" src="static/images/inscription/flux_zoom4.webp" alt="">
+              </a>
+              <figcaption>WEAVE · 4 references</figcaption>
+            </figure>
+          </div>
+          <div class="inscription-crops">
+            <div id="crop-hint" hidden>
+              <button id="playback" aria-controls="inscription-steps">Pause</button>
+              <span>Select a detail to pause and inspect the full photo.</span>
+            </div>
+            <div id="inscription-steps" class="crop-picker" role="group" aria-label="Show a full view of the inscription">
+              <button data-photo="flux_pred1" aria-pressed="false">1 reference<img loading="lazy" src="static/images/inscription/flux_zoom1.webp" alt="Distorted lettering"></button>
+              <button data-photo="flux_pred2" aria-pressed="false">2 references<img loading="lazy" src="static/images/inscription/flux_zoom2.webp" alt="The first word becomes clearer"></button>
+              <button data-photo="flux_pred3" aria-pressed="false">3 references<img loading="lazy" src="static/images/inscription/flux_zoom3.webp" alt="The letter shapes approach the original"></button>
+              <button data-photo="flux_pred4" aria-pressed="true">4 references<img loading="lazy" src="static/images/inscription/flux_zoom4.webp" alt="DEM DEUTSCHEN"></button>
+              <button data-photo="gt" aria-pressed="false">Ground truth<img loading="lazy" src="static/images/inscription/gt_zoom.webp" alt="Original inscription reading DEM DEUTSCHEN"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="geometry" data-studio-section="qualitative" aria-labelledby="geometry-title">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3" id="geometry-title">What if the <span style="white-space:nowrap">Q-Warp</span> is wrong?</h2>
+        <div class="content">
+          <p>The merged Q-Warp can put a surface in the wrong place. Compare two versions of WEAVE with the same reference photos and Q-Warp. Only the full model can also consult the separate R-Warps.</p>
+        </div>
+        <div class="geometry-controls" hidden>
+          <div class="geometry-picker" role="group" aria-label="Choose a projection error">
+            <button data-case="natural" aria-pressed="true">Neon sign</button>
+            <button data-case="perturbed" aria-pressed="false">Gallery wall</button>
+          </div>
+          <div class="region-picker" role="group" aria-label="Zoom all four images">
+            <button aria-pressed="true">Full view</button>
+            <button aria-pressed="false">Elephant</button>
+            <button aria-pressed="false">Counter</button>
+          </div>
+        </div>
+        <div id="geometry-hint" hidden>Choose a detail to zoom all four views. <span>Move over a photo to highlight the same spot in each view. </span>Select a photo to enlarge it.</div>
+        <div class="warp-grid geometry-grid">
+          <figure><a href="static/images/geometry/natural-qwarp.webp?v=3"><img loading="lazy" src="static/images/geometry/natural-qwarp.webp?v=3" alt="Neon sign · Merged Q-Warp"></a><figcaption>Merged Q-Warp</figcaption></figure>
+          <figure><a href="static/images/geometry/natural-weave_no_rwarps.webp?v=3"><img loading="lazy" src="static/images/geometry/natural-weave_no_rwarps.webp?v=3" alt="Neon sign · Without R-Warps"></a><figcaption>Without R-Warps</figcaption></figure>
+          <figure><a href="static/images/geometry/natural-weave.webp?v=3"><img loading="lazy" src="static/images/geometry/natural-weave.webp?v=3" alt="Neon sign · Full WEAVE"></a><figcaption>Full WEAVE</figcaption></figure>
+          <figure><a href="static/images/geometry/natural-ground_truth.webp?v=3"><img loading="lazy" src="static/images/geometry/natural-ground_truth.webp?v=3" alt="Neon sign · Ground truth"></a><figcaption>Ground truth</figcaption></figure>
+        </div>
+        <div class="content">
+          <p id="geometry-note" aria-live="polite">In this scene, the geometry model misaligns the neon elephant and the counter. With R-Warps, WEAVE brings the sign’s outline and the back edge of the counter closer to the original photograph.</p>
+          <p>Across RealBench, adding R-Warps to the original photos and Q-Warp raises masked PSNR from <strong>17.02 to 18.35 dB</strong>.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
   <dialog class="studio-lightbox" aria-labelledby="photo-title">
     <div class="studio-lightbox-header">
       <span id="photo-title"></span>
       <form method="dialog"><button class="studio-control">Close</button></form>
     </div>
-    <img alt="">
+    <div class="lightbox-photo"><img alt=""></div>
   </dialog>
 
   <footer class="studio-footer">

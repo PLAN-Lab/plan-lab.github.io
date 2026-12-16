@@ -1,47 +1,48 @@
 (() => {
   'use strict';
 
-  // Counts are the saved runs for each scene, in reference order.
+  // Only counts shown in the teaser, RealBench, perturbation and MegaDepth figures.
+  // MegaDepth IDs are the archived md_diverse directories in display order.
   const scenes = {
     milan: {
       title: 'Milan Cathedral', counts: [3], split: 46,
       note: document.querySelector('#scene-note').textContent,
     },
-    cat: {
-      title: 'Cat on a sofa', counts: [4], split: 43,
-      note: 'Most of the photograph is missing. Compare the tabby’s face and the folds of the blanket with the original photograph.',
+    arch: { // 009
+      title: 'Arc de Triomphe', counts: [4], split: 48, dataset: 'MegaDepth',
+      note: 'Follow the curve of the arch through the missing region. Switch to ground truth to compare the relief on the left pillar.',
     },
     dessert: {
       title: 'Dessert tray', counts: [1, 2, 3], split: 61,
-      note: 'Try one, two, then three reference photos. Watch how the pastries in the lower-right bowl change shape as more of the tray comes into view.',
+      note: 'Compare the three examples from the paper’s teaser. Look at the shape of the pastries in the lower-right bowl as you switch reference counts.',
     },
-    petra: {
-      title: 'The Treasury at Petra', counts: [1, 4], split: 46,
-      note: 'The entire upper façade is missing. Switch between one and four reference photos to compare the columns and the central pavilion.',
+    venice: { // 021
+      title: 'Venice canal', counts: [4], split: 63, dataset: 'MegaDepth',
+      note: 'A long stroke crosses the canal and hides a row of façades. Compare the windows on the right and their reflections in the water.',
     },
     horse: {
-      title: 'Horse sculpture', counts: [1, 4], split: 34,
-      note: 'The lamp and the framed print are visible in the input. Compare how one and four reference photos guide the reconstruction of the horse beneath the lamp.',
+      title: 'Horse sculpture', counts: [4], split: 34,
+      note: 'The lamp and framed print are visible in the input. Look at how the horse’s silhouette fits beneath the lamp.',
     },
-    mosaic: {
-      title: 'Mosaic lizard', counts: [1, 2, 3, 4], split: 44, dataset: 'MegaDepth',
-      note: 'A brushstroke crosses the blue and yellow tiles. Follow the grout lines across the mask, then compare individual tile shapes with the original.',
+    station: { // 014
+      title: 'Grand Central Terminal', counts: [4], split: 57, dataset: 'MegaDepth',
+      note: 'The mask crosses the flag and two arched windows. Follow the rows of windowpanes from the sunlit center into the darker part of the hall.',
     },
-    feeder: {
-      title: 'Cat feeder', counts: [3], split: 38,
-      note: 'The mask follows the outline of the feeder and its bowls. Look for the curved metal rims and the shadows they cast on the floor.',
+    trevi: { // 026
+      title: 'Trevi Fountain', counts: [4], split: 36, dataset: 'MegaDepth',
+      note: 'Compare the folds of the drapery on the central statue with the stone carving in the original photograph.',
     },
-    spires: {
-      title: 'Cathedral tracery', counts: [1, 2, 3, 4], split: 47, dataset: 'MegaDepth',
-      note: 'Several thin strokes cross the stonework and the sky. Drag across the central window to see how WEAVE connects the carved patterns on either side.',
+    mural: { // 007
+      title: 'Artwork beneath an arch', counts: [4], split: 57, dataset: 'MegaDepth',
+      note: 'Two separate regions are missing. Drag across the figures at the bottom, then compare the gold background on the right.',
     },
-    board: {
-      title: 'Tabletop game', counts: [2], split: 51,
-      note: 'The whole circular board is missing. Compare the colors and grouping of the pieces with the original photograph.',
+    munich: { // 043
+      title: 'Munich skyline', counts: [4], split: 67, dataset: 'MegaDepth',
+      note: 'The twin towers on the left are visible in the input. The mask covers the spire on the right and the rooftops around it.',
     },
-    market: {
-      title: 'Market signs', counts: [1, 2, 3, 4], split: 49, dataset: 'MegaDepth',
-      note: 'The mask crosses two signs at different heights. Compare how the lettering changes as the model gets more views of the market.',
+    bridge: { // 029
+      title: 'Ponte Vecchio', counts: [4], split: 44, dataset: 'MegaDepth',
+      note: 'Trace the roofline along the bridge, then compare the shutters and the stone pier beneath the shops.',
     },
   };
 
@@ -73,19 +74,25 @@
   slider.hidden = false;
   document.querySelector('.comparison-controls').hidden = false;
 
+  function markSelected(group, button) {
+    for (const item of group.children) item.setAttribute('aria-pressed', String(item === button));
+  }
+
   function choose(group, onSelect) {
     group.hidden = false;
     group.addEventListener('click', event => {
       const button = event.target.closest('button');
       if (!button) return;
-      for (const item of group.children) item.setAttribute('aria-pressed', String(item === button));
+      markSelected(group, button);
       onSelect(button);
     });
   }
 
   function showPrediction(count) {
     const title = scenes[current].title;
-    prediction.src = images + current + '-weave-' + count + '.webp' + (current === 'horse' ? '?v=2' : '');
+    const file = current + '-weave-' + count + '.webp';
+    const versions = {'horse-weave-4.webp': '?v=2', 'dessert-weave-1.webp': '?v=3'};
+    prediction.src = images + file + (versions[file] || '');
     prediction.alt = title + ' reconstructed by WEAVE with ' + count + (count === 1 ? ' reference' : ' references');
     renderCompletion(prediction.src);
     [...references.children].forEach((link, index) => {
@@ -95,6 +102,7 @@
   }
 
   function updateLabel() {
+    document.querySelector('.mask-key').hidden = mask.hidden;
     label.textContent = mask.hidden ? 'Ground truth' : 'Masked input';
     target.alt = scenes[current].title + ' — ' + label.textContent;
     updateSplit();
@@ -173,19 +181,58 @@
 
   const crops = document.querySelector('.crop-picker');
   const fullPhoto = document.querySelector('.inscription-photo');
-  document.querySelector('#crop-hint').hidden = false;
-  choose(crops, button => {
+  const playback = document.querySelector('#playback');
+  const steps = [...crops.querySelectorAll('button:not([data-photo="gt"])')];
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let inView = false;
+  let timer;
+  let step = -1;
+
+  function showInscription(button) {
+    step = steps.indexOf(button);
     const truth = button.dataset.photo === 'gt';
     const caption = (truth ? '' : 'WEAVE · ') + button.textContent;
     const photo = fullPhoto.querySelector('img');
-    photo.src = images + 'inscription/' + button.dataset.photo + '.webp';
+    fullPhoto.querySelector('a').href = photo.src = images + 'inscription/' + button.dataset.photo + '.webp';
     photo.alt = 'Reichstag façade · ' + caption;
+    fullPhoto.querySelector('.inscription-detail').src = button.querySelector('img').src;
     fullPhoto.querySelector('figcaption').textContent = caption;
-    const count = [...crops.children].indexOf(button) + 1;
     document.querySelectorAll('.inscription-inputs figure').forEach((figure, i) => {
-      figure.classList.toggle('unused', i > 0 && (truth || i > count));
+      figure.classList.toggle('unused', i > step + 1);
     });
+  }
+
+  function advanceInscription() {
+    const next = steps[(step + 1) % steps.length];
+    markSelected(crops, next);
+    showInscription(next);
+  }
+
+  function updatePlayback() {
+    clearInterval(timer);
+    playback.textContent = playing ? 'Pause' : 'Play';
+    if (playing && inView && !document.hidden) {
+      timer = setInterval(advanceInscription, 2600);
+    }
+  }
+  playback.addEventListener('click', () => {
+    playing = !playing;
+    if (playing && step < 0) advanceInscription();
+    if (playing && !inView) fullPhoto.scrollIntoView({block: 'center'});
+    updatePlayback();
   });
+  choose(crops, button => {
+    playing = false;
+    updatePlayback();
+    showInscription(button);
+  });
+  document.querySelector('#crop-hint').hidden = false;
+  advanceInscription();
+  document.addEventListener('visibilitychange', updatePlayback);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .5;
+    updatePlayback();
+  }, {threshold: .5}).observe(fullPhoto);
 
   const views = document.querySelector('.warp-picker');
   choose(views, button => {
@@ -199,19 +246,56 @@
   });
 
   const geometryNote = document.querySelector('#geometry-note');
-  const geometryNotes = {
-    natural: geometryNote.textContent,
-    perturbed: 'Here the researchers deliberately perturbed camera pose and depth for the Q-Warp alone. Without R-Warps, the paintings overlap on the left and the rightmost frame is too wide. The full model separates the frames and recovers more of the wall.',
+  const grid = document.querySelector('.geometry-grid');
+  const regions = document.querySelector('.region-picker');
+  const examples = {
+    natural: {
+      note: geometryNote.textContent,
+      details: [
+        {name: 'Elephant', origin: '75% 0%', zoom: 2},
+        {name: 'Counter', origin: '100% 85%', zoom: 2},
+      ],
+    },
+    perturbed: {
+      note: 'Here we deliberately changed the camera pose and depth for the Q-Warp alone. Without R-Warps, the paintings overlap on the left and the rightmost frame is too wide. The full model separates the frames and recovers more of the wall.',
+      details: [
+        {name: 'Left frames', origin: '0% 45%', zoom: 1.45},
+        {name: 'Musicians', origin: '100% 45%', zoom: 1.4},
+      ],
+    },
   };
+  let example = examples.natural;
+  function zoomRegion(button) {
+    const detail = example.details[[...regions.children].indexOf(button) - 1];
+    grid.style.setProperty('--origin', detail ? detail.origin : 'center');
+    grid.style.setProperty('--zoom', detail ? detail.zoom : 1);
+  }
+  document.querySelector('.geometry-controls').hidden = false;
+  document.querySelector('#geometry-hint').hidden = false;
+  choose(regions, zoomRegion);
   choose(document.querySelector('.geometry-picker'), button => {
-    const example = button.dataset.case;
-    document.querySelectorAll('.geometry-grid a').forEach(link => {
+    const name = button.dataset.case;
+    example = examples[name];
+    example.details.forEach((detail, i) => regions.children[i + 1].textContent = detail.name);
+    markSelected(regions, regions.firstElementChild);
+    zoomRegion(regions.firstElementChild);
+    grid.querySelectorAll('a').forEach(link => {
       const image = link.querySelector('img');
-      const url = link.getAttribute('href').replace(/(natural|perturbed)-/, example + '-');
+      const url = link.getAttribute('href').replace(/(natural|perturbed)-/, name + '-');
       link.href = image.src = url;
       image.alt = button.textContent + ' · ' + link.nextElementSibling.textContent;
     });
-    geometryNote.textContent = geometryNotes[example];
+    geometryNote.textContent = example.note;
+  });
+  grid.querySelectorAll('a').forEach(link => {
+    link.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      const rect = link.getBoundingClientRect();
+      grid.style.setProperty('--spot-x', (event.clientX - rect.left) / rect.width * 100 + '%');
+      grid.style.setProperty('--spot-y', (event.clientY - rect.top) / rect.height * 100 + '%');
+      grid.classList.add('inspecting');
+    });
+    link.addEventListener('pointerleave', () => grid.classList.remove('inspecting'));
   });
 
   const tables = document.querySelectorAll('#results .studio-table-scroll');
@@ -224,12 +308,19 @@
 
   const dialog = document.querySelector('.studio-lightbox');
   document.addEventListener('click', event => {
-    const link = event.target.closest('main a[href$=".webp"]');
+    const link = event.target.closest('main a[href*=".webp"], .masked-photo');
     if (!link || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const image = dialog.querySelector('img');
-    image.src = link.href;
-    image.alt = link.querySelector('img').alt;
+    if (link.closest('#inscription')) {
+      playing = false;
+      updatePlayback();
+    }
+    const frame = dialog.querySelector('.lightbox-photo');
+    const image = link.querySelector('img').cloneNode();
+    image.loading = 'eager';
+    frame.replaceChildren(image);
+    const overlay = link.querySelector('.query-mask');
+    if (overlay) frame.append(overlay.cloneNode());
     dialog.querySelector('#photo-title').textContent = image.alt;
     dialog.showModal();
   });
