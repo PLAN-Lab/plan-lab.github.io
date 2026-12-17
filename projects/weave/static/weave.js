@@ -10,7 +10,7 @@
     },
     arch: { // 009
       title: 'Arc de Triomphe', counts: [4], split: 48, dataset: 'MegaDepth',
-      note: 'Follow the curve of the arch through the missing region. Switch to ground truth to compare the relief on the left pillar.',
+      note: 'Follow the curve of the arch through the missing region. Look for the carved relief on the left pillar.',
     },
     dessert: {
       title: 'Dessert tray', counts: [1, 2, 3], split: 61,
@@ -26,11 +26,11 @@
     },
     louvre: { // 005
       title: 'The Louvre', counts: [4], split: 42, dataset: 'MegaDepth',
-      note: 'Follow the roofline from the sky to the central pavilion. Compare the carved figures between the windows with the original photo.',
+      note: 'Follow the roofline from the sky to the central pavilion. Look for the carved figures between the windows.',
     },
     trevi: { // 026
       title: 'Trevi Fountain', counts: [4], split: 36, dataset: 'MegaDepth',
-      note: 'Compare the folds of the drapery on the central statue with the stone carving in the original photograph.',
+      note: 'Look at the folds of the drapery on the central statue and the shadows between them.',
     },
     mural: { // 007
       title: 'Artwork beneath an arch', counts: [4], split: 57, dataset: 'MegaDepth',
@@ -50,10 +50,9 @@
   const comparison = document.querySelector('#examples .comparison');
   const slider = document.querySelector('#split');
   const mask = document.querySelector('#mask');
-  const target = document.querySelector('#target');
+  const maskedInput = document.querySelector('#masked-input');
   const prediction = document.querySelector('#prediction');
   const completion = document.querySelector('#completion');
-  const fill = completion.cloneNode();
   const counts = document.querySelector('#counts');
   const references = document.querySelector('.references');
   let current = 'milan';
@@ -81,7 +80,6 @@
   }
 
   const updateSplit = setupDivider(comparison);
-  document.querySelector('.comparison-controls').hidden = false;
 
   function markSelected(group, button) {
     for (const item of group.children) item.setAttribute('aria-pressed', String(item === button));
@@ -110,42 +108,25 @@
     });
   }
 
-  function updateLabel() {
-    document.querySelector('.mask-key').hidden = mask.hidden;
-    const label = mask.hidden ? 'Ground truth' : 'Masked input';
-    target.alt = scenes[current].title + ' — ' + label;
-    updateSplit(label);
-  }
-
   // Composite the raw MegaDepth runs at native resolution before scaling.
   // Only the prediction supplies pixels inside the white part of the mask.
   async function renderCompletion(src) {
     completion.hidden = true;
     if (scenes[current].dataset !== 'MegaDepth') return;
     try {
-      await Promise.all([mask.decode(), target.decode(), prediction.decode()]);
+      await Promise.all([mask.decode(), maskedInput.decode(), prediction.decode()]);
     } catch {
       return; // A different scene may have started loading.
     }
     if (prediction.src !== src) return;
-    // Use canvas blend modes so opening the page locally needs no pixel readback.
-    // The two terms (prediction × mask and target × inverse mask) never overlap.
-    const hole = fill.getContext('2d');
-    hole.globalCompositeOperation = 'copy';
-    hole.drawImage(mask, 0, 0);
-    hole.globalCompositeOperation = 'multiply';
-    hole.drawImage(prediction, 0, 0);
-
+    // The input is black inside the mask, so the two layers have disjoint support.
     const ctx = completion.getContext('2d');
     ctx.globalCompositeOperation = 'copy';
-    ctx.fillStyle = 'white';
-    ctx.fillRect(0, 0, completion.width, completion.height);
-    ctx.globalCompositeOperation = 'difference';
     ctx.drawImage(mask, 0, 0);
     ctx.globalCompositeOperation = 'multiply';
-    ctx.drawImage(target, 0, 0);
+    ctx.drawImage(prediction, 0, 0);
     ctx.globalCompositeOperation = 'lighter';
-    ctx.drawImage(fill, 0, 0);
+    ctx.drawImage(maskedInput, 0, 0);
     completion.hidden = false;
   }
 
@@ -157,9 +138,10 @@
     document.querySelector('#scene-title').textContent = scene.title;
     document.querySelector('#scene-note').textContent = scene.note;
     slider.value = scene.split;
-    target.src = images + name + '-target.webp';
+    maskedInput.src = images + name + '-input.webp';
+    maskedInput.alt = scene.title + ' — masked input';
     mask.src = images + name + '-mask.webp';
-    updateLabel();
+    updateSplit('Masked input');
 
     counts.hidden = scene.counts.length === 1;
     counts.replaceChildren(...scene.counts.map(count => {
@@ -182,16 +164,12 @@
 
   choose(counts, button => showPrediction(Number(button.textContent)));
   choose(document.querySelector('.scene-picker'), button => loadScene(button.dataset.scene));
-  choose(document.querySelector('#examples .compare-mode'), button => {
-    mask.hidden = button.dataset.mode === 'truth';
-    updateLabel();
-  });
   loadScene(current);
 
   const crops = document.querySelector('.crop-picker');
   const fullPhoto = document.querySelector('.inscription-photo');
   const playback = document.querySelector('#playback');
-  const steps = [...crops.querySelectorAll('button:not([data-photo="gt"])')];
+  const steps = [...crops.children];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let playing = !reducedMotion.matches;
   let inView = false;
@@ -201,11 +179,11 @@
   // Stack the lazy-loaded views so the full image and its crop fade together.
   const template = fullPhoto.querySelector('a');
   const slides = new Map();
-  for (const button of crops.children) {
+  for (const button of steps) {
     const slide = template.cloneNode(true);
     const photo = slide.querySelector('img');
     slide.href = photo.src = images + 'inscription/' + button.dataset.photo + '.webp';
-    photo.alt = 'Reichstag façade · ' + button.textContent;
+    photo.alt = 'Reichstag façade · ' + button.textContent.trim();
     slide.querySelector('.inscription-detail').src = button.querySelector('img').src;
     slide.inert = true;
     slides.set(button, slide);
@@ -228,7 +206,8 @@
     slide.getAnimations().forEach(animation => animation.cancel());
     slide.inert = false;
     activeSlide = slide;
-    fullPhoto.querySelector('figcaption').textContent = (truth ? '' : 'WEAVE · ') + button.textContent;
+    fullPhoto.querySelector('figcaption').textContent = truth ? 'Ground truth' : 'WEAVE · ' + button.textContent.trim();
+    fullPhoto.querySelector('.inscription-scores').hidden = truth;
     document.querySelector('#full-psnr').textContent = truth ? '—' : button.dataset.fullPsnr + ' dB';
     document.querySelector('#mask-psnr').textContent = truth ? '—' : button.dataset.maskPsnr + ' dB';
     document.querySelectorAll('.inscription-inputs figure').forEach((figure, i) => {
@@ -251,7 +230,6 @@
   }
   playback.addEventListener('click', () => {
     playing = !playing;
-    if (playing && step < 0) advanceInscription();
     if (playing && !inView) fullPhoto.scrollIntoView({block: 'center'});
     updatePlayback();
   });

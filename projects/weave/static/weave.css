@@ -174,18 +174,21 @@
 .generalization-demo .comparison-right .photo-label { right: 10px; }
 /* Each paper figure has square padding. Align its photo area in the two layers. */
 .generalization-demo .comparison img { transform: scale(1.18); }
-.denim { --reference-padding: 2%; }
-.henley { --reference-padding: 2% 0; }
-.denim .comparison img { transform: scale(1.025); }
-.denim .comparison > img { transform: scale(1.011); }
-.henley .comparison { width: 70.47%; justify-self: center; aspect-ratio: 451 / 640; }
-.henley .comparison img {
+.street { --reference-padding: 2% 0; --photo-width: 483; }
+.street .divider i { top: 72%; }
+.henley { --reference-padding: 2% 0; --photo-width: 451; }
+#completeme .comparison {
+  width: calc(100% * var(--photo-width) / 640);
+  justify-self: center;
+  aspect-ratio: var(--photo-width) / 640;
+}
+#completeme .comparison img {
   max-width: none;
-  width: calc(100% * 640 / 451);
+  width: calc(100% * 640 / var(--photo-width));
   left: 50%;
   transform: translateX(-50%) scaleX(1.01);
 }
-.henley .comparison > img { transform: translateX(-50%) scaleX(1.04); }
+#completeme .comparison > img { transform: translateX(-50%) scaleX(1.04); }
 .inscription-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -246,7 +249,6 @@
   font-size: .75em;
   line-height: 0;
 }
-.weave-page #inscription .studio-result-note { max-width: 1080px; margin: 18px auto 0; }
 @media (prefers-reduced-motion: no-preference) {
   .inscription-inputs figure { transition: opacity .5s; }
 }
@@ -286,6 +288,28 @@
   padding: 10px;
 }
 .crop-picker img { aspect-ratio: 280 / 62; }
+.weave-page .crop-picker [data-photo="gt"] {
+  margin-top: 16px;
+  position: relative;
+  color: #ffbd96;
+  border-color: #ff915b80;
+  background: #211d28;
+}
+.crop-picker [data-photo="gt"]::before {
+  content: "";
+  position: absolute;
+  inset: -13px 0 auto;
+  border-top: 1px solid #b7d9ff38;
+}
+.crop-picker [data-photo="gt"] i { display: block; margin-bottom: 5px; }
+.weave-page .crop-picker [data-photo="gt"]:is(:hover, [aria-pressed=true]) {
+  border-color: var(--studio-orange);
+  background: #462b26;
+  color: #fff1e8;
+}
+.inscription-photo a[href$="/gt.webp"] .inscription-detail {
+  border-color: var(--studio-orange);
+}
 .architecture { display: block; margin-top: 28px; cursor: zoom-in; }
 .lightbox-photo { position: relative; margin: 12px auto; width: fit-content; max-width: 100%; }
 .weave-page .studio-lightbox img { max-width: 100%; max-height: 75vh; margin: 0 auto; }
@@ -328,16 +352,14 @@
   .weave-page .scene-picker img { width: 100%; max-width: 80px; }
   .demo { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .demo-info { display: flex; flex-direction: column; }
-  .comparison-controls { order: -1; }
-  .compare-mode button { flex: 1; }
   .weave-page main button { font-size: 13px; padding: 10px; }
-  #drag-hint { font-size: 13px; }
+  #drag-hint { order: -1; font-size: 13px; }
   .reference-header { flex-wrap: wrap; gap: 8px; }
   .warp-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
   .warp-grid figcaption { font-size: 13px; }
   .generalization-grid { grid-template-columns: minmax(0,1fr); max-width: 440px; margin-inline: auto; }
   .generalization-demo .photo-label { font-size: 10px; padding: 4px 6px; }
-  .henley .comparison { width: 100%; }
+  #completeme .comparison { width: 100%; }
   .generalization-demo + .generalization-demo { padding-top: 24px; border-top: 1px solid #b7d9ff38; }
   .inscription-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .inscription-inputs { gap: 5px; }

@@ -19,10 +19,10 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/projects.css?v=project-pages-static-v4">
   <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
-  <link rel="stylesheet" href="static/weave.css?v=10">
+  <link rel="stylesheet" href="static/weave.css?v=11">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
   <script src="../../assets/js/project-pages.js?v=project-pages-static-v4" defer></script>
-  <script src="static/weave.js?v=9" defer></script>
+  <script src="static/weave.js?v=10" defer></script>
 </head>
 
 <body class="page-project project-studio weave-page" data-project-presentation="static">
@@ -86,8 +86,9 @@
       <div class="container is-max-desktop">
         <h2 class="title is-3">TL;DR</h2>
         <div class="content studio-tldr-box">
-          <p>WEAVE uses 3D geometry to fill missing parts of a photo from other views of the same scene. A single model
-            works with one or more reference photos without per-scene fine-tuning.</p>
+          <p>WEAVE uses 3D geometry to fill in missing parts of a photo using other views of the same scene.
+            Unlike past works, WEAVE handles varying reference counts with one single model and generalizes to new
+            scenes without per-scene fine-tuning.</p>
         </div>
       </div>
     </section>
@@ -137,7 +138,7 @@
             width="512" height="512" loading="eager">
           <canvas id="completion" width="512" height="512" aria-hidden="true" hidden></canvas>
           <div class="comparison-left">
-            <img id="target" src="static/images/milan-target.webp"
+            <img id="masked-input" src="static/images/milan-input.webp"
               alt="Milan Cathedral with the center of the façade masked out" loading="eager">
             <img id="mask" class="query-mask" src="static/images/milan-mask.webp" alt="" loading="eager">
             <span class="photo-label" id="left-label">Masked input</span>
@@ -168,14 +169,8 @@
                   alt="The cathedral from across the square"></a>
             </div>
           </div>
-          <div class="comparison-controls" hidden>
-            <div class="compare-mode" role="group" aria-label="Compare WEAVE with">
-              <button aria-pressed="true" data-mode="input">Masked input</button>
-              <button aria-pressed="false" data-mode="truth">Ground truth</button>
-            </div>
-            <div id="drag-hint"><span class="mask-key">Masked region</span>Drag the divider or use the arrow keys to
-              compare.</div>
-          </div>
+          <div id="drag-hint"><span class="mask-key">Masked region</span>Drag the divider or use the arrow keys to
+            compare.</div>
         </div>
       </div>
     </section>
@@ -998,14 +993,13 @@
               <button data-photo="flux_pred4" data-full-psnr="21.24" data-mask-psnr="16.99" aria-pressed="true">4
                 references<img loading="lazy" src="static/images/inscription/flux_zoom4.webp"
                   alt="DEM DEUTSCHEN"></button>
-              <button data-photo="gt" aria-pressed="false">Ground truth<img loading="lazy"
+              <button data-photo="gt" aria-pressed="false">
+                <span><i class="fa-solid fa-camera" aria-hidden="true"></i>Ground truth</span><img loading="lazy"
                   src="static/images/inscription/gt_zoom.webp"
                   alt="Original inscription reading DEM DEUTSCHEN"></button>
             </div>
           </div>
         </div>
-        <p class="studio-result-note">Mask PSNR measures only the missing pixels. Full image PSNR includes the known
-          pixels, which we copy from the input. We compute both scores before compression. Higher is better.</p>
       </div>
     </section>
 
@@ -1111,35 +1105,36 @@
           </article>
           <article class="studio-result-card">
             <h3 class="studio-result-title">Changes in pose</h3>
-            <p class="studio-result-description">Drag across the jacket opening and the man’s hand. Switch to LeftRefill
-              to compare with the strongest competing method by masked PSNR (12.73 dB versus 13.21 dB for WEAVE).</p>
+            <p class="studio-result-description">In the street portrait, CompleteMe places the man’s hand over his red
+              shorts. WEAVE places it beside the shorts, closer to the original pose. Drag the divider right across the
+              wristwatch and switch to ground truth to check the hand position.</p>
             <div class="generalization-grid">
-              <div class="generalization-demo denim" role="group" aria-label="Denim jacket">
-                <div class="comparison" style="--split: 47%">
-                  <img loading="lazy" width="640" height="640" src="static/images/generalization/denim-weave.jpg"
-                    alt="WEAVE reconstruction of the jacket and dark shirt">
+              <div class="generalization-demo street" role="group" aria-label="Street portrait">
+                <div class="comparison" style="--split: 54%">
+                  <img loading="lazy" width="640" height="640" src="static/images/generalization/street-weave.jpg"
+                    alt="WEAVE reconstruction of the sleeve, watch and hand">
                   <div class="comparison-left">
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/denim-completeme.jpg"
-                      alt="Denim jacket · CompleteMe">
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/denim-leftrefill.jpg"
-                      alt="Denim jacket · LeftRefill" hidden>
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/denim-masked-input.jpg"
-                      alt="Denim jacket · Masked input" hidden>
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/denim-ground-truth.jpg"
-                      alt="Denim jacket · Ground truth" hidden>
+                    <img loading="lazy" width="640" height="640" src="static/images/generalization/street-completeme.jpg"
+                      alt="Street portrait · CompleteMe">
+                    <img loading="lazy" width="640" height="640" src="static/images/generalization/street-leftrefill.jpg"
+                      alt="Street portrait · LeftRefill" hidden>
+                    <img loading="lazy" width="640" height="640" src="static/images/generalization/street-masked-input.jpg"
+                      alt="Street portrait · Masked input" hidden>
+                    <img loading="lazy" width="640" height="640" src="static/images/generalization/street-ground-truth.jpg"
+                      alt="Street portrait · Ground truth" hidden>
                     <span class="photo-label">CompleteMe</span>
                   </div>
                   <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
-                  <input type="range" min="0" max="100" value="47" aria-label="Denim jacket comparison divider" hidden>
+                  <input type="range" min="0" max="100" value="54" aria-label="Street portrait comparison divider" hidden>
                   <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
                 </div>
                 <div class="example-options">
-                  <a class="example-reference" href="static/images/generalization/denim-reference.jpg">
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/denim-reference.jpg"
-                      alt="A seated man in a denim jacket">
+                  <a class="example-reference" href="static/images/generalization/street-reference.jpg">
+                    <img loading="lazy" width="640" height="640" src="static/images/generalization/street-reference.jpg"
+                      alt="A man in red shorts crouching on a city street">
                     <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
                   </a>
-                  <div class="compare-mode" role="group" aria-label="Denim jacket · compare WEAVE with" hidden>
+                  <div class="compare-mode" role="group" aria-label="Street portrait · compare WEAVE with" hidden>
                     <button aria-pressed="true">CompleteMe</button>
                     <button aria-pressed="false">LeftRefill</button>
                     <button aria-pressed="false">Masked input</button>
