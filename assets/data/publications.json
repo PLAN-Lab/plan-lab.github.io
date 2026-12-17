@@ -29,6 +29,32 @@
       "pinnedOrder": 1
     },
     {
+      "id": "2027-Nguyen-weave",
+      "title": "WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion",
+      "projectName": "WEAVE",
+      "authors": [
+        "Kiet A. Nguyen",
+        "Aneesh Vartakavi",
+        "Serdar Cellat",
+        "Ismini Lourentzou"
+      ],
+      "year": 2027,
+      "date": "2026-12-17",
+      "venue": "International Conference on Learning Representations",
+      "type": "paper",
+      "cover": "projects/weave/static/images/architecture.webp",
+      "coverAlt": "WEAVE architecture showing how reference photos, Q-Warp and R-Warps guide image completion",
+      "doi": "",
+      "links": {
+        "website": "/projects/weave/",
+        "paper": "/projects/weave/static/weave.pdf",
+        "code": "",
+        "video": "",
+        "data": ""
+      },
+      "venueAbbr": "ICLR 2027"
+    },
+    {
       "id": "2027-Deshmukh-flowshift",
       "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models with FlowShift",
       "projectName": "FlowShift",
