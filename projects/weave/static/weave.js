@@ -40,9 +40,9 @@
       title: 'Munich skyline', counts: [4], split: 67, dataset: 'MegaDepth',
       note: 'The twin towers on the left are visible in the input. The mask covers the spire on the right and the rooftops around it.',
     },
-    museum: { // 018
-      title: 'British Museum', counts: [4], split: 44, dataset: 'MegaDepth',
-      note: 'The mask crosses the columns and reaches into the sculpture above them. Look at how the vertical grooves line up across the gap.',
+    skyline: { // RealBench 18
+      title: 'Manhattan skyline', counts: [3], split: 32,
+      note: 'The three views look past a rooftop railing. Follow the rows of windows on the stone tower and the dark glass building beside it.',
     },
   };
 
@@ -301,7 +301,7 @@
   // Reuse the full-size photos for the divider and all three detail views.
   document.querySelectorAll('.comparison-tip').forEach(tip => tip.hidden = false);
   document.querySelectorAll('.result-view').forEach(view => {
-    const [baseline, weave, truth] = [...view.querySelectorAll('img')].map(photo => photo.cloneNode());
+    const [baseline, weave, truth] = [...view.querySelectorAll('.result-details img')].map(photo => photo.cloneNode());
     view.prepend(document.querySelector('#result-controls').content.cloneNode(true));
     const frame = view.querySelector('.comparison');
     const modes = view.querySelector('.result-mode');

@@ -138,7 +138,7 @@
 .weave-page #counts button { min-width: 38px; padding: 8px; }
 .references { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; }
 .references a { display: block; cursor: zoom-in; border-radius: 8px; }
-.references img { display: block; width: 100%; }
+.references img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .weave-page .unused { opacity: .32; }
 .references a:hover { outline: 2px solid var(--studio-turquoise); }
 #drag-hint { margin-top: 12px; color: var(--studio-muted); font-size: 14px; line-height: 1.5; }
@@ -431,6 +431,31 @@
   transform: scale(var(--zoom, 1)) translate(calc(-1 * var(--crop-x, 0%)), calc(-1 * var(--crop-y, 0%)));
 }
 .result-details a:hover span, .example-reference:hover img { outline: 2px solid var(--studio-turquoise); }
+.result-references {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #b7d9ff38;
+  color: var(--studio-muted);
+  font-size: 13px;
+}
+.result-references span { margin-right: 6px; }
+.result-references i { color: var(--studio-turquoise); margin-right: 3px; }
+.result-references a {
+  flex: 0 1 78px;
+  min-width: 0;
+  cursor: zoom-in;
+  border-radius: 7px;
+}
+.result-references img { display: block; width: 100%; aspect-ratio: 1; border-radius: inherit; }
+.result-references a:is(:hover, :focus-visible) { outline: 2px solid var(--studio-turquoise); outline-offset: 2px; }
+@media (max-width: 460px) {
+  .result-references { flex-wrap: wrap; gap: 6px; }
+  .result-references span { flex-basis: 100%; text-align: center; margin: 0 0 3px; }
+  .result-references a { flex-basis: calc((100% - 18px) / 4); }
+}
 #generalization .studio-result-description a { color: var(--studio-turquoise); text-decoration: underline; }
 
 .chart-controls {
