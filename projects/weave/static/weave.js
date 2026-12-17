@@ -222,14 +222,14 @@
       activeSlide.inert = true;
       if (!reducedMotion.matches) {
         activeSlide.animate([{opacity: 1, zIndex: 1}, {opacity: 0, zIndex: 1}],
-          {duration: 700, easing: 'ease-in-out'});
+          {duration: 400, easing: 'ease-in-out'});
       }
     }
     slide.getAnimations().forEach(animation => animation.cancel());
     slide.inert = false;
     activeSlide = slide;
     fullPhoto.querySelector('figcaption').textContent = (truth ? '' : 'WEAVE · ') + button.textContent;
-    document.querySelector('#detail-psnr').textContent = truth ? '—' : button.dataset.detailPsnr + ' dB';
+    document.querySelector('#full-psnr').textContent = truth ? '—' : button.dataset.fullPsnr + ' dB';
     document.querySelector('#mask-psnr').textContent = truth ? '—' : button.dataset.maskPsnr + ' dB';
     document.querySelectorAll('.inscription-inputs figure').forEach((figure, i) => {
       figure.classList.toggle('unused', i > step + 1);
@@ -246,7 +246,7 @@
     clearInterval(timer);
     playback.textContent = playing ? 'Pause' : 'Play';
     if (playing && inView && !document.hidden) {
-      timer = setInterval(advanceInscription, 4200);
+      timer = setInterval(advanceInscription, 2000);
     }
   }
   playback.addEventListener('click', () => {
@@ -281,25 +281,103 @@
 
   document.querySelectorAll('.generalization-demo').forEach(demo => {
     const update = setupDivider(demo.querySelector('.comparison'));
-    const [input, truth] = demo.querySelectorAll('.comparison-left img');
-    choose(demo.querySelector('.compare-mode'), button => {
-      input.hidden = button.dataset.mode === 'truth';
-      truth.hidden = !input.hidden;
+    const options = demo.querySelector('.compare-mode');
+    const photos = demo.querySelectorAll('.comparison-left img');
+    choose(options, button => {
+      photos.forEach((photo, i) => photo.hidden = options.children[i] !== button);
       update(button.textContent);
     });
   });
 
-  const tables = document.querySelectorAll('#results .studio-table-scroll');
-  function showBenchmark(button) {
-    for (const table of tables) table.hidden = table.id !== button.getAttribute('aria-controls');
+  document.querySelectorAll('.benchmark-picker').forEach(picker => {
+    const panels = [...picker.children].map(button => document.getElementById(button.getAttribute('aria-controls')));
+    function showBenchmark(button) {
+      for (const panel of panels) panel.hidden = panel.id !== button.getAttribute('aria-controls');
+    }
+    choose(picker, showBenchmark);
+    showBenchmark(picker.querySelector('[aria-pressed=true]'));
+  });
+
+  // RealBench architecture ablation (tables/4_ablations.tex).
+  // Bit flags: raw references = 1, Q-Warp = 2, R-Warps = 4.
+  // Columns: masked PSNR, masked SSIM, masked LPIPS, DreamSim.
+  const measurements = {
+    dit: {
+      1: [15.99, 0.497, 0.250, 0.035],
+      2: [16.08, 0.469, 0.264, 0.048],
+      3: [17.02, 0.511, 0.197, 0.030],
+      4: [17.71, 0.560, 0.189, 0.032],
+      5: [18.18, 0.575, 0.171, 0.027],
+      6: [17.93, 0.562, 0.186, 0.032],
+      7: [18.35, 0.576, 0.166, 0.027],
+    },
+    unet: {
+      1: [12.90, 0.338, 0.456, 0.097],
+      2: [13.11, 0.371, 0.449, 0.145],
+      3: [14.07, 0.378, 0.411, 0.091],
+      4: [14.78, 0.422, 0.354, 0.079],
+      5: [14.75, 0.425, 0.353, 0.075],
+      6: [15.45, 0.437, 0.355, 0.082],
+      7: [15.58, 0.450, 0.342, 0.077],
+    },
+  };
+  const metric = document.querySelector('#ablation-metric');
+  const inputs = [...document.querySelectorAll('.ablation-inputs input')];
+  const bars = document.querySelector('#ablation-bars');
+  const backbone = document.querySelector('.backbone-picker');
+  const summary = document.querySelector('#ablation-summary');
+  const maxima = [20, 0.6, 0.5, 0.15]; // Shared scales keep the backbones comparable.
+  const rows = [1, 2, 4, 3, 5, 6, 7].map(id => {
+    const row = document.createElement('button');
+    const name = document.createElement('span');
+    name.textContent = inputs.filter(input => id & input.value).map(input => input.parentElement.textContent).join(' + ');
+    const track = document.createElement('span');
+    track.className = 'bar-track';
+    const value = document.createElement('strong');
+    row.append(name, track, value);
+    row.addEventListener('click', () => {
+      inputs.forEach(input => input.checked = Boolean(id & input.value));
+      renderAblation();
+    });
+    bars.append(row);
+    return {id, row, track, value};
+  });
+
+  function renderAblation() {
+    const selected = inputs.reduce((key, input) => input.checked ? key | input.value : key, 0);
+    const model = backbone.querySelector('[aria-pressed=true]');
+    const scores = measurements[model.dataset.backbone];
+    const index = metric.selectedIndex;
+    const format = n => n.toFixed(index === 0 ? 2 : 3) + (index === 0 ? ' dB' : '');
+    for (const {id, row, track, value} of rows) {
+      const score = scores[id][index];
+      row.setAttribute('aria-pressed', String(id === selected));
+      value.textContent = format(score);
+      track.style.setProperty('--length', score / maxima[index] * 100 + '%');
+    }
+    if (selected) {
+      const score = scores[selected][index];
+      const compare = selected === 1 ? 7 : 1;
+      const diff = score - scores[compare][index];
+      const sign = diff > 0 ? '+' : diff < 0 ? '−' : '';
+      const base = compare === 7 ? 'all inputs' : 'raw references alone';
+      summary.textContent = model.textContent + ' · ' + metric.value.slice(0, -2) + ' ' +
+        format(score) + ' (' + sign + format(Math.abs(diff)) + ' vs. ' + base + ')';
+    } else {
+      summary.textContent = 'We did not evaluate WEAVE without any inputs. Select an input or a bar to see its score.';
+    }
+    document.querySelector('#metric-note').textContent = (index < 2 ? 'Higher' : 'Lower') +
+      ' is better. Bars start at zero and use the same scale for both backbones.';
   }
-  const benchmarks = document.querySelector('.benchmark-picker');
-  choose(benchmarks, showBenchmark);
-  showBenchmark(benchmarks.firstElementChild);
+  choose(backbone, renderAblation);
+  inputs.forEach(input => input.addEventListener('change', renderAblation));
+  metric.addEventListener('change', renderAblation);
+  renderAblation();
+  document.querySelector('.ablation-chart').hidden = false;
 
   const dialog = document.querySelector('.studio-lightbox');
   document.addEventListener('click', event => {
-    const link = event.target.closest('main a[href*=".webp"], .generalization-grid a, .masked-photo');
+    const link = event.target.closest('main a[href*=".webp"], main a[href$=".jpg"], .masked-photo');
     if (!link || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (link.closest('#inscription')) {

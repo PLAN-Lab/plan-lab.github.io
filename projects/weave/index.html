@@ -1,13 +1,16 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-48J3PYKGQ6"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-48J3PYKGQ6');</script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments) } gtag('js', new Date()); gtag('config', 'G-48J3PYKGQ6');</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="WEAVE uses 3D geometry to reconstruct missing parts of a photo from other views of the same scene.">
+  <meta name="description"
+    content="WEAVE uses 3D geometry to reconstruct missing parts of a photo from other views of the same scene. ICLR 2027.">
   <meta property="og:title" content="WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion">
-  <meta property="og:description" content="Explore how WEAVE reconstructs a scene from different viewpoints.">
+  <meta property="og:description"
+    content="Explore how WEAVE reconstructs a scene from different viewpoints. ICLR 2027.">
   <meta property="og:image" content="https://plan-lab.github.io/projects/weave/static/images/milan-weave-3.webp">
   <title>WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion | PLAN Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,11 +19,12 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/projects.css?v=project-pages-static-v4">
   <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
-  <link rel="stylesheet" href="static/weave.css?v=5">
+  <link rel="stylesheet" href="static/weave.css?v=6">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
   <script src="../../assets/js/project-pages.js?v=project-pages-static-v4" defer></script>
-  <script src="static/weave.js?v=5" defer></script>
+  <script src="static/weave.js?v=6" defer></script>
 </head>
+
 <body class="page-project project-studio weave-page" data-project-presentation="static">
   <div id="canvas-container"></div>
   <div class="project-bg"></div>
@@ -28,11 +32,16 @@
   <nav class="glass-nav">
     <a href="../../index.html#hero" class="nav-logo"><img src="../../assets/images/logo.svg" alt="PLAN Lab Logo"></a>
     <div class="nav-menu">
-      <a href="../../publications.html" class="nav-item" aria-label="Publications"><i class="fa-solid fa-layer-group"></i><span>Publications</span></a>
-      <a href="../../index.html#team" class="nav-item" aria-label="Team"><i class="fa-solid fa-users"></i><span>Team</span></a>
-      <a href="../../game.html" class="nav-item" aria-label="PLAN Cubes Game"><i class="fa-solid fa-cube"></i><span>PLAN Cubes</span></a>
-      <a href="../../index.html#partners" class="nav-item" aria-label="Partner"><i class="fa-solid fa-circle-nodes"></i><span>Partner</span></a>
-      <a href="../../index.html#contact" class="nav-item" aria-label="Join"><i class="fa-solid fa-paper-plane"></i><span>Join</span></a>
+      <a href="../../publications.html" class="nav-item" aria-label="Publications"><i
+          class="fa-solid fa-layer-group"></i><span>Publications</span></a>
+      <a href="../../index.html#team" class="nav-item" aria-label="Team"><i
+          class="fa-solid fa-users"></i><span>Team</span></a>
+      <a href="../../game.html" class="nav-item" aria-label="PLAN Cubes Game"><i class="fa-solid fa-cube"></i><span>PLAN
+          Cubes</span></a>
+      <a href="../../index.html#partners" class="nav-item" aria-label="Partner"><i
+          class="fa-solid fa-circle-nodes"></i><span>Partner</span></a>
+      <a href="../../index.html#contact" class="nav-item" aria-label="Join"><i
+          class="fa-solid fa-paper-plane"></i><span>Join</span></a>
     </div>
   </nav>
 
@@ -44,22 +53,35 @@
             <span class="studio-name">WEAVE<span class="studio-sr-only">:</span></span>
             <span class="studio-subtitle">Warp Every Angle via 3D Geometry for Reference-Guided Image Completion</span>
           </h1>
+          <div class="publication-venue">ICLR 2027</div>
           <div class="publication-authors studio-author-list">
             <div class="studio-author-row">
-              <span class="author-block studio-author"><a href="/team/kiet-nguyen">Kiet A. Nguyen</a><sup class="studio-plan-marker">1*</sup>,</span>
-              <span class="author-block studio-author">Aneesh Vartakavi<sup>2</sup>,</span>
-              <span class="author-block studio-author">Serdar Cellat<sup>2</sup>,</span>
-              <span class="author-block studio-author"><a href="/team/ismini-lourentzou">Ismini Lourentzou</a><sup class="studio-plan-marker">1</sup></span>
+              <span class="author-block studio-author"><a href="/team/kiet-nguyen">Kiet A. Nguyen</a><sup
+                  class="affiliation-symbol uiuc"
+                  aria-label="University of Illinois Urbana-Champaign">♥︎</sup><sup>*</sup>,</span>
+              <span class="author-block studio-author">Aneesh Vartakavi<sup class="affiliation-symbol netflix"
+                  aria-label="Netflix">♦︎</sup>,</span>
+              <span class="author-block studio-author">Serdar Cellat<sup class="affiliation-symbol netflix"
+                  aria-label="Netflix">♦︎</sup>,</span>
+              <span class="author-block studio-author"><a href="/team/ismini-lourentzou">Ismini Lourentzou</a><sup
+                  class="affiliation-symbol uiuc" aria-label="University of Illinois Urbana-Champaign">♥︎</sup></span>
             </div>
           </div>
           <div class="publication-authors studio-affiliations">
-            <span class="studio-affiliation"><sup class="studio-plan-marker">1</sup><a class="studio-lab-name" href="../../index.html">PLAN Lab</a> · University of Illinois Urbana-Champaign</span>
-            <span class="studio-affiliation"><sup>2</sup>Netflix</span>
+            <span class="studio-affiliation"><span class="affiliation-symbol uiuc" aria-hidden="true">♥︎</span><a
+                class="studio-lab-name" href="../../index.html">PLAN Lab</a> · University of Illinois
+              Urbana-Champaign</span>
+            <span class="studio-affiliation"><span class="affiliation-symbol netflix"
+                aria-hidden="true">♦︎</span>Netflix</span>
           </div>
           <div class="studio-contribution-note">* Work done during an internship at Netflix.</div>
           <div class="publication-links">
-            <span class="button is-rounded is-dark" role="link" aria-disabled="true"><span class="icon" aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></span>Paper · Coming soon</span>
-            <a class="button is-rounded is-dark" href="#examples"><span class="icon" aria-hidden="true"><i class="fa-solid fa-sliders"></i></span>Interactive examples</a>
+            <span class="button is-rounded is-dark" role="link" aria-disabled="true"><span class="icon"
+                aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></span>Paper · Coming soon</span>
+            <a class="button is-rounded is-dark" href="#examples"><span class="icon" aria-hidden="true"><i
+                  class="fa-solid fa-sliders"></i></span>Interactive examples</a>
+            <a class="button is-rounded is-dark" href="#BibTeX"><span class="icon" aria-hidden="true"><i
+                  class="fa-solid fa-quote-right"></i></span>BibTeX</a>
           </div>
         </div>
       </div>
@@ -69,56 +91,73 @@
       <div class="container is-max-desktop">
         <h2 class="title is-3">TL;DR</h2>
         <div class="content studio-tldr-box">
-          <p>WEAVE uses 3D geometry to fill missing parts of a photo from other views of the same scene. A single model works with one or more reference photos without per-scene fine-tuning.</p>
+          <p>WEAVE uses 3D geometry to fill missing parts of a photo from other views of the same scene. A single model
+            works with one or more reference photos without per-scene fine-tuning.</p>
         </div>
       </div>
     </section>
 
-    <section class="studio-feature" id="examples" data-studio-section="examples" aria-label="Interactive RealBench and MegaDepth examples">
+    <section class="studio-feature" id="examples" data-studio-section="examples"
+      aria-label="Interactive RealBench and MegaDepth examples">
       <div class="scene-picker" role="group" aria-label="Select a scene" hidden>
         <button data-scene="milan" aria-pressed="true"><img src="static/images/milan-weave-3.webp" alt="">Milan</button>
         <button data-scene="arch" aria-pressed="false"><img src="static/images/arch-weave-4.webp" alt="">Paris</button>
-        <button data-scene="dessert" aria-pressed="false"><img src="static/images/dessert-weave-3.webp" alt="">Dessert</button>
-        <button data-scene="venice" aria-pressed="false"><img src="static/images/venice-weave-4.webp" alt="">Venice</button>
-        <button data-scene="horse" aria-pressed="false"><img src="static/images/horse-weave-4.webp?v=2" alt="">Horse</button>
-        <button data-scene="louvre" aria-pressed="false"><img src="static/images/louvre-weave-4.webp" alt="">Louvre</button>
-        <button data-scene="trevi" aria-pressed="false"><img src="static/images/trevi-weave-4.webp" alt="">Trevi</button>
-        <button data-scene="mural" aria-pressed="false"><img src="static/images/mural-weave-4.webp" alt="">Mural</button>
-        <button data-scene="munich" aria-pressed="false"><img src="static/images/munich-weave-4.webp" alt="">Munich</button>
-        <button data-scene="museum" aria-pressed="false"><img src="static/images/museum-weave-4.webp" alt="">Museum</button>
+        <button data-scene="dessert" aria-pressed="false"><img src="static/images/dessert-weave-3.webp"
+            alt="">Dessert</button>
+        <button data-scene="venice" aria-pressed="false"><img src="static/images/venice-weave-4.webp"
+            alt="">Venice</button>
+        <button data-scene="horse" aria-pressed="false"><img src="static/images/horse-weave-4.webp?v=2"
+            alt="">Horse</button>
+        <button data-scene="louvre" aria-pressed="false"><img src="static/images/louvre-weave-4.webp"
+            alt="">Louvre</button>
+        <button data-scene="trevi" aria-pressed="false"><img src="static/images/trevi-weave-4.webp"
+            alt="">Trevi</button>
+        <button data-scene="mural" aria-pressed="false"><img src="static/images/mural-weave-4.webp"
+            alt="">Mural</button>
+        <button data-scene="munich" aria-pressed="false"><img src="static/images/munich-weave-4.webp"
+            alt="">Munich</button>
+        <button data-scene="museum" aria-pressed="false"><img src="static/images/museum-weave-4.webp"
+            alt="">Museum</button>
       </div>
       <!-- Turn each binary benchmark mask into the paper's overlay without changing the mask data. -->
       <svg width="0" height="0" aria-hidden="true" style="position:absolute">
         <defs>
           <filter id="paint-mask" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feColorMatrix type="luminanceToAlpha" result="hole"/>
-            <feMorphology in="hole" operator="dilate" radius="2.5" result="edge"/>
-            <feFlood flood-color="#a81cdc"/>
-            <feComposite in2="edge" operator="in" result="outline"/>
-            <feFlood flood-color="#533084"/>
-            <feComposite in2="hole" operator="in" result="fill"/>
-            <feMerge><feMergeNode in="outline"/><feMergeNode in="fill"/></feMerge>
+            <feColorMatrix type="luminanceToAlpha" result="hole" />
+            <feMorphology in="hole" operator="dilate" radius="2.5" result="edge" />
+            <feFlood flood-color="#a81cdc" />
+            <feComposite in2="edge" operator="in" result="outline" />
+            <feFlood flood-color="#533084" />
+            <feComposite in2="hole" operator="in" result="fill" />
+            <feMerge>
+              <feMergeNode in="outline" />
+              <feMergeNode in="fill" />
+            </feMerge>
           </filter>
         </defs>
       </svg>
       <div class="demo">
         <div class="comparison">
-          <img id="prediction" src="static/images/milan-weave-3.webp" alt="WEAVE reconstruction of Milan Cathedral" width="512" height="512" loading="eager">
+          <img id="prediction" src="static/images/milan-weave-3.webp" alt="WEAVE reconstruction of Milan Cathedral"
+            width="512" height="512" loading="eager">
           <canvas id="completion" width="512" height="512" aria-hidden="true" hidden></canvas>
           <div class="comparison-left">
-            <img id="target" src="static/images/milan-target.webp" alt="Milan Cathedral with the center of the façade masked out" loading="eager">
+            <img id="target" src="static/images/milan-target.webp"
+              alt="Milan Cathedral with the center of the façade masked out" loading="eager">
             <img id="mask" class="query-mask" src="static/images/milan-mask.webp" alt="" loading="eager">
             <span class="photo-label" id="left-label">Masked input</span>
           </div>
           <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
-          <input id="split" type="range" min="0" max="100" value="46" aria-label="Comparison divider" aria-describedby="drag-hint" hidden>
+          <input id="split" type="range" min="0" max="100" value="46" aria-label="Comparison divider"
+            aria-describedby="drag-hint" hidden>
           <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
         </div>
         <div class="demo-info">
           <div class="scene-text" aria-live="polite">
             <span id="dataset" class="eyebrow">RealBench</span>
             <h2 id="scene-title">Milan Cathedral</h2>
-            <p id="scene-note">The reference photos show the cathedral in daylight and at night. Look at how the spires meet the evening sky in the completed photo.</p>
+            <p id="scene-note">The reference photos show the cathedral in daylight and at night. Look at how the spires
+              meet the evening sky in the completed photo.</p>
           </div>
           <div class="reference-set">
             <div class="reference-header">
@@ -126,9 +165,12 @@
               <div id="counts" role="group" aria-label="Number of reference photos" hidden></div>
             </div>
             <div class="references" aria-labelledby="ref-heading">
-              <a href="static/images/milan-ref-1.webp"><img src="static/images/milan-ref-1.webp" alt="Daytime view of Milan Cathedral"></a>
-              <a href="static/images/milan-ref-2.webp"><img src="static/images/milan-ref-2.webp" alt="Milan Cathedral lit up at night"></a>
-              <a href="static/images/milan-ref-3.webp"><img src="static/images/milan-ref-3.webp" alt="The cathedral from across the square"></a>
+              <a href="static/images/milan-ref-1.webp"><img src="static/images/milan-ref-1.webp"
+                  alt="Daytime view of Milan Cathedral"></a>
+              <a href="static/images/milan-ref-2.webp"><img src="static/images/milan-ref-2.webp"
+                  alt="Milan Cathedral lit up at night"></a>
+              <a href="static/images/milan-ref-3.webp"><img src="static/images/milan-ref-3.webp"
+                  alt="The cathedral from across the square"></a>
             </div>
           </div>
           <div class="comparison-controls" hidden>
@@ -136,7 +178,8 @@
               <button aria-pressed="true" data-mode="input">Masked input</button>
               <button aria-pressed="false" data-mode="truth">Ground truth</button>
             </div>
-            <div id="drag-hint"><span class="mask-key">Masked region</span>Drag the divider or use the arrow keys to compare.</div>
+            <div id="drag-hint"><span class="mask-key">Masked region</span>Drag the divider or use the arrow keys to
+              compare.</div>
           </div>
         </div>
       </div>
@@ -147,15 +190,28 @@
       <a href="#abstract">Abstract</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
+      <a href="#ablation">Ablation</a>
       <a href="#inscription">More references</a>
       <a href="#generalization">Generalization</a>
+      <a href="#BibTeX">BibTeX</a>
     </nav>
 
     <section class="section" id="abstract" data-studio-section="abstract">
       <div class="container is-max-desktop">
         <h2 class="title is-3">Abstract</h2>
         <div class="content">
-          <p>Reference-guided image completion uses auxiliary views of a scene to reconstruct missing image content faithfully. Existing approaches often require per-scene optimization, pairwise alignment, or a fixed number of reference images, limiting their flexibility and practical use. We introduce WEAVE, a feed-forward framework that supports variable numbers of references without per-scene fine-tuning. WEAVE uses camera poses and depths predicted by a strong frozen geometry model to reproject each reference into the target view. These projections form two complementary conditioning inputs: a merged query warp (Q-Warp) providing a target-aligned estimate, and separate reference warps (R-Warps) retaining view-specific details and disagreements that merging would discard. WEAVE combines these inputs with the original references to resolve cross-view discrepancies and synthesize the missing content. Experiments on MegaDepth and RealBench show consistent improvements with both MM-DiT and U-Net backbones. WEAVE achieves state-of-the-art reconstruction performance on both benchmarks, outperforming scene-finetuned methods on RealBench without test-time optimization.</p>
+          <p>Reference-guided image completion uses auxiliary views of a scene to reconstruct missing image content
+            faithfully. Existing approaches often require per-scene optimization, pairwise alignment, or a fixed number
+            of reference images, limiting their flexibility and practical use. We introduce WEAVE, a feed-forward
+            framework that supports variable numbers of references without per-scene fine-tuning. WEAVE uses camera
+            poses and depths predicted by a strong frozen geometry model to reproject each reference into the target
+            view. These projections form two complementary conditioning inputs: a merged query warp (Q-Warp) providing a
+            target-aligned estimate, and separate reference warps (R-Warps) retaining view-specific details and
+            disagreements that merging would discard. WEAVE combines these inputs with the original references to
+            resolve cross-view discrepancies and synthesize the missing content. Experiments on MegaDepth and RealBench
+            show consistent improvements with both MM-DiT and U-Net backbones. WEAVE achieves state-of-the-art
+            reconstruction performance on both benchmarks, outperforming scene-finetuned methods on RealBench without
+            test-time optimization.</p>
         </div>
       </div>
     </section>
@@ -164,7 +220,8 @@
       <div class="container is-max-desktop">
         <h2 class="title is-3">How <span class="studio-method-name">WEAVE</span> works</h2>
         <div class="content">
-          <p>Each reference shows a different part of the horse sculpture. A frozen geometry model, VGGT-Ω, estimates camera poses and depth so WEAVE can project the visible surfaces into the target view.</p>
+          <p>Each reference shows a different part of the horse sculpture. A frozen geometry model, VGGT-Ω, estimates
+            camera poses and depth so WEAVE can project the visible surfaces into the target view.</p>
         </div>
         <div class="warp-picker" role="group" aria-label="Choose a reference for the R-Warp" hidden>
           <button aria-pressed="true">View 1</button>
@@ -178,11 +235,13 @@
             <figcaption>Reference photo</figcaption>
           </figure>
           <figure>
-            <img id="warp" src="static/images/horse-warp-1.webp" alt="Pixels from the first reference projected into the target view">
+            <img id="warp" src="static/images/horse-warp-1.webp"
+              alt="Pixels from the first reference projected into the target view">
             <figcaption>R-Warp · one view</figcaption>
           </figure>
           <figure>
-            <img src="static/images/horse-query.webp" alt="Target photo with the merged projections filling the missing region">
+            <img src="static/images/horse-query.webp"
+              alt="Target photo with the merged projections filling the missing region">
             <figcaption>Q-Warp · all views</figcaption>
           </figure>
           <figure>
@@ -191,11 +250,17 @@
           </figure>
         </div>
         <div class="content">
-          <p><strong>R-Warps</strong> keep each projection separate. Black areas show where a view provides no pixels. The <strong>Q-Warp</strong> fills the masked region by taking the nearest projected surface at each pixel across all four views. Switching views above changes the individual projection while the merged result stays fixed.</p>
-          <p>The generator attends to the Q-Warp, the individual R-Warps and the original photos together. It can use a detail visible in one photo even if another surface obscures it in the merged projection.</p>
+          <p><strong>R-Warps</strong> keep each projection separate. Black areas show where a view provides no pixels.
+            The <strong>Q-Warp</strong> fills the masked region by taking the nearest projected surface at each pixel
+            across all four views. Switching views above changes the individual projection while the merged result stays
+            fixed.</p>
+          <p>The generator attends to the Q-Warp, the individual R-Warps and the original photos together. It can use a
+            detail visible in one photo even if another surface obscures it in the merged projection.</p>
         </div>
-        <a class="architecture" href="static/images/architecture.webp" aria-label="Enlarge the WEAVE architecture diagram">
-          <img src="static/images/architecture.webp" alt="WEAVE architecture showing geometry estimation, both warp paths, joint MM-DiT attention and the U-Net adaptation">
+        <a class="architecture" href="static/images/architecture.webp"
+          aria-label="Enlarge the WEAVE architecture diagram">
+          <img src="static/images/architecture.webp"
+            alt="WEAVE architecture showing geometry estimation, both warp paths, joint MM-DiT attention and the U-Net adaptation">
         </a>
       </div>
     </section>
@@ -203,85 +268,579 @@
     <section class="section studio-quantitative" id="results" data-studio-section="quantitative">
       <div class="container is-max-desktop">
         <h2 class="title is-3">Quantitative results</h2>
-        <p class="studio-results-intro">After training on MegaDepth, WEAVE reached <strong>18.35 dB</strong> masked PSNR on RealBench without fine-tuning on individual scenes. It took an average of <strong>16.1 seconds per scene</strong> on an NVIDIA A100. On MegaDepth, PSNR increased from 27.49 dB with one reference to 28.28 dB with four.</p>
+        <p class="studio-results-intro">After training on MegaDepth, WEAVE reached <strong>18.35 dB</strong> masked PSNR
+          on RealBench without fine-tuning on individual scenes. It took an average of <strong>16.1 seconds per
+            scene</strong> on an NVIDIA A100. On MegaDepth, PSNR increased from 27.49 dB with one reference to 28.28 dB
+          with four.</p>
         <div class="studio-result-card">
           <div class="benchmark-picker" role="group" aria-label="Choose benchmark" hidden>
             <button aria-pressed="true" aria-controls="realbench">RealBench</button>
             <button aria-pressed="false" aria-controls="single">MegaDepth · 1 reference</button>
             <button aria-pressed="false" aria-controls="multi">MegaDepth · 4 references</button>
           </div>
-          <div id="realbench" class="studio-table-scroll" tabindex="0" role="region" aria-label="RealBench · multiple references">
-            <table class="studio-native-table">
-              <caption>RealBench · multiple references</caption>
-              <thead>
-                <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DreamSim ↓</th><th scope="col">CLIP ↑</th><th scope="col">DINO ↑</th></tr>
-              </thead>
-              <tbody>
-                <tr class="studio-ours"><th scope="row">WEAVE</th><td>18.35</td><td>0.576</td><td>0.166</td><td>0.027</td><td>0.976</td><td>0.976</td></tr>
-                <tr class="studio-ours"><th scope="row">WEAVE (U-Net)</th><td>15.58</td><td>0.450</td><td>0.342</td><td>0.077</td><td>0.926</td><td>0.931</td></tr>
-                <tr><th scope="row">GeoComplete*</th><td>17.32</td><td>0.578</td><td>0.197</td><td>0.036</td><td>0.987</td><td>0.986</td></tr>
-                <tr><th scope="row">RealFill*</th><td>14.78</td><td>0.424</td><td>0.431</td><td>0.077</td><td>0.962</td><td>0.948</td></tr>
-                <tr><th scope="row">Nano Banana Pro</th><td>13.56</td><td>0.371</td><td>0.434</td><td>0.077</td><td>0.943</td><td>0.937</td></tr>
-                <tr><th scope="row">TransFill</th><td>13.28</td><td>0.404</td><td>0.542</td><td>0.192</td><td>0.866</td><td>0.860</td></tr>
-                <tr><th scope="row">FLUX.1 Fill [dev]</th><td>12.81</td><td>0.334</td><td>0.534</td><td>0.168</td><td>0.847</td><td>0.828</td></tr>
-                <tr><th scope="row">LeftRefill†</th><td>12.29</td><td>0.364</td><td>0.461</td><td>0.108</td><td>0.900</td><td>0.916</td></tr>
-                <tr><th scope="row">FLUX.2 [klein] 9B</th><td>12.17</td><td>0.311</td><td>0.517</td><td>0.109</td><td>0.921</td><td>0.910</td></tr>
-                <tr><th scope="row">GPT Image 2</th><td>12.14</td><td>0.339</td><td>0.478</td><td>0.090</td><td>0.940</td><td>0.923</td></tr>
-                <tr><th scope="row">CorrFill†</th><td>12.10</td><td>0.360</td><td>0.451</td><td>0.095</td><td>0.919</td><td>0.916</td></tr>
-                <tr><th scope="row">FLUX.2 [klein] 4B</th><td>11.65</td><td>0.288</td><td>0.549</td><td>0.104</td><td>0.925</td><td>0.911</td></tr>
-                <tr><th scope="row">FLUX.2 [dev]</th><td>10.97</td><td>0.280</td><td>0.583</td><td>0.116</td><td>0.918</td><td>0.904</td></tr>
-                <tr><th scope="row">Adobe Generative Fill</th><td>10.92</td><td>0.311</td><td>0.598</td><td>0.212</td><td>0.898</td><td>0.851</td></tr>
-                <tr><th scope="row">SD2-Inpaint</th><td>10.63</td><td>0.282</td><td>0.605</td><td>0.213</td><td>0.874</td><td>0.831</td></tr>
-                <tr><th scope="row">Qwen Image Edit 2511</th><td>10.34</td><td>0.255</td><td>0.668</td><td>0.211</td><td>0.851</td><td>0.820</td></tr>
-                <tr><th scope="row">BAGEL</th><td>10.33</td><td>0.250</td><td>0.628</td><td>0.179</td><td>0.873</td><td>0.857</td></tr>
-                <tr><th scope="row">Paint-by-Example</th><td>10.13</td><td>0.244</td><td>0.642</td><td>0.196</td><td>0.837</td><td>0.808</td></tr>
-              </tbody>
-            </table>
+          <div id="realbench" class="benchmark-panel">
+            <div class="studio-table-scroll" tabindex="0" role="region" aria-label="RealBench · multiple references">
+              <table class="studio-native-table">
+                <caption>RealBench · multiple references</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">PSNR ↑</th>
+                    <th scope="col">SSIM ↑</th>
+                    <th scope="col">LPIPS ↓</th>
+                    <th scope="col">DreamSim ↓</th>
+                    <th scope="col">CLIP ↑</th>
+                    <th scope="col">DINO ↑</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="studio-ours">
+                    <th scope="row">WEAVE</th>
+                    <td>18.35</td>
+                    <td>0.576</td>
+                    <td>0.166</td>
+                    <td>0.027</td>
+                    <td>0.976</td>
+                    <td>0.976</td>
+                  </tr>
+                  <tr class="studio-ours">
+                    <th scope="row">WEAVE (U-Net)</th>
+                    <td>15.58</td>
+                    <td>0.450</td>
+                    <td>0.342</td>
+                    <td>0.077</td>
+                    <td>0.926</td>
+                    <td>0.931</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">GeoComplete*</th>
+                    <td>17.32</td>
+                    <td>0.578</td>
+                    <td>0.197</td>
+                    <td>0.036</td>
+                    <td>0.987</td>
+                    <td>0.986</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RealFill*</th>
+                    <td>14.78</td>
+                    <td>0.424</td>
+                    <td>0.431</td>
+                    <td>0.077</td>
+                    <td>0.962</td>
+                    <td>0.948</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nano Banana Pro</th>
+                    <td>13.56</td>
+                    <td>0.371</td>
+                    <td>0.434</td>
+                    <td>0.077</td>
+                    <td>0.943</td>
+                    <td>0.937</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">TransFill</th>
+                    <td>13.28</td>
+                    <td>0.404</td>
+                    <td>0.542</td>
+                    <td>0.192</td>
+                    <td>0.866</td>
+                    <td>0.860</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.1 Fill [dev]</th>
+                    <td>12.81</td>
+                    <td>0.334</td>
+                    <td>0.534</td>
+                    <td>0.168</td>
+                    <td>0.847</td>
+                    <td>0.828</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">LeftRefill†</th>
+                    <td>12.29</td>
+                    <td>0.364</td>
+                    <td>0.461</td>
+                    <td>0.108</td>
+                    <td>0.900</td>
+                    <td>0.916</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [klein] 9B</th>
+                    <td>12.17</td>
+                    <td>0.311</td>
+                    <td>0.517</td>
+                    <td>0.109</td>
+                    <td>0.921</td>
+                    <td>0.910</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">GPT Image 2</th>
+                    <td>12.14</td>
+                    <td>0.339</td>
+                    <td>0.478</td>
+                    <td>0.090</td>
+                    <td>0.940</td>
+                    <td>0.923</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CorrFill†</th>
+                    <td>12.10</td>
+                    <td>0.360</td>
+                    <td>0.451</td>
+                    <td>0.095</td>
+                    <td>0.919</td>
+                    <td>0.916</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [klein] 4B</th>
+                    <td>11.65</td>
+                    <td>0.288</td>
+                    <td>0.549</td>
+                    <td>0.104</td>
+                    <td>0.925</td>
+                    <td>0.911</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [dev]</th>
+                    <td>10.97</td>
+                    <td>0.280</td>
+                    <td>0.583</td>
+                    <td>0.116</td>
+                    <td>0.918</td>
+                    <td>0.904</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Adobe Generative Fill</th>
+                    <td>10.92</td>
+                    <td>0.311</td>
+                    <td>0.598</td>
+                    <td>0.212</td>
+                    <td>0.898</td>
+                    <td>0.851</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SD2-Inpaint</th>
+                    <td>10.63</td>
+                    <td>0.282</td>
+                    <td>0.605</td>
+                    <td>0.213</td>
+                    <td>0.874</td>
+                    <td>0.831</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Qwen Image Edit 2511</th>
+                    <td>10.34</td>
+                    <td>0.255</td>
+                    <td>0.668</td>
+                    <td>0.211</td>
+                    <td>0.851</td>
+                    <td>0.820</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BAGEL</th>
+                    <td>10.33</td>
+                    <td>0.250</td>
+                    <td>0.628</td>
+                    <td>0.179</td>
+                    <td>0.873</td>
+                    <td>0.857</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Paint-by-Example</th>
+                    <td>10.13</td>
+                    <td>0.244</td>
+                    <td>0.642</td>
+                    <td>0.196</td>
+                    <td>0.837</td>
+                    <td>0.808</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="studio-result-note">PSNR, SSIM and LPIPS cover the masked region. * Per-scene fine-tuning. †
+              Single-reference checkpoint with one sampled reference. GeoComplete and RealFill scores come from prior
+              work.</p>
+            <h3 class="comparison-heading">Visual comparisons</h3>
+            <p class="comparison-intro">Nano Banana Pro has the highest masked PSNR among the competing methods without
+              per-scene fine-tuning. Compare the horse’s outline and the stair rails.</p>
+            <div class="result-photos" role="group" aria-label="Horse sculpture">
+              <a href="static/images/comparisons/realbench-0-masked.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/realbench-0-masked.jpg"
+                  alt="Horse sculpture · Masked input"><span>Masked input</span></a>
+              <a href="static/images/comparisons/realbench-0-nano.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/realbench-0-nano.jpg"
+                  alt="Horse sculpture · Nano Banana Pro"><span>Nano Banana Pro</span></a>
+              <a href="static/images/comparisons/realbench-0-flux.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/realbench-0-flux.jpg"
+                  alt="Horse sculpture · WEAVE"><span>WEAVE</span></a>
+              <a href="static/images/comparisons/realbench-0-gt.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/realbench-0-gt.jpg" alt="Horse sculpture · Ground truth"><span>Ground
+                  truth</span></a>
+            </div>
+            <div class="result-photos" role="group" aria-label="Outdoor staircase">
+              <a href="static/images/comparisons/realbench-2-masked.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/realbench-2-masked.jpg"
+                  alt="Outdoor staircase · Masked input"><span>Masked input</span></a>
+              <a href="static/images/comparisons/realbench-2-nano.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/realbench-2-nano.jpg"
+                  alt="Outdoor staircase · Nano Banana Pro"><span>Nano Banana Pro</span></a>
+              <a href="static/images/comparisons/realbench-2-flux.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/realbench-2-flux.jpg"
+                  alt="Outdoor staircase · WEAVE"><span>WEAVE</span></a>
+              <a href="static/images/comparisons/realbench-2-gt.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/realbench-2-gt.jpg" alt="Outdoor staircase · Ground truth"><span>Ground
+                  truth</span></a>
+            </div>
           </div>
-          <div id="single" class="studio-table-scroll" tabindex="0" role="region" aria-label="MegaDepth · 1 reference">
-            <table class="studio-native-table">
-              <caption>MegaDepth · 1 reference</caption>
-              <thead>
-                <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DreamSim ↓</th><th scope="col">CLIP ↑</th><th scope="col">DINO ↑</th></tr>
-              </thead>
-              <tbody>
-                <tr class="studio-ours"><th scope="row">WEAVE</th><td>27.49</td><td>0.918</td><td>0.037</td><td>0.014</td><td>0.990</td><td>0.990</td></tr>
-                <tr class="studio-ours"><th scope="row">WEAVE (U-Net)</th><td>26.01</td><td>0.907</td><td>0.049</td><td>0.019</td><td>0.987</td><td>0.982</td></tr>
-                <tr><th scope="row">LeftRefill</th><td>24.75</td><td>0.897</td><td>0.051</td><td>0.021</td><td>0.992</td><td>0.981</td></tr>
-                <tr><th scope="row">CorrFill</th><td>24.72</td><td>0.897</td><td>0.052</td><td>0.021</td><td>0.992</td><td>0.981</td></tr>
-                <tr><th scope="row">FLUX.1 Fill [dev]</th><td>24.99</td><td>0.901</td><td>0.062</td><td>0.034</td><td>0.978</td><td>0.973</td></tr>
-                <tr><th scope="row">Nano Banana Pro</th><td>24.48</td><td>0.894</td><td>0.088</td><td>0.058</td><td>0.971</td><td>0.956</td></tr>
-                <tr><th scope="row">GPT Image 2</th><td>24.41</td><td>0.893</td><td>0.057</td><td>0.022</td><td>0.988</td><td>0.983</td></tr>
-                <tr><th scope="row">FLUX.2 [dev]</th><td>22.30</td><td>0.872</td><td>0.098</td><td>0.073</td><td>0.957</td><td>0.940</td></tr>
-                <tr><th scope="row">FLUX.2 [klein] 9B</th><td>21.06</td><td>0.850</td><td>0.112</td><td>0.071</td><td>0.962</td><td>0.944</td></tr>
-                <tr><th scope="row">FLUX.2 [klein] 4B</th><td>19.11</td><td>0.831</td><td>0.140</td><td>0.101</td><td>0.944</td><td>0.911</td></tr>
-                <tr><th scope="row">Qwen Image Edit 2511</th><td>17.64</td><td>0.830</td><td>0.192</td><td>0.245</td><td>0.849</td><td>0.840</td></tr>
-                <tr><th scope="row">BAGEL</th><td>16.12</td><td>0.813</td><td>0.203</td><td>0.225</td><td>0.863</td><td>0.841</td></tr>
-              </tbody>
-            </table>
+          <div id="single" class="benchmark-panel">
+            <div class="studio-table-scroll" tabindex="0" role="region" aria-label="MegaDepth · 1 reference">
+              <table class="studio-native-table">
+                <caption>MegaDepth · 1 reference</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">PSNR ↑</th>
+                    <th scope="col">SSIM ↑</th>
+                    <th scope="col">LPIPS ↓</th>
+                    <th scope="col">DreamSim ↓</th>
+                    <th scope="col">CLIP ↑</th>
+                    <th scope="col">DINO ↑</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="studio-ours">
+                    <th scope="row">WEAVE</th>
+                    <td>27.49</td>
+                    <td>0.918</td>
+                    <td>0.037</td>
+                    <td>0.014</td>
+                    <td>0.990</td>
+                    <td>0.990</td>
+                  </tr>
+                  <tr class="studio-ours">
+                    <th scope="row">WEAVE (U-Net)</th>
+                    <td>26.01</td>
+                    <td>0.907</td>
+                    <td>0.049</td>
+                    <td>0.019</td>
+                    <td>0.987</td>
+                    <td>0.982</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">LeftRefill</th>
+                    <td>24.75</td>
+                    <td>0.897</td>
+                    <td>0.051</td>
+                    <td>0.021</td>
+                    <td>0.992</td>
+                    <td>0.981</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CorrFill</th>
+                    <td>24.72</td>
+                    <td>0.897</td>
+                    <td>0.052</td>
+                    <td>0.021</td>
+                    <td>0.992</td>
+                    <td>0.981</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.1 Fill [dev]</th>
+                    <td>24.99</td>
+                    <td>0.901</td>
+                    <td>0.062</td>
+                    <td>0.034</td>
+                    <td>0.978</td>
+                    <td>0.973</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nano Banana Pro</th>
+                    <td>24.48</td>
+                    <td>0.894</td>
+                    <td>0.088</td>
+                    <td>0.058</td>
+                    <td>0.971</td>
+                    <td>0.956</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">GPT Image 2</th>
+                    <td>24.41</td>
+                    <td>0.893</td>
+                    <td>0.057</td>
+                    <td>0.022</td>
+                    <td>0.988</td>
+                    <td>0.983</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [dev]</th>
+                    <td>22.30</td>
+                    <td>0.872</td>
+                    <td>0.098</td>
+                    <td>0.073</td>
+                    <td>0.957</td>
+                    <td>0.940</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [klein] 9B</th>
+                    <td>21.06</td>
+                    <td>0.850</td>
+                    <td>0.112</td>
+                    <td>0.071</td>
+                    <td>0.962</td>
+                    <td>0.944</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [klein] 4B</th>
+                    <td>19.11</td>
+                    <td>0.831</td>
+                    <td>0.140</td>
+                    <td>0.101</td>
+                    <td>0.944</td>
+                    <td>0.911</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Qwen Image Edit 2511</th>
+                    <td>17.64</td>
+                    <td>0.830</td>
+                    <td>0.192</td>
+                    <td>0.245</td>
+                    <td>0.849</td>
+                    <td>0.840</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BAGEL</th>
+                    <td>16.12</td>
+                    <td>0.813</td>
+                    <td>0.203</td>
+                    <td>0.225</td>
+                    <td>0.863</td>
+                    <td>0.841</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="studio-result-note">All reference-guided methods receive one view. FLUX.1 Fill uses only the
+              masked image.</p>
+            <h3 class="comparison-heading">Visual comparisons</h3>
+            <p class="comparison-intro">LeftRefill and CorrFill tie for the lowest LPIPS among the baselines. Look at
+              the façade behind the square and the figure at the center of the sculpture.</p>
+            <div class="result-photos" role="group" aria-label="St. Peter’s Square">
+              <a href="static/images/comparisons/single-0-masked.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/single-0-masked.jpg"
+                  alt="St. Peter’s Square · Masked input"><span>Masked input</span></a>
+              <a href="static/images/comparisons/single-0-leftrefill.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/single-0-leftrefill.jpg"
+                  alt="St. Peter’s Square · LeftRefill"><span>LeftRefill</span></a>
+              <a href="static/images/comparisons/single-0-flux.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/single-0-flux.jpg"
+                  alt="St. Peter’s Square · WEAVE"><span>WEAVE</span></a>
+              <a href="static/images/comparisons/single-0-gt.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/single-0-gt.jpg" alt="St. Peter’s Square · Ground truth"><span>Ground
+                  truth</span></a>
+            </div>
+            <div class="result-photos" role="group" aria-label="Brandenburg Gate sculpture">
+              <a href="static/images/comparisons/single-2-masked.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/single-2-masked.jpg"
+                  alt="Brandenburg Gate sculpture · Masked input"><span>Masked input</span></a>
+              <a href="static/images/comparisons/single-2-corrfill.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/single-2-corrfill.jpg"
+                  alt="Brandenburg Gate sculpture · CorrFill"><span>CorrFill</span></a>
+              <a href="static/images/comparisons/single-2-flux.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/single-2-flux.jpg"
+                  alt="Brandenburg Gate sculpture · WEAVE"><span>WEAVE</span></a>
+              <a href="static/images/comparisons/single-2-gt.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/single-2-gt.jpg"
+                  alt="Brandenburg Gate sculpture · Ground truth"><span>Ground truth</span></a>
+            </div>
           </div>
-          <div id="multi" class="studio-table-scroll" tabindex="0" role="region" aria-label="MegaDepth · 4 references">
-            <table class="studio-native-table">
-              <caption>MegaDepth · 4 references</caption>
-              <thead>
-                <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DreamSim ↓</th><th scope="col">CLIP ↑</th><th scope="col">DINO ↑</th></tr>
-              </thead>
-              <tbody>
-                <tr class="studio-ours"><th scope="row">WEAVE</th><td>28.28</td><td>0.925</td><td>0.033</td><td>0.012</td><td>0.991</td><td>0.991</td></tr>
-                <tr class="studio-ours"><th scope="row">WEAVE (U-Net)</th><td>26.48</td><td>0.911</td><td>0.046</td><td>0.016</td><td>0.992</td><td>0.984</td></tr>
-                <tr><th scope="row">LeftRefill†</th><td>23.80</td><td>0.890</td><td>0.062</td><td>0.034</td><td>0.988</td><td>0.970</td></tr>
-                <tr><th scope="row">CorrFill†</th><td>23.71</td><td>0.890</td><td>0.063</td><td>0.034</td><td>0.988</td><td>0.970</td></tr>
-                <tr><th scope="row">Nano Banana Pro</th><td>25.09</td><td>0.901</td><td>0.078</td><td>0.047</td><td>0.976</td><td>0.964</td></tr>
-                <tr><th scope="row">GPT Image 2</th><td>24.17</td><td>0.891</td><td>0.060</td><td>0.022</td><td>0.988</td><td>0.982</td></tr>
-                <tr><th scope="row">FLUX.2 [klein] 9B</th><td>19.50</td><td>0.832</td><td>0.141</td><td>0.112</td><td>0.945</td><td>0.913</td></tr>
-                <tr><th scope="row">FLUX.2 [dev]</th><td>18.65</td><td>0.830</td><td>0.162</td><td>0.136</td><td>0.924</td><td>0.894</td></tr>
-                <tr><th scope="row">FLUX.2 [klein] 4B</th><td>17.70</td><td>0.813</td><td>0.177</td><td>0.146</td><td>0.925</td><td>0.881</td></tr>
-                <tr><th scope="row">Qwen Image Edit 2511</th><td>15.74</td><td>0.803</td><td>0.231</td><td>0.362</td><td>0.759</td><td>0.754</td></tr>
-                <tr><th scope="row">BAGEL</th><td>16.19</td><td>0.808</td><td>0.208</td><td>0.250</td><td>0.865</td><td>0.816</td></tr>
-              </tbody>
-            </table>
+          <div id="multi" class="benchmark-panel">
+            <div class="studio-table-scroll" tabindex="0" role="region" aria-label="MegaDepth · 4 references">
+              <table class="studio-native-table">
+                <caption>MegaDepth · 4 references</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">PSNR ↑</th>
+                    <th scope="col">SSIM ↑</th>
+                    <th scope="col">LPIPS ↓</th>
+                    <th scope="col">DreamSim ↓</th>
+                    <th scope="col">CLIP ↑</th>
+                    <th scope="col">DINO ↑</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="studio-ours">
+                    <th scope="row">WEAVE</th>
+                    <td>28.28</td>
+                    <td>0.925</td>
+                    <td>0.033</td>
+                    <td>0.012</td>
+                    <td>0.991</td>
+                    <td>0.991</td>
+                  </tr>
+                  <tr class="studio-ours">
+                    <th scope="row">WEAVE (U-Net)</th>
+                    <td>26.48</td>
+                    <td>0.911</td>
+                    <td>0.046</td>
+                    <td>0.016</td>
+                    <td>0.992</td>
+                    <td>0.984</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">LeftRefill†</th>
+                    <td>23.80</td>
+                    <td>0.890</td>
+                    <td>0.062</td>
+                    <td>0.034</td>
+                    <td>0.988</td>
+                    <td>0.970</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CorrFill†</th>
+                    <td>23.71</td>
+                    <td>0.890</td>
+                    <td>0.063</td>
+                    <td>0.034</td>
+                    <td>0.988</td>
+                    <td>0.970</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nano Banana Pro</th>
+                    <td>25.09</td>
+                    <td>0.901</td>
+                    <td>0.078</td>
+                    <td>0.047</td>
+                    <td>0.976</td>
+                    <td>0.964</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">GPT Image 2</th>
+                    <td>24.17</td>
+                    <td>0.891</td>
+                    <td>0.060</td>
+                    <td>0.022</td>
+                    <td>0.988</td>
+                    <td>0.982</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [klein] 9B</th>
+                    <td>19.50</td>
+                    <td>0.832</td>
+                    <td>0.141</td>
+                    <td>0.112</td>
+                    <td>0.945</td>
+                    <td>0.913</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [dev]</th>
+                    <td>18.65</td>
+                    <td>0.830</td>
+                    <td>0.162</td>
+                    <td>0.136</td>
+                    <td>0.924</td>
+                    <td>0.894</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [klein] 4B</th>
+                    <td>17.70</td>
+                    <td>0.813</td>
+                    <td>0.177</td>
+                    <td>0.146</td>
+                    <td>0.925</td>
+                    <td>0.881</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Qwen Image Edit 2511</th>
+                    <td>15.74</td>
+                    <td>0.803</td>
+                    <td>0.231</td>
+                    <td>0.362</td>
+                    <td>0.759</td>
+                    <td>0.754</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BAGEL</th>
+                    <td>16.19</td>
+                    <td>0.808</td>
+                    <td>0.208</td>
+                    <td>0.250</td>
+                    <td>0.865</td>
+                    <td>0.816</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="studio-result-note">† Single-reference checkpoint evaluated with one sampled reference.</p>
+            <h3 class="comparison-heading">Visual comparisons</h3>
+            <p class="comparison-intro">Nano Banana Pro has the highest PSNR among the competing methods. Both models
+              receive the same four reference photos. Compare the carved frieze and the column edges.</p>
+            <div class="result-photos" role="group" aria-label="Brandenburg Gate frieze">
+              <a href="static/images/comparisons/multi-1-masked.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/multi-1-masked.jpg"
+                  alt="Brandenburg Gate frieze · Masked input"><span>Masked input</span></a>
+              <a href="static/images/comparisons/multi-1-nano.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/multi-1-nano.jpg"
+                  alt="Brandenburg Gate frieze · Nano Banana Pro"><span>Nano Banana Pro</span></a>
+              <a href="static/images/comparisons/multi-1-flux.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/multi-1-flux.jpg"
+                  alt="Brandenburg Gate frieze · WEAVE"><span>WEAVE</span></a>
+              <a href="static/images/comparisons/multi-1-gt.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/multi-1-gt.jpg"
+                  alt="Brandenburg Gate frieze · Ground truth"><span>Ground truth</span></a>
+            </div>
+            <div class="result-photos" role="group" aria-label="Brandenburg Gate columns">
+              <a href="static/images/comparisons/multi-3-masked.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/multi-3-masked.jpg"
+                  alt="Brandenburg Gate columns · Masked input"><span>Masked input</span></a>
+              <a href="static/images/comparisons/multi-3-nano.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/multi-3-nano.jpg"
+                  alt="Brandenburg Gate columns · Nano Banana Pro"><span>Nano Banana Pro</span></a>
+              <a href="static/images/comparisons/multi-3-flux.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/multi-3-flux.jpg"
+                  alt="Brandenburg Gate columns · WEAVE"><span>WEAVE</span></a>
+              <a href="static/images/comparisons/multi-3-gt.jpg"><img loading="lazy" width="352" height="352"
+                  src="static/images/comparisons/multi-3-gt.jpg"
+                  alt="Brandenburg Gate columns · Ground truth"><span>Ground truth</span></a>
+            </div>
           </div>
-          <p class="studio-result-note">Arrows indicate whether higher or lower is better. RealBench measures PSNR, SSIM and LPIPS in the masked region. * Per-scene fine-tuning. † Single-reference checkpoint evaluated with one sampled reference.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section studio-quantitative" id="ablation" data-studio-section="ablation"
+      aria-labelledby="ablation-title">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3" id="ablation-title">Which inputs help WEAVE?</h2>
+        <p class="studio-results-intro">On RealBench, adding R-Warps to the raw references and Q-Warp raises masked PSNR
+          from 17.02 to 18.35 dB. Toggle the inputs to explore all seven combinations we evaluated with each backbone.
+        </p>
+        <div class="studio-result-card ablation-chart" hidden>
+          <div class="chart-controls">
+            <div class="backbone-picker" role="group" aria-label="Model backbone">
+              <button aria-pressed="true" data-backbone="dit">MM-DiT</button>
+              <button aria-pressed="false" data-backbone="unet">U-Net</button>
+            </div>
+            <label>Metric
+              <select id="ablation-metric">
+                <option>Mask PSNR ↑</option>
+                <option>Mask SSIM ↑</option>
+                <option>Mask LPIPS ↓</option>
+                <option>DreamSim ↓</option>
+              </select>
+            </label>
+          </div>
+          <div class="ablation-inputs" role="group" aria-label="Include inputs">
+            <label><input type="checkbox" value="1" checked>Raw references</label>
+            <label><input type="checkbox" value="2" checked>Q-Warp</label>
+            <label><input type="checkbox" value="4" checked>R-Warps</label>
+          </div>
+          <div id="ablation-summary" role="status" aria-atomic="true"></div>
+          <div id="ablation-bars" role="group" aria-label="Select an input combination"></div>
+          <p class="studio-result-note" id="metric-note">Higher PSNR is better. Bars start at zero and use the same
+            scale for both backbones.</p>
         </div>
       </div>
     </section>
@@ -290,119 +849,422 @@
       <div class="container is-max-desktop">
         <h2 class="title is-3" id="inscription-title">WEAVE recovers finer details with more reference photos</h2>
         <div class="content">
-          <p>The mask hides the start of the inscription <strong>DEM DEUTSCHEN VOLKE</strong> on the Reichstag in Berlin. The first reference shows the façade at a steep angle. As WEAVE gets more frontal views, the marks on the stone become recognizable letters.</p>
-          <p>Higher PSNR means a closer match to the original pixels. Each new view improves the score on the lettering. Across the full mask, the score dips with the second view before rising again.</p>
+          <p>The mask hides the start of the inscription <strong>DEM DEUTSCHEN VOLKE</strong> on the Reichstag in
+            Berlin. The first reference shows the façade at a steep angle. As WEAVE gets more frontal views, the marks
+            on the stone become recognizable letters.</p>
+          <p>The second view makes the lettering easier to read even as both PSNR scores dip. By the fourth view, the
+            reconstruction is closest to the original photo on both measures.</p>
         </div>
         <div class="inscription-grid">
           <div>
             <div class="inscription-inputs">
               <figure>
                 <button class="masked-photo" aria-label="Enlarge the masked input">
-                  <img loading="lazy" src="static/images/inscription/gt.webp" alt="The purple mask hides the left side of the Reichstag façade">
+                  <img loading="lazy" src="static/images/inscription/gt.webp"
+                    alt="The purple mask hides the left side of the Reichstag façade">
                   <img loading="lazy" class="query-mask" src="static/images/inscription/mask.webp" alt="">
                 </button>
                 <figcaption>Input</figcaption>
               </figure>
-              <figure><a href="static/images/inscription/added1.webp"><img loading="lazy" src="static/images/inscription/added1.webp" alt="First reference, a steep side view of the columns"></a><figcaption>Ref 1</figcaption></figure>
-              <figure><a href="static/images/inscription/added2.webp"><img loading="lazy" src="static/images/inscription/added2.webp" alt="Second reference of the Reichstag"></a><figcaption>Ref 2</figcaption></figure>
-              <figure><a href="static/images/inscription/added3.webp"><img loading="lazy" src="static/images/inscription/added3.webp" alt="Third reference of the Reichstag"></a><figcaption>Ref 3</figcaption></figure>
-              <figure><a href="static/images/inscription/added4.webp"><img loading="lazy" src="static/images/inscription/added4.webp" alt="Fourth reference, a frontal view of the inscription"></a><figcaption>Ref 4</figcaption></figure>
+              <figure><a href="static/images/inscription/added1.webp"><img loading="lazy"
+                    src="static/images/inscription/added1.webp"
+                    alt="First reference, a steep side view of the columns"></a>
+                <figcaption>Ref 1</figcaption>
+              </figure>
+              <figure><a href="static/images/inscription/added2.webp"><img loading="lazy"
+                    src="static/images/inscription/added2.webp" alt="Second reference of the Reichstag"></a>
+                <figcaption>Ref 2</figcaption>
+              </figure>
+              <figure><a href="static/images/inscription/added3.webp"><img loading="lazy"
+                    src="static/images/inscription/added3.webp" alt="Third reference of the Reichstag"></a>
+                <figcaption>Ref 3</figcaption>
+              </figure>
+              <figure><a href="static/images/inscription/added4.webp"><img loading="lazy"
+                    src="static/images/inscription/added4.webp"
+                    alt="Fourth reference, a frontal view of the inscription"></a>
+                <figcaption>Ref 4</figcaption>
+              </figure>
             </div>
             <figure class="inscription-photo">
               <a href="static/images/inscription/flux_pred4.webp">
-                <img loading="lazy" width="512" height="512" src="static/images/inscription/flux_pred4.webp" alt="Reichstag façade reconstructed with four references">
+                <img loading="lazy" width="512" height="512" src="static/images/inscription/flux_pred4.webp"
+                  alt="Reichstag façade reconstructed with four references">
                 <img loading="lazy" class="inscription-detail" src="static/images/inscription/flux_zoom4.webp" alt="">
               </a>
+              <div class="inscription-scores">
+                <span>Mask PSNR <strong id="mask-psnr">16.99 dB</strong></span>
+                <span>Full image PSNR <strong id="full-psnr">21.24 dB</strong></span>
+              </div>
               <figcaption>WEAVE · 4 references</figcaption>
             </figure>
-            <div class="inscription-scores">
-              <div>Inscription PSNR<strong id="detail-psnr">16.35 dB</strong></div>
-              <div>Full mask PSNR<strong id="mask-psnr">16.99 dB</strong></div>
-            </div>
           </div>
           <div class="inscription-crops">
             <div id="crop-hint" hidden>
               <button id="playback" aria-controls="inscription-steps">Pause</button>
               <span>Select a detail to pause and inspect the full photo.</span>
             </div>
-            <!-- RGB PSNR against md_diverse/034/target.png, using pred_flux_ord1–4.png
-                 before compression. Intersect mask.png with [25,305) × [298,360) for the detail. -->
-            <div id="inscription-steps" class="crop-picker" role="group" aria-label="Show a full view of the inscription">
-              <button data-photo="flux_pred1" data-detail-psnr="14.19" data-mask-psnr="15.28" aria-pressed="false">1 reference<img loading="lazy" src="static/images/inscription/flux_zoom1.webp" alt="Distorted lettering"></button>
-              <button data-photo="flux_pred2" data-detail-psnr="14.62" data-mask-psnr="14.84" aria-pressed="false">2 references<img loading="lazy" src="static/images/inscription/flux_zoom2.webp" alt="The first word becomes clearer"></button>
-              <button data-photo="flux_pred3" data-detail-psnr="15.34" data-mask-psnr="15.96" aria-pressed="false">3 references<img loading="lazy" src="static/images/inscription/flux_zoom3.webp" alt="The letter shapes approach the original"></button>
-              <button data-photo="flux_pred4" data-detail-psnr="16.35" data-mask-psnr="16.99" aria-pressed="true">4 references<img loading="lazy" src="static/images/inscription/flux_zoom4.webp" alt="DEM DEUTSCHEN"></button>
-              <button data-photo="gt" aria-pressed="false">Ground truth<img loading="lazy" src="static/images/inscription/gt_zoom.webp" alt="Original inscription reading DEM DEUTSCHEN"></button>
+            <!-- RGB PSNR from md_diverse/034/pred_flux_ord1–4.png and target.png, preserving known pixels. -->
+            <div id="inscription-steps" class="crop-picker" role="group"
+              aria-label="Show a full view of the inscription">
+              <button data-photo="flux_pred1" data-full-psnr="19.53" data-mask-psnr="15.28" aria-pressed="false">1
+                reference<img loading="lazy" src="static/images/inscription/flux_zoom1.webp"
+                  alt="Distorted lettering"></button>
+              <button data-photo="flux_pred2" data-full-psnr="19.09" data-mask-psnr="14.84" aria-pressed="false">2
+                references<img loading="lazy" src="static/images/inscription/flux_zoom2.webp"
+                  alt="The first word becomes clearer"></button>
+              <button data-photo="flux_pred3" data-full-psnr="20.21" data-mask-psnr="15.96" aria-pressed="false">3
+                references<img loading="lazy" src="static/images/inscription/flux_zoom3.webp"
+                  alt="The letter shapes approach the original"></button>
+              <button data-photo="flux_pred4" data-full-psnr="21.24" data-mask-psnr="16.99" aria-pressed="true">4
+                references<img loading="lazy" src="static/images/inscription/flux_zoom4.webp"
+                  alt="DEM DEUTSCHEN"></button>
+              <button data-photo="gt" aria-pressed="false">Ground truth<img loading="lazy"
+                  src="static/images/inscription/gt_zoom.webp"
+                  alt="Original inscription reading DEM DEUTSCHEN"></button>
             </div>
           </div>
         </div>
-        <p class="studio-result-note">We measured PSNR against ground truth before image compression. The inscription score covers the masked pixels in the enlarged crop. The full mask also includes the stonework and columns.</p>
+        <p class="studio-result-note">Mask PSNR measures only the missing pixels. Full image PSNR includes the known
+          pixels, which we copy from the input. We compute both scores before compression. Higher is better.</p>
       </div>
     </section>
 
-    <section class="section studio-quantitative" id="generalization" data-studio-section="generalization" aria-labelledby="generalization-title">
+    <section class="section studio-quantitative" id="generalization" data-studio-section="generalization"
+      aria-labelledby="generalization-title">
       <div class="container is-max-desktop">
         <h2 class="title is-3" id="generalization-title">Generalization to new scenes and poses</h2>
-        <p class="studio-results-intro">We tested the same MegaDepth-trained model on two new benchmarks using one reference photo and no additional training.</p>
-        <div class="studio-result-stack">
-          <article id="realestate10k" class="studio-result-card">
-            <h3 class="studio-result-title">RealEstate10K Small Set</h3>
-            <p class="studio-result-description">The reference and target are just ten video frames apart. Across 300 pairs, WEAVE achieves <strong>38.94 dB</strong> PSNR and <strong>0.007</strong> LPIPS.</p>
-            <div class="studio-table-scroll" tabindex="0" role="region" aria-label="RealEstate10K Small Set results">
-              <table class="studio-native-table">
-                <thead>
-                  <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DreamSim ↓</th><th scope="col">CLIP ↑</th><th scope="col">DINO ↑</th></tr>
-                </thead>
-                <tbody>
-                  <tr class="studio-ours"><th scope="row">WEAVE</th><td>38.94</td><td>0.989</td><td>0.007</td><td>0.003</td><td>0.993</td><td>0.997</td></tr>
-                  <tr><th scope="row">TransFill</th><td>38.83</td><td>0.988</td><td>0.013</td><td>0.004</td><td>0.994</td><td>0.997</td></tr>
-                  <tr><th scope="row">DFG</th><td>36.17</td><td>0.987</td><td>0.016</td><td>—</td><td>—</td><td>—</td></tr>
-                  <tr><th scope="row">GPT Image 2</th><td>33.79</td><td>0.971</td><td>0.026</td><td>0.021</td><td>0.972</td><td>0.990</td></tr>
-                  <tr><th scope="row">OPN</th><td>33.40</td><td>0.977</td><td>0.021</td><td>—</td><td>—</td><td>—</td></tr>
-                  <tr><th scope="row">Nano Banana Pro</th><td>32.18</td><td>0.959</td><td>0.040</td><td>0.033</td><td>0.972</td><td>0.979</td></tr>
-                  <tr><th scope="row">APAP</th><td>31.94</td><td>0.974</td><td>0.025</td><td>—</td><td>—</td><td>—</td></tr>
-                  <tr><th scope="row">ProFill</th><td>30.95</td><td>0.969</td><td>0.042</td><td>—</td><td>—</td><td>—</td></tr>
-                  <tr><th scope="row">FLUX.2 [dev] 32B</th><td>30.45</td><td>0.956</td><td>0.042</td><td>0.055</td><td>0.963</td><td>0.964</td></tr>
-                  <tr><th scope="row">FLUX.1 Fill [dev] 12B</th><td>29.48</td><td>0.956</td><td>0.042</td><td>0.022</td><td>0.967</td><td>0.982</td></tr>
-                  <tr><th scope="row">FLUX.2 [klein] 4B</th><td>28.73</td><td>0.947</td><td>0.041</td><td>0.034</td><td>0.968</td><td>0.976</td></tr>
-                  <tr><th scope="row">FLUX.2 [klein] 9B</th><td>27.92</td><td>0.943</td><td>0.051</td><td>0.042</td><td>0.960</td><td>0.973</td></tr>
-                  <tr><th scope="row">Qwen Image Edit 2511</th><td>22.08</td><td>0.913</td><td>0.134</td><td>0.234</td><td>0.845</td><td>0.880</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="studio-result-note">Arrows indicate whether higher or lower is better. A dash indicates an unreported score.</p>
-          </article>
-          <article id="completeme" class="studio-result-card">
+        <p class="studio-results-intro"><strong>WEAVE is fully zero-shot on both benchmarks.</strong> We use the same
+          model trained on MegaDepth with one reference photo, without training on either benchmark or adapting to
+          individual scenes.</p>
+        <div class="benchmark-picker" role="group" aria-label="Choose generalization benchmark" hidden>
+          <button aria-pressed="true" aria-controls="completeme">CompleteMe</button>
+          <button aria-pressed="false" aria-controls="realestate10k">RealEstate10K Small Set</button>
+        </div>
+        <div id="completeme" class="studio-result-stack benchmark-panel">
+          <article class="studio-result-card">
             <h3 class="studio-result-title">CompleteMe</h3>
-            <p class="studio-result-description">The person changes pose between photos. Across 417 pairs, WEAVE leads on four of seven metrics, including masked PSNR at <strong>13.21 dB</strong>.</p>
+            <p class="studio-result-description"><a href="https://github.com/adobe-research/CompleteMe">CompleteMe</a>
+              was designed and trained for human completion and uses masks of the people in the reference photos. WEAVE
+              uses the original photos alone as references. Across 417 pairs, WEAVE leads on four of seven metrics and
+              ties CompleteMe on DreamSim.</p>
             <div class="studio-table-scroll" tabindex="0" role="region" aria-label="CompleteMe results">
               <table class="studio-native-table">
                 <thead>
-                  <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">DINO ↑</th><th scope="col">DreamSim ↓</th><th scope="col">CLIP-I ↑</th><th scope="col">CLIP-T ↑</th></tr>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">PSNR ↑</th>
+                    <th scope="col">SSIM ↑</th>
+                    <th scope="col">LPIPS ↓</th>
+                    <th scope="col">DINO ↑</th>
+                    <th scope="col">DreamSim ↓</th>
+                    <th scope="col">CLIP-I ↑</th>
+                    <th scope="col">CLIP-T ↑</th>
+                  </tr>
                 </thead>
                 <tbody>
-                  <tr class="studio-ours"><th scope="row">WEAVE</th><td>13.21</td><td>0.349</td><td>0.479</td><td>0.960</td><td>0.040</td><td>0.970</td><td>0.339</td></tr>
-                  <tr><th scope="row">LeftRefill</th><td>12.73</td><td>0.337</td><td>0.490</td><td>0.948</td><td>0.055</td><td>0.953</td><td>0.335</td></tr>
-                  <tr><th scope="row">CompleteMe</th><td>12.57</td><td>0.300</td><td>0.470</td><td>0.958</td><td>0.040</td><td>0.972</td><td>0.338</td></tr>
-                  <tr><th scope="row">Paint-by-Example</th><td>12.48</td><td>0.286</td><td>0.485</td><td>0.954</td><td>0.047</td><td>0.959</td><td>0.332</td></tr>
-                  <tr><th scope="row">MimicBrush</th><td>10.96</td><td>0.228</td><td>0.557</td><td>0.934</td><td>0.066</td><td>0.951</td><td>0.333</td></tr>
-                  <tr><th scope="row">AnyDoor</th><td>9.72</td><td>0.173</td><td>0.629</td><td>0.915</td><td>0.101</td><td>0.905</td><td>0.318</td></tr>
+                  <tr class="studio-ours">
+                    <th scope="row">WEAVE</th>
+                    <td>13.21</td>
+                    <td>0.349</td>
+                    <td>0.479</td>
+                    <td>0.960</td>
+                    <td>0.040</td>
+                    <td>0.970</td>
+                    <td>0.339</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">LeftRefill</th>
+                    <td>12.73</td>
+                    <td>0.337</td>
+                    <td>0.490</td>
+                    <td>0.948</td>
+                    <td>0.055</td>
+                    <td>0.953</td>
+                    <td>0.335</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CompleteMe</th>
+                    <td>12.57</td>
+                    <td>0.300</td>
+                    <td>0.470</td>
+                    <td>0.958</td>
+                    <td>0.040</td>
+                    <td>0.972</td>
+                    <td>0.338</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Paint-by-Example</th>
+                    <td>12.48</td>
+                    <td>0.286</td>
+                    <td>0.485</td>
+                    <td>0.954</td>
+                    <td>0.047</td>
+                    <td>0.959</td>
+                    <td>0.332</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">MimicBrush</th>
+                    <td>10.96</td>
+                    <td>0.228</td>
+                    <td>0.557</td>
+                    <td>0.934</td>
+                    <td>0.066</td>
+                    <td>0.951</td>
+                    <td>0.333</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AnyDoor</th>
+                    <td>9.72</td>
+                    <td>0.173</td>
+                    <td>0.629</td>
+                    <td>0.915</td>
+                    <td>0.101</td>
+                    <td>0.905</td>
+                    <td>0.318</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
-            <p class="studio-result-note">We evaluated all released baseline predictions and WEAVE under the same protocol. PSNR, SSIM and LPIPS use only the masked region. For the remaining metrics, we restored the known pixels from the original photo.</p>
+            <p class="studio-result-note">We evaluated all released baseline predictions and WEAVE under the same
+              protocol. PSNR, SSIM and LPIPS use only the masked region. For the remaining metrics, we restored the
+              known pixels from the original photo.</p>
           </article>
           <article class="studio-result-card">
-            <h3 class="studio-result-title">RealEstate10K examples</h3>
-            <p class="studio-result-description">Drag each divider to inspect the window frames and doorways. Switch to ground truth to compare the reconstruction with the original photo.</p>
+            <h3 class="studio-result-title">Changes in pose</h3>
+            <p class="studio-result-description">Drag across the jacket opening and the man’s hand. Switch to LeftRefill
+              to compare with the strongest competing method by masked PSNR (12.73 dB versus 13.21 dB for WEAVE).</p>
             <div class="generalization-grid">
-              <div class="generalization-demo patio" role="group" aria-label="Patio">
-                <div class="comparison" style="--split: 55%">
-                  <img loading="lazy" src="static/images/generalization/realestate10k-weave.jpg" alt="WEAVE reconstruction of the window and doorway">
+              <div class="generalization-demo denim" role="group" aria-label="Denim jacket">
+                <div class="comparison" style="--split: 47%">
+                  <img loading="lazy" src="static/images/generalization/denim-weave.jpg"
+                    alt="WEAVE reconstruction of the jacket and dark shirt">
                   <div class="comparison-left">
-                    <img loading="lazy" src="static/images/generalization/realestate10k-masked-input.jpg" alt="The window and part of the doorway are masked">
-                    <img loading="lazy" src="static/images/generalization/realestate10k-ground-truth.jpg" alt="Original view across the patio" hidden>
-                    <span class="photo-label">Masked input</span>
+                    <img loading="lazy" src="static/images/generalization/denim-completeme.jpg"
+                      alt="Denim jacket · CompleteMe">
+                    <img loading="lazy" src="static/images/generalization/denim-leftrefill.jpg"
+                      alt="Denim jacket · LeftRefill" hidden>
+                    <img loading="lazy" src="static/images/generalization/denim-masked-input.jpg"
+                      alt="Denim jacket · Masked input" hidden>
+                    <img loading="lazy" src="static/images/generalization/denim-ground-truth.jpg"
+                      alt="Denim jacket · Ground truth" hidden>
+                    <span class="photo-label">CompleteMe</span>
+                  </div>
+                  <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
+                  <input type="range" min="0" max="100" value="47" aria-label="Denim jacket comparison divider" hidden>
+                  <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
+                </div>
+                <div class="example-options">
+                  <a class="example-reference" href="static/images/generalization/denim-reference.jpg">
+                    <img loading="lazy" src="static/images/generalization/denim-reference.jpg"
+                      alt="A seated man in a denim jacket">
+                    <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+                  </a>
+                  <div class="compare-mode" role="group" aria-label="Denim jacket · compare WEAVE with" hidden>
+                    <button aria-pressed="true">CompleteMe</button>
+                    <button aria-pressed="false">LeftRefill</button>
+                    <button aria-pressed="false">Masked input</button>
+                    <button aria-pressed="false">Ground truth</button>
+                  </div>
+                </div>
+              </div>
+              <div class="generalization-demo henley" role="group" aria-label="White shirt">
+                <div class="comparison" style="--split: 43%">
+                  <img loading="lazy" src="static/images/generalization/henley-weave.jpg"
+                    alt="WEAVE reconstruction of the sleeve, arm and hand">
+                  <div class="comparison-left">
+                    <img loading="lazy" src="static/images/generalization/henley-completeme.jpg"
+                      alt="White shirt · CompleteMe">
+                    <img loading="lazy" src="static/images/generalization/henley-leftrefill.jpg"
+                      alt="White shirt · LeftRefill" hidden>
+                    <img loading="lazy" src="static/images/generalization/henley-masked-input.jpg"
+                      alt="White shirt · Masked input" hidden>
+                    <img loading="lazy" src="static/images/generalization/henley-ground-truth.jpg"
+                      alt="White shirt · Ground truth" hidden>
+                    <span class="photo-label">CompleteMe</span>
+                  </div>
+                  <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
+                  <input type="range" min="0" max="100" value="43" aria-label="White shirt comparison divider" hidden>
+                  <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
+                </div>
+                <div class="example-options">
+                  <a class="example-reference" href="static/images/generalization/henley-reference.jpg">
+                    <img loading="lazy" src="static/images/generalization/henley-reference.jpg"
+                      alt="A man sitting cross-legged in a white shirt">
+                    <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+                  </a>
+                  <div class="compare-mode" role="group" aria-label="White shirt · compare WEAVE with" hidden>
+                    <button aria-pressed="true">CompleteMe</button>
+                    <button aria-pressed="false">LeftRefill</button>
+                    <button aria-pressed="false">Masked input</button>
+                    <button aria-pressed="false">Ground truth</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div id="realestate10k" class="studio-result-stack benchmark-panel">
+          <article class="studio-result-card">
+            <h3 class="studio-result-title">RealEstate10K Small Set</h3>
+            <p class="studio-result-description"><a
+                href="https://openaccess.thecvf.com/content/CVPR2021/papers/Zhou_TransFill_Reference-Guided_Image_Inpainting_by_Merging_Multiple_Color_and_Spatial_CVPR_2021_paper.pdf#page=6">TransFill</a>
+              was designed for reference-guided inpainting and trained on RealEstate10K. Across 300 pairs just ten video
+              frames apart, WEAVE achieves 38.94 dB PSNR and 0.007 LPIPS, compared with 38.83 dB and 0.013 for
+              TransFill.</p>
+            <div class="studio-table-scroll" tabindex="0" role="region" aria-label="RealEstate10K Small Set results">
+              <table class="studio-native-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">PSNR ↑</th>
+                    <th scope="col">SSIM ↑</th>
+                    <th scope="col">LPIPS ↓</th>
+                    <th scope="col">DreamSim ↓</th>
+                    <th scope="col">CLIP ↑</th>
+                    <th scope="col">DINO ↑</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="studio-ours">
+                    <th scope="row">WEAVE</th>
+                    <td>38.94</td>
+                    <td>0.989</td>
+                    <td>0.007</td>
+                    <td>0.003</td>
+                    <td>0.993</td>
+                    <td>0.997</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">TransFill</th>
+                    <td>38.83</td>
+                    <td>0.988</td>
+                    <td>0.013</td>
+                    <td>0.004</td>
+                    <td>0.994</td>
+                    <td>0.997</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">DFG</th>
+                    <td>36.17</td>
+                    <td>0.987</td>
+                    <td>0.016</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">GPT Image 2</th>
+                    <td>33.79</td>
+                    <td>0.971</td>
+                    <td>0.026</td>
+                    <td>0.021</td>
+                    <td>0.972</td>
+                    <td>0.990</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">OPN</th>
+                    <td>33.40</td>
+                    <td>0.977</td>
+                    <td>0.021</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nano Banana Pro</th>
+                    <td>32.18</td>
+                    <td>0.959</td>
+                    <td>0.040</td>
+                    <td>0.033</td>
+                    <td>0.972</td>
+                    <td>0.979</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">APAP</th>
+                    <td>31.94</td>
+                    <td>0.974</td>
+                    <td>0.025</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ProFill</th>
+                    <td>30.95</td>
+                    <td>0.969</td>
+                    <td>0.042</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [dev] 32B</th>
+                    <td>30.45</td>
+                    <td>0.956</td>
+                    <td>0.042</td>
+                    <td>0.055</td>
+                    <td>0.963</td>
+                    <td>0.964</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.1 Fill [dev] 12B</th>
+                    <td>29.48</td>
+                    <td>0.956</td>
+                    <td>0.042</td>
+                    <td>0.022</td>
+                    <td>0.967</td>
+                    <td>0.982</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [klein] 4B</th>
+                    <td>28.73</td>
+                    <td>0.947</td>
+                    <td>0.041</td>
+                    <td>0.034</td>
+                    <td>0.968</td>
+                    <td>0.976</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">FLUX.2 [klein] 9B</th>
+                    <td>27.92</td>
+                    <td>0.943</td>
+                    <td>0.051</td>
+                    <td>0.042</td>
+                    <td>0.960</td>
+                    <td>0.973</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Qwen Image Edit 2511</th>
+                    <td>22.08</td>
+                    <td>0.913</td>
+                    <td>0.134</td>
+                    <td>0.234</td>
+                    <td>0.845</td>
+                    <td>0.880</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="studio-result-note">Arrows indicate whether higher or lower is better. A dash indicates an
+              unreported score.</p>
+          </article>
+          <article class="studio-result-card">
+            <h3 class="studio-result-title">Nearby viewpoints</h3>
+            <p class="studio-result-description">Drag the divider to compare the window frames and doorways. Switch to
+              ground truth to check their alignment with the original photo.</p>
+            <div class="generalization-grid">
+              <div class="generalization-demo realestate10k" role="group" aria-label="Patio">
+                <div class="comparison" style="--split: 55%">
+                  <img loading="lazy" src="static/images/generalization/realestate10k-weave.jpg"
+                    alt="WEAVE reconstruction of the window and doorway">
+                  <div class="comparison-left">
+                    <img loading="lazy" src="static/images/generalization/realestate10k-transfill.jpg"
+                      alt="Patio · TransFill">
+                    <img loading="lazy" src="static/images/generalization/realestate10k-masked-input.jpg"
+                      alt="Patio · Masked input" hidden>
+                    <img loading="lazy" src="static/images/generalization/realestate10k-ground-truth.jpg"
+                      alt="Patio · Ground truth" hidden>
+                    <span class="photo-label">TransFill</span>
                   </div>
                   <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
                   <input type="range" min="0" max="100" value="55" aria-label="Patio comparison divider" hidden>
@@ -410,22 +1272,29 @@
                 </div>
                 <div class="example-options">
                   <a class="example-reference" href="static/images/generalization/realestate10k-reference.jpg">
-                    <img loading="lazy" src="static/images/generalization/realestate10k-reference.jpg" alt="Patio and house viewed from a nearby camera position">
+                    <img loading="lazy" src="static/images/generalization/realestate10k-reference.jpg"
+                      alt="Patio and house viewed from a nearby camera position">
                     <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
                   </a>
-                  <div class="compare-mode" role="group" aria-label="Compare patio with WEAVE" hidden>
-                    <button aria-pressed="true" data-mode="input">Masked input</button>
-                    <button aria-pressed="false" data-mode="truth">Ground truth</button>
+                  <div class="compare-mode" role="group" aria-label="Patio · compare WEAVE with" hidden>
+                    <button aria-pressed="true">TransFill</button>
+                    <button aria-pressed="false">Masked input</button>
+                    <button aria-pressed="false">Ground truth</button>
                   </div>
                 </div>
               </div>
-              <div class="generalization-demo windows" role="group" aria-label="Sunlit room">
+              <div class="generalization-demo window" role="group" aria-label="Sunlit room">
                 <div class="comparison" style="--split: 58%">
-                  <img loading="lazy" src="static/images/generalization/window-weave.jpg" alt="WEAVE reconstruction of the windows and snowy background">
+                  <img loading="lazy" src="static/images/generalization/window-weave.jpg"
+                    alt="WEAVE reconstruction of the windows and snowy background">
                   <div class="comparison-left">
-                    <img loading="lazy" src="static/images/generalization/window-masked-input.jpg" alt="A mask covers the center of the windows">
-                    <img loading="lazy" src="static/images/generalization/window-ground-truth.jpg" alt="Original view of the sunlit room" hidden>
-                    <span class="photo-label">Masked input</span>
+                    <img loading="lazy" src="static/images/generalization/window-transfill.jpg"
+                      alt="Sunlit room · TransFill">
+                    <img loading="lazy" src="static/images/generalization/window-masked-input.jpg"
+                      alt="Sunlit room · Masked input" hidden>
+                    <img loading="lazy" src="static/images/generalization/window-ground-truth.jpg"
+                      alt="Sunlit room · Ground truth" hidden>
+                    <span class="photo-label">TransFill</span>
                   </div>
                   <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
                   <input type="range" min="0" max="100" value="58" aria-label="Sunlit room comparison divider" hidden>
@@ -433,64 +1302,14 @@
                 </div>
                 <div class="example-options">
                   <a class="example-reference" href="static/images/generalization/window-reference.jpg">
-                    <img loading="lazy" src="static/images/generalization/window-reference.jpg" alt="A neighboring frame of the room with sunlight on the carpet">
+                    <img loading="lazy" src="static/images/generalization/window-reference.jpg"
+                      alt="A neighboring frame of the room with sunlight on the carpet">
                     <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
                   </a>
-                  <div class="compare-mode" role="group" aria-label="Compare sunlit room with WEAVE" hidden>
-                    <button aria-pressed="true" data-mode="input">Masked input</button>
-                    <button aria-pressed="false" data-mode="truth">Ground truth</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="studio-result-card">
-            <h3 class="studio-result-title">CompleteMe examples</h3>
-            <p class="studio-result-description">Open the reference photos to see how each pose changes. Drag the dividers to compare the sleeves and the folds in the fabric.</p>
-            <div class="generalization-grid">
-              <div class="generalization-demo hoodie" role="group" aria-label="Green hoodie">
-                <div class="comparison" style="--split: 69%">
-                  <img loading="lazy" src="static/images/generalization/completeme-weave.jpg" alt="WEAVE reconstruction of the green sleeve and hand near the pocket">
-                  <div class="comparison-left">
-                    <img loading="lazy" src="static/images/generalization/completeme-masked-input.jpg" alt="The standing man’s sleeve and hand are masked">
-                    <img loading="lazy" src="static/images/generalization/completeme-ground-truth.jpg" alt="Original standing pose with a hand in the pocket" hidden>
-                    <span class="photo-label">Masked input</span>
-                  </div>
-                  <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
-                  <input type="range" min="0" max="100" value="69" aria-label="Green hoodie comparison divider" hidden>
-                  <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
-                </div>
-                <div class="example-options">
-                  <a class="example-reference" href="static/images/generalization/completeme-reference.jpg">
-                    <img loading="lazy" src="static/images/generalization/completeme-reference.jpg" alt="A seated man in a green hoodie">
-                    <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
-                  </a>
-                  <div class="compare-mode" role="group" aria-label="Compare green hoodie with WEAVE" hidden>
-                    <button aria-pressed="true" data-mode="input">Masked input</button>
-                    <button aria-pressed="false" data-mode="truth">Ground truth</button>
-                  </div>
-                </div>
-              </div>
-              <div class="generalization-demo blouse" role="group" aria-label="White blouse">
-                <div class="comparison" style="--split: 63%">
-                  <img loading="lazy" src="static/images/generalization/blouse-weave.jpg" alt="WEAVE reconstruction of the bent arm and sleeve">
-                  <div class="comparison-left">
-                    <img loading="lazy" src="static/images/generalization/blouse-masked-input.jpg" alt="The seated woman’s arm is masked">
-                    <img loading="lazy" src="static/images/generalization/blouse-ground-truth.jpg" alt="Original pose with the arm resting on the knee" hidden>
-                    <span class="photo-label">Masked input</span>
-                  </div>
-                  <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
-                  <input type="range" min="0" max="100" value="63" aria-label="White blouse comparison divider" hidden>
-                  <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
-                </div>
-                <div class="example-options">
-                  <a class="example-reference" href="static/images/generalization/blouse-reference.jpg">
-                    <img loading="lazy" src="static/images/generalization/blouse-reference.jpg" alt="A standing woman wearing a white blouse and blue trousers">
-                    <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
-                  </a>
-                  <div class="compare-mode" role="group" aria-label="Compare white blouse with WEAVE" hidden>
-                    <button aria-pressed="true" data-mode="input">Masked input</button>
-                    <button aria-pressed="false" data-mode="truth">Ground truth</button>
+                  <div class="compare-mode" role="group" aria-label="Sunlit room · compare WEAVE with" hidden>
+                    <button aria-pressed="true">TransFill</button>
+                    <button aria-pressed="false">Masked input</button>
+                    <button aria-pressed="false">Ground truth</button>
                   </div>
                 </div>
               </div>
@@ -500,6 +1319,17 @@
       </div>
     </section>
 
+    <section class="section" id="BibTeX" data-studio-section="bibtex" aria-labelledby="BibTeX-title">
+      <div class="container is-max-desktop content">
+        <h2 class="title is-3" id="BibTeX-title">BibTeX</h2>
+        <pre><code>@inproceedings{nguyen2027weave,
+  title = {{WEAVE}: Warp Every Angle via {3D} Geometry for Reference-Guided Image Completion},
+  author = {Nguyen, Kiet A. and Vartakavi, Aneesh and Cellat, Serdar and Lourentzou, Ismini},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027}
+}</code></pre>
+      </div>
+    </section>
   </main>
   <dialog class="studio-lightbox" aria-labelledby="photo-title">
     <div class="studio-lightbox-header">
@@ -510,16 +1340,22 @@
   </dialog>
 
   <footer class="studio-footer">
-  <div class="footer-logo">PLAN Lab</div>
-  <div class="footer-socials">
-    <a href="https://github.com/PLAN-Lab" target="_blank" rel="noreferrer" class="footer-link"><i class="fa-brands fa-github footer-icon"></i><span>GitHub</span></a>
-    <a href="https://huggingface.co/PLAN-Lab" target="_blank" rel="noreferrer" class="footer-link"><span class="footer-icon">🤗</span><span>Hugging Face</span></a>
-  </div>
-  <div class="footer-copy">Website built by <a href="../../member.html?id=adheesh-juvekar">Adheesh Juvekar</a>, <a href="../../member.html?id=kiet-nguyen">Kiet A. Nguyen</a>, <a href="../../member.html?id=ismini-lourentzou">Ismini Lourentzou</a> | Logo Designed by <a href="../../member.html?id=kiet-nguyen">Kiet Nguyen</a>
-</div>
-  <div class="footer-copy">© 2026 PLAN Lab</div>
-</footer>
+    <div class="footer-logo">PLAN Lab</div>
+    <div class="footer-socials">
+      <a href="https://github.com/PLAN-Lab" target="_blank" rel="noreferrer" class="footer-link"><i
+          class="fa-brands fa-github footer-icon"></i><span>GitHub</span></a>
+      <a href="https://huggingface.co/PLAN-Lab" target="_blank" rel="noreferrer" class="footer-link"><span
+          class="footer-icon">🤗</span><span>Hugging Face</span></a>
+    </div>
+    <div class="footer-copy">Website built by <a href="../../member.html?id=adheesh-juvekar">Adheesh Juvekar</a>, <a
+        href="../../member.html?id=kiet-nguyen">Kiet A. Nguyen</a>, <a
+        href="../../member.html?id=ismini-lourentzou">Ismini Lourentzou</a> | Logo Designed by <a
+        href="../../member.html?id=kiet-nguyen">Kiet Nguyen</a>
+    </div>
+    <div class="footer-copy">© 2026 PLAN Lab</div>
+  </footer>
 
 
 </body>
+
 </html>
