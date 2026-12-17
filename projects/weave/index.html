@@ -19,10 +19,10 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/projects.css?v=project-pages-static-v4">
   <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
-  <link rel="stylesheet" href="static/weave.css?v=7">
+  <link rel="stylesheet" href="static/weave.css?v=8">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
   <script src="../../assets/js/project-pages.js?v=project-pages-static-v4" defer></script>
-  <script src="static/weave.js?v=7" defer></script>
+  <script src="static/weave.js?v=8" defer></script>
 </head>
 
 <body class="page-project project-studio weave-page" data-project-presentation="static">
@@ -68,20 +68,16 @@
             </div>
           </div>
           <div class="publication-authors studio-affiliations">
-            <span class="studio-affiliation"><span class="affiliation-symbol uiuc" aria-hidden="true">♥︎</span><a
+            <span class="studio-affiliation"><sup class="affiliation-symbol uiuc" aria-hidden="true">♥︎</sup><a
                 class="studio-lab-name" href="../../index.html">PLAN Lab</a> · University of Illinois
               Urbana-Champaign</span>
-            <span class="studio-affiliation"><span class="affiliation-symbol netflix"
-                aria-hidden="true">♦︎</span>Netflix</span>
+            <span class="studio-affiliation"><sup class="affiliation-symbol netflix"
+                aria-hidden="true">♦︎</sup>Netflix</span>
           </div>
           <div class="studio-contribution-note">* Work done during an internship at Netflix.</div>
           <div class="publication-links">
-            <span class="button is-rounded is-dark" role="link" aria-disabled="true"><span class="icon"
-                aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></span>Paper · Coming soon</span>
-            <a class="button is-rounded is-dark" href="#examples"><span class="icon" aria-hidden="true"><i
-                  class="fa-solid fa-sliders"></i></span>Interactive examples</a>
-            <a class="button is-rounded is-dark" href="#BibTeX"><span class="icon" aria-hidden="true"><i
-                  class="fa-solid fa-quote-right"></i></span>BibTeX</a>
+            <a class="button is-rounded is-dark" href="static/weave.pdf"><span class="icon"
+                aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></span>Paper</a>
           </div>
         </div>
       </div>
@@ -190,7 +186,7 @@
       <a href="#abstract">Abstract</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
-      <a href="#ablation">Ablation</a>
+      <a href="#ablation">Ablations</a>
       <a href="#inscription">More references</a>
       <a href="#generalization">Generalization</a>
       <a href="#BibTeX">BibTeX</a>
@@ -267,7 +263,7 @@
 
     <section class="section studio-quantitative" id="results" data-studio-section="quantitative">
       <div class="container is-max-desktop">
-        <h2 class="title is-3">Quantitative results</h2>
+        <h2 class="title is-3">Results</h2>
         <p class="studio-results-intro">After training on MegaDepth, WEAVE reached <strong>18.35 dB</strong> masked PSNR
           on RealBench without fine-tuning on individual scenes. It took an average of <strong>16.1 seconds per
             scene</strong> on an NVIDIA A100. On MegaDepth, PSNR increased from 27.49 dB with one reference to 28.28 dB
@@ -296,23 +292,23 @@
                 <tbody>
                   <tr class="studio-ours">
                     <th scope="row">WEAVE</th>
-                    <td>18.35</td>
-                    <td>0.576</td>
-                    <td>0.166</td>
-                    <td>0.027</td>
-                    <td>0.976</td>
-                    <td>0.976</td>
+                    <td><strong>18.35</strong></td>
+                    <td><strong>0.576</strong></td>
+                    <td><strong>0.166</strong></td>
+                    <td><strong>0.027</strong></td>
+                    <td><strong>0.976</strong></td>
+                    <td><strong>0.976</strong></td>
                   </tr>
                   <tr class="studio-ours">
                     <th scope="row">WEAVE (U-Net)</th>
-                    <td>15.58</td>
-                    <td>0.450</td>
-                    <td>0.342</td>
-                    <td>0.077</td>
+                    <td><u>15.58</u></td>
+                    <td><u>0.450</u></td>
+                    <td><u>0.342</u></td>
+                    <td><u>0.077</u></td>
                     <td>0.926</td>
                     <td>0.931</td>
                   </tr>
-                  <tr>
+                  <tr class="per-scene">
                     <th scope="row">GeoComplete*</th>
                     <td>17.32</td>
                     <td>0.578</td>
@@ -321,7 +317,7 @@
                     <td>0.987</td>
                     <td>0.986</td>
                   </tr>
-                  <tr>
+                  <tr class="per-scene">
                     <th scope="row">RealFill*</th>
                     <td>14.78</td>
                     <td>0.424</td>
@@ -459,9 +455,9 @@
                 </tbody>
               </table>
             </div>
-            <p class="studio-result-note">PSNR, SSIM and LPIPS cover the masked region. * Per-scene fine-tuning. †
-              Single-reference checkpoint with one sampled reference. GeoComplete and RealFill scores come from prior
-              work.</p>
+            <p class="studio-result-note">PSNR, SSIM and LPIPS cover the masked region. * GeoComplete and RealFill use
+              per-scene fine-tuning at test time. Their published scores are excluded from the rankings.
+              † Single-reference checkpoint with one sampled reference.</p>
             <h3 class="comparison-heading">Visual comparisons</h3>
             <p class="comparison-intro">Nano Banana Pro has the highest masked PSNR among the competing methods without
               per-scene fine-tuning. Compare the horse’s outline and the stair rails.</p>
@@ -515,19 +511,19 @@
                 <tbody>
                   <tr class="studio-ours">
                     <th scope="row">WEAVE</th>
-                    <td>27.49</td>
-                    <td>0.918</td>
-                    <td>0.037</td>
-                    <td>0.014</td>
-                    <td>0.990</td>
-                    <td>0.990</td>
+                    <td><strong>27.49</strong></td>
+                    <td><strong>0.918</strong></td>
+                    <td><strong>0.037</strong></td>
+                    <td><strong>0.014</strong></td>
+                    <td><u>0.990</u></td>
+                    <td><strong>0.990</strong></td>
                   </tr>
                   <tr class="studio-ours">
                     <th scope="row">WEAVE (U-Net)</th>
-                    <td>26.01</td>
-                    <td>0.907</td>
-                    <td>0.049</td>
-                    <td>0.019</td>
+                    <td><u>26.01</u></td>
+                    <td><u>0.907</u></td>
+                    <td><u>0.049</u></td>
+                    <td><u>0.019</u></td>
                     <td>0.987</td>
                     <td>0.982</td>
                   </tr>
@@ -537,7 +533,7 @@
                     <td>0.897</td>
                     <td>0.051</td>
                     <td>0.021</td>
-                    <td>0.992</td>
+                    <td><strong>0.992</strong></td>
                     <td>0.981</td>
                   </tr>
                   <tr>
@@ -546,7 +542,7 @@
                     <td>0.897</td>
                     <td>0.052</td>
                     <td>0.021</td>
-                    <td>0.992</td>
+                    <td><strong>0.992</strong></td>
                     <td>0.981</td>
                   </tr>
                   <tr>
@@ -627,7 +623,7 @@
             <p class="studio-result-note">All reference-guided methods receive one view. FLUX.1 Fill uses only the
               masked image.</p>
             <h3 class="comparison-heading">Visual comparisons</h3>
-            <p class="comparison-intro">LeftRefill and CorrFill tie for the lowest LPIPS among the baselines. Look at
+            <p class="comparison-intro">LeftRefill and CorrFill have the two lowest LPIPS scores among the baselines. Look at
               the façade behind the square and the figure at the center of the sculpture.</p>
             <div class="comparison-tip" hidden>Drag the divider to compare images. Drag the blue square or tap the photo to see the same detail in all three close-ups.</div>
             <div class="result-pair">
@@ -679,21 +675,21 @@
                 <tbody>
                   <tr class="studio-ours">
                     <th scope="row">WEAVE</th>
-                    <td>28.28</td>
-                    <td>0.925</td>
-                    <td>0.033</td>
-                    <td>0.012</td>
-                    <td>0.991</td>
-                    <td>0.991</td>
+                    <td><strong>28.28</strong></td>
+                    <td><strong>0.925</strong></td>
+                    <td><strong>0.033</strong></td>
+                    <td><strong>0.012</strong></td>
+                    <td><u>0.991</u></td>
+                    <td><strong>0.991</strong></td>
                   </tr>
                   <tr class="studio-ours">
                     <th scope="row">WEAVE (U-Net)</th>
-                    <td>26.48</td>
-                    <td>0.911</td>
-                    <td>0.046</td>
-                    <td>0.016</td>
-                    <td>0.992</td>
-                    <td>0.984</td>
+                    <td><u>26.48</u></td>
+                    <td><u>0.911</u></td>
+                    <td><u>0.046</u></td>
+                    <td><u>0.016</u></td>
+                    <td><strong>0.992</strong></td>
+                    <td><u>0.984</u></td>
                   </tr>
                   <tr>
                     <th scope="row">LeftRefill†</th>
@@ -846,7 +842,7 @@
     <section class="section studio-quantitative" id="ablation" data-studio-section="ablation"
       aria-labelledby="ablation-title">
       <div class="container is-max-desktop">
-        <h2 class="title is-3" id="ablation-title">Which inputs help WEAVE?</h2>
+        <h2 class="title is-3" id="ablation-title">Ablations</h2>
         <p class="studio-results-intro">On RealBench, adding R-Warps to the raw references and Q-Warp raises masked PSNR
           from 17.02 to 18.35 dB. Toggle the inputs to explore all seven combinations we evaluated with each backbone.
         </p>
@@ -856,21 +852,22 @@
               <button aria-pressed="true" data-backbone="dit">MM-DiT</button>
               <button aria-pressed="false" data-backbone="unet">U-Net</button>
             </div>
-            <div class="ablation-inputs" role="group" aria-label="Include inputs">
-              <label><input type="checkbox" value="1" checked>Raw references</label>
-              <label><input type="checkbox" value="2" checked>Q-Warp</label>
-              <label><input type="checkbox" value="4" checked>R-Warps</label>
-            </div>
+            <span>Axis ranges depend on the selected backbone.</span>
           </div>
           <div id="ablation-bars" role="group" aria-label="RealBench scores" aria-live="polite" aria-atomic="true" aria-describedby="metric-note">
-            <div data-max="20"><span>Mask PSNR ↑</span><strong></strong><div class="bar-track"></div><small></small></div>
-            <div data-max="0.6"><span>Mask SSIM ↑</span><strong></strong><div class="bar-track"></div><small></small></div>
-            <div data-max="0.5"><span>Mask LPIPS ↓</span><strong></strong><div class="bar-track"></div><small></small></div>
-            <div data-max="0.15"><span>DreamSim ↓</span><strong></strong><div class="bar-track"></div><small></small></div>
+            <div><span>Mask PSNR ↑</span><strong></strong><div class="bar-track"></div><small></small></div>
+            <div><span>Mask SSIM ↑</span><strong></strong><div class="bar-track"></div><small></small></div>
+            <div><span>Mask LPIPS ↓</span><strong></strong><div class="bar-track"></div><small></small></div>
+            <div><span>DreamSim ↓</span><strong></strong><div class="bar-track"></div><small></small></div>
+          </div>
+          <div class="ablation-inputs" role="group" aria-label="Toggle model inputs">
+            <button value="1" aria-pressed="true">Raw references</button>
+            <button value="2" aria-pressed="true">Q-Warp</button>
+            <button value="4" aria-pressed="true">R-Warps</button>
           </div>
           <div id="ablation-summary" role="status" aria-atomic="true"></div>
           <p class="studio-result-note" id="metric-note">Dashed lines mark scores with raw references alone. Changes are
-            relative to that baseline. Higher PSNR and SSIM are better. Lower LPIPS and DreamSim are better.</p>
+            relative to that baseline.</p>
         </div>
       </div>
     </section>
@@ -922,8 +919,8 @@
                 <img loading="lazy" class="inscription-detail" src="static/images/inscription/flux_zoom4.webp" alt="">
               </a>
               <div class="inscription-scores">
-                <span>Mask PSNR <strong id="mask-psnr">16.99 dB</strong></span>
-                <span>Full image PSNR <strong id="full-psnr">21.24 dB</strong></span>
+                <span>PSNR<sub>mask</sub> <strong id="mask-psnr">16.99 dB</strong></span>
+                <span>PSNR <strong id="full-psnr">21.24 dB</strong></span>
               </div>
               <figcaption>WEAVE · 4 references</figcaption>
             </figure>
@@ -994,13 +991,13 @@
                 <tbody>
                   <tr class="studio-ours">
                     <th scope="row">WEAVE</th>
-                    <td>13.21</td>
-                    <td>0.349</td>
-                    <td>0.479</td>
-                    <td>0.960</td>
-                    <td>0.040</td>
-                    <td>0.970</td>
-                    <td>0.339</td>
+                    <td><strong>13.21</strong></td>
+                    <td><strong>0.349</strong></td>
+                    <td><u>0.479</u></td>
+                    <td><strong>0.960</strong></td>
+                    <td><strong>0.040</strong></td>
+                    <td><u>0.970</u></td>
+                    <td><strong>0.339</strong></td>
                   </tr>
                   <tr>
                     <th scope="row">LeftRefill</th>
@@ -1016,10 +1013,10 @@
                     <th scope="row">CompleteMe</th>
                     <td>12.57</td>
                     <td>0.300</td>
-                    <td>0.470</td>
+                    <td><strong>0.470</strong></td>
                     <td>0.958</td>
-                    <td>0.040</td>
-                    <td>0.972</td>
+                    <td><strong>0.040</strong></td>
+                    <td><strong>0.972</strong></td>
                     <td>0.338</td>
                   </tr>
                   <tr>
@@ -1157,12 +1154,12 @@
                 <tbody>
                   <tr class="studio-ours">
                     <th scope="row">WEAVE</th>
-                    <td>38.94</td>
-                    <td>0.989</td>
-                    <td>0.007</td>
-                    <td>0.003</td>
-                    <td>0.993</td>
-                    <td>0.997</td>
+                    <td><strong>38.94</strong></td>
+                    <td><strong>0.989</strong></td>
+                    <td><strong>0.007</strong></td>
+                    <td><strong>0.003</strong></td>
+                    <td><u>0.993</u></td>
+                    <td><strong>0.997</strong></td>
                   </tr>
                   <tr>
                     <th scope="row">TransFill</th>
@@ -1170,8 +1167,8 @@
                     <td>0.988</td>
                     <td>0.013</td>
                     <td>0.004</td>
-                    <td>0.994</td>
-                    <td>0.997</td>
+                    <td><strong>0.994</strong></td>
+                    <td><strong>0.997</strong></td>
                   </tr>
                   <tr>
                     <th scope="row">DFG</th>

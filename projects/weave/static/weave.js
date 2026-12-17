@@ -411,23 +411,31 @@
       7: [15.58, 0.450, 0.342, 0.077],
     },
   };
-  const inputs = [...document.querySelectorAll('.ablation-inputs input')];
+  // Keep the axis bounds fixed across all seven input sets for each backbone.
+  const scales = {
+    dit: [[15.5, 18.5], [0.45, 0.60], [0.15, 0.28], [0.025, 0.050]],
+    unet: [[12.5, 16], [0.32, 0.46], [0.32, 0.48], [0.07, 0.15]],
+  };
+  const inputs = [...document.querySelectorAll('.ablation-inputs button')];
   const bars = document.querySelectorAll('#ablation-bars > div');
   const backbone = document.querySelector('.backbone-picker');
   const summary = document.querySelector('#ablation-summary');
 
   function renderAblation() {
-    const selected = inputs.reduce((key, input) => input.checked ? key | input.value : key, 0);
-    const model = backbone.querySelector('[aria-pressed=true]');
-    const scores = measurements[model.dataset.backbone];
+    const selected = inputs.reduce((key, input) => input.ariaPressed === 'true' ? key | input.value : key, 0);
+    const model = backbone.querySelector('[aria-pressed=true]').dataset.backbone;
+    const scores = measurements[model];
     const values = scores[selected];
     const baseline = scores[1];
     bars.forEach((bar, index) => {
       const format = n => n.toFixed(index === 0 ? 2 : 3) + (index === 0 ? ' dB' : '');
       const change = bar.querySelector('small');
-      const maximum = Number(bar.dataset.max);
-      bar.style.setProperty('--height', values ? values[index] / maximum * 100 + '%' : '0%');
-      bar.style.setProperty('--baseline', baseline[index] / maximum * 100 + '%');
+      const [min, max] = scales[model][index];
+      const height = score => (score - min) / (max - min) * 100 + '%';
+      bar.dataset.min = min;
+      bar.dataset.max = max;
+      bar.style.setProperty('--height', values ? height(values[index]) : '0%');
+      bar.style.setProperty('--baseline', height(baseline[index]));
       bar.querySelector('strong').textContent = values ? format(values[index]) : '—';
       if (!values) {
         change.textContent = '';
@@ -441,7 +449,10 @@
     summary.textContent = values ? '' : 'We did not evaluate WEAVE without any inputs. Select at least one input to see scores.';
   }
   choose(backbone, renderAblation);
-  inputs.forEach(input => input.addEventListener('change', renderAblation));
+  inputs.forEach(input => input.addEventListener('click', () => {
+    input.ariaPressed = String(input.ariaPressed !== 'true');
+    renderAblation();
+  }));
   renderAblation();
   document.querySelector('.ablation-chart').hidden = false;
 
