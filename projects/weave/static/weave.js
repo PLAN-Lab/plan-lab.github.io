@@ -24,9 +24,9 @@
       title: 'Horse sculpture', counts: [4], split: 34,
       note: 'The lamp and framed print are visible in the input. Look at how the horse’s silhouette fits beneath the lamp.',
     },
-    station: { // 014
-      title: 'Grand Central Terminal', counts: [4], split: 57, dataset: 'MegaDepth',
-      note: 'The mask crosses the flag and two arched windows. Follow the rows of windowpanes from the sunlit center into the darker part of the hall.',
+    louvre: { // 005
+      title: 'The Louvre', counts: [4], split: 42, dataset: 'MegaDepth',
+      note: 'Follow the roofline from the sky to the central pavilion. Compare the carved figures between the windows with the original photo.',
     },
     trevi: { // 026
       title: 'Trevi Fountain', counts: [4], split: 36, dataset: 'MegaDepth',
@@ -40,38 +40,47 @@
       title: 'Munich skyline', counts: [4], split: 67, dataset: 'MegaDepth',
       note: 'The twin towers on the left are visible in the input. The mask covers the spire on the right and the rooftops around it.',
     },
-    bridge: { // 029
-      title: 'Ponte Vecchio', counts: [4], split: 44, dataset: 'MegaDepth',
-      note: 'Trace the roofline along the bridge, then compare the shutters and the stone pier beneath the shops.',
+    museum: { // 018
+      title: 'British Museum', counts: [4], split: 44, dataset: 'MegaDepth',
+      note: 'The mask crosses the columns and reaches into the sculpture above them. Look at how the vertical grooves line up across the gap.',
     },
   };
 
   const images = 'static/images/';
-  const comparison = document.querySelector('.comparison');
+  const comparison = document.querySelector('#examples .comparison');
   const slider = document.querySelector('#split');
   const mask = document.querySelector('#mask');
   const target = document.querySelector('#target');
   const prediction = document.querySelector('#prediction');
   const completion = document.querySelector('#completion');
   const fill = completion.cloneNode();
-  const label = document.querySelector('#left-label');
-  const resultLabel = document.querySelector('.comparison-right .photo-label');
   const counts = document.querySelector('#counts');
   const references = document.querySelector('.references');
   let current = 'milan';
 
-  function updateSplit() {
-    comparison.style.setProperty('--split', slider.value + '%');
-    const width = comparison.clientWidth;
-    const divider = width * slider.valueAsNumber / 100;
-    label.style.visibility = divider < label.offsetWidth + 20 ? 'hidden' : '';
-    resultLabel.style.visibility = width - divider < resultLabel.offsetWidth + 20 ? 'hidden' : '';
-    slider.setAttribute('aria-valuetext', slider.value + '% ' + label.textContent + ', ' +
-      (100 - slider.value) + '% WEAVE');
+  function setupDivider(frame) {
+    const range = frame.querySelector('input[type="range"]');
+    const left = frame.querySelector('.comparison-left .photo-label');
+    const right = frame.querySelector('.comparison-right .photo-label');
+    function update() {
+      frame.style.setProperty('--split', range.value + '%');
+      const width = frame.clientWidth;
+      const divider = width * range.valueAsNumber / 100;
+      left.style.visibility = divider < left.offsetWidth + 20 ? 'hidden' : '';
+      right.style.visibility = width - divider < right.offsetWidth + 20 ? 'hidden' : '';
+      range.setAttribute('aria-valuetext', range.value + '% ' + left.textContent + ', ' +
+        (100 - range.value) + '% WEAVE');
+    }
+    range.addEventListener('input', update);
+    new ResizeObserver(update).observe(frame);
+    range.hidden = false;
+    return text => {
+      left.textContent = text;
+      update();
+    };
   }
-  slider.addEventListener('input', updateSplit);
-  new ResizeObserver(updateSplit).observe(comparison);
-  slider.hidden = false;
+
+  const updateSplit = setupDivider(comparison);
   document.querySelector('.comparison-controls').hidden = false;
 
   function markSelected(group, button) {
@@ -103,9 +112,9 @@
 
   function updateLabel() {
     document.querySelector('.mask-key').hidden = mask.hidden;
-    label.textContent = mask.hidden ? 'Ground truth' : 'Masked input';
-    target.alt = scenes[current].title + ' — ' + label.textContent;
-    updateSplit();
+    const label = mask.hidden ? 'Ground truth' : 'Masked input';
+    target.alt = scenes[current].title + ' — ' + label;
+    updateSplit(label);
   }
 
   // Composite the raw MegaDepth runs at native resolution before scaling.
@@ -173,7 +182,7 @@
 
   choose(counts, button => showPrediction(Number(button.textContent)));
   choose(document.querySelector('.scene-picker'), button => loadScene(button.dataset.scene));
-  choose(document.querySelector('.compare-mode'), button => {
+  choose(document.querySelector('#examples .compare-mode'), button => {
     mask.hidden = button.dataset.mode === 'truth';
     updateLabel();
   });
@@ -268,6 +277,16 @@
     raw.alt = 'Horse sculpture, view ' + view;
     warp.src = images + 'horse-warp-' + view + '.webp';
     warp.alt = 'Pixels from view ' + view + ' projected into the target view';
+  });
+
+  document.querySelectorAll('.generalization-demo').forEach(demo => {
+    const update = setupDivider(demo.querySelector('.comparison'));
+    const [input, truth] = demo.querySelectorAll('.comparison-left img');
+    choose(demo.querySelector('.compare-mode'), button => {
+      input.hidden = button.dataset.mode === 'truth';
+      truth.hidden = !input.hidden;
+      update(button.textContent);
+    });
   });
 
   const tables = document.querySelectorAll('#results .studio-table-scroll');

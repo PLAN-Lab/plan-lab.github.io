@@ -52,7 +52,7 @@
   user-select: none;
   -webkit-user-select: none;
 }
-.comparison img, #completion, .comparison-left, .comparison-right, #split {
+.comparison img, #completion, .comparison-left, .comparison-right, .comparison input[type=range] {
   display: block;
   position: absolute;
   inset: 0;
@@ -88,15 +88,15 @@
 }
 .comparison-left .photo-label { left: 14px; }
 .comparison-right .photo-label { right: 14px; color: #84e7ff; }
-#split {
+.comparison input[type=range] {
   appearance: none;
   opacity: 0;
   margin: 0;
   cursor: ew-resize;
   touch-action: pan-y;
 }
-#split::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
-#split::-moz-range-thumb { width: 1px; border: 0; }
+.comparison input[type=range]::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+.comparison input[type=range]::-moz-range-thumb { width: 1px; border: 0; }
 .divider {
   position: absolute;
   inset: 0 auto 0 var(--split);
@@ -120,9 +120,9 @@
   color: #091d38;
   box-shadow: 0 2px 12px #0005;
 }
-#split:is(:hover, :active, :focus-visible) + .divider i { background: var(--studio-turquoise); }
+.comparison input[type=range]:is(:hover, :active, :focus-visible) + .divider i { background: var(--studio-turquoise); }
 .comparison:has(:focus-visible) { outline: 3px solid var(--studio-orange); outline-offset: 4px; }
-#split[hidden] + .divider i { display: none; }
+.comparison input[type=range][hidden] + .divider i { display: none; }
 .demo-info { display: grid; gap: clamp(16px, 2vw, 28px); }
 .eyebrow {
   color: var(--studio-turquoise);
@@ -143,27 +143,53 @@
 .references a:hover { outline: 2px solid var(--studio-turquoise); }
 #drag-hint { margin-top: 12px; color: var(--studio-muted); font-size: 14px; line-height: 1.5; }
 .warp-picker { margin: 24px 0 16px; }
-.warp-grid, .generalization-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 26px; }
-.warp-grid figure, .generalization-grid figure { margin: 0; }
-.warp-grid img, .generalization-grid img, .architecture img { display: block; width: 100%; border-radius: 10px; }
-.warp-grid figcaption, .generalization-grid figcaption { color: var(--studio-muted); margin-top: 8px; font-size: 15px; }
-.warp-grid figure:last-child figcaption,
-.generalization-grid figure:nth-child(3) figcaption { color: var(--studio-turquoise); }
+.warp-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 26px; }
+.warp-grid figure { margin: 0; }
+.warp-grid img, .architecture img { display: block; width: 100%; border-radius: 10px; }
+.warp-grid figcaption { color: var(--studio-muted); margin-top: 8px; font-size: 15px; }
+.warp-grid figure:last-child figcaption { color: var(--studio-turquoise); }
 .generalization-grid a, .inscription-grid a { display: block; cursor: zoom-in; }
-.generalization-grid a { overflow: hidden; border-radius: 10px; }
-/* Keep the paper's white layout margins outside each thumbnail. */
-#realestate10k a { aspect-ratio: 1; }
-#realestate10k img { transform: scale(1.19); }
-#completeme a { aspect-ratio: 0.68; }
-#completeme img { width: 147.06%; max-width: none; margin-left: -23.53%; }
-#completeme figure:first-child img { transform: scale(1.07); }
-#generalization summary {
-  cursor: pointer;
-  color: var(--studio-turquoise);
-  font-size: 15px;
-  font-weight: 600;
+.generalization-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
 }
-#generalization details[open] summary { margin-bottom: 16px; }
+.weave-page .generalization-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  align-items: center;
+  gap: 16px;
+}
+.example-options { display: grid; gap: 20px; }
+.example-reference { text-align: center; font-size: 13px; color: var(--studio-muted); }
+.example-reference img {
+  display: block;
+  width: 100%;
+  margin: 0 auto 6px;
+  clip-path: inset(var(--reference-padding, 8%) round 6px);
+}
+.example-reference i { margin-left: 3px; font-size: 11px; }
+.generalization-demo .compare-mode button { width: 100%; padding: 10px 4px; font-size: 13px; }
+.generalization-demo .photo-label { top: 10px; padding: 5px 8px; font-size: 12px; }
+.generalization-demo .comparison-left .photo-label { left: 10px; }
+.generalization-demo .comparison-right .photo-label { right: 10px; }
+/* Each paper figure has square padding. Align its photo area in the two layers. */
+.generalization-demo .comparison img { transform: scale(1.18); }
+.generalization-demo:is(.hoodie,.blouse) .comparison {
+  width: var(--photo-width);
+  justify-self: center;
+  aspect-ratio: var(--ratio);
+}
+.hoodie { --photo-width: 83%; --ratio: 441 / 640; --reference-padding: 0 18.2%; }
+.blouse { --photo-width: 99%; --ratio: 524 / 640; --reference-padding: 0 12.5%; }
+.hoodie .comparison > img { --scale: 1.017; }
+.blouse .comparison > img { --scale: 1.063; }
+.generalization-demo:is(.hoodie,.blouse) .comparison img {
+  max-width: none;
+  width: calc(100% / (var(--ratio)));
+  left: 50%;
+  transform: translateX(-50%) scaleX(var(--scale, 1.01));
+}
 .inscription-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -251,6 +277,13 @@
 .weave-page main table th { white-space: nowrap; }
 .weave-page main .studio-table-scroll:focus-visible { outline: 2px solid var(--studio-orange); }
 
+@media (max-width: 1100px) {
+  .weave-page .generalization-demo { grid-template-columns: minmax(0,1fr); align-content: start; }
+  .example-options { grid-template-columns: 78px minmax(0,1fr); align-items: center; gap: 12px; }
+  .example-reference { font-size: 11px; }
+  .example-reference i { display: none; }
+  .generalization-demo .compare-mode button { flex: 1 1 100px; }
+}
 @media (max-width: 950px) {
   .weave-page .scene-picker button { gap: 8px; font-size: 14px; }
   .demo { gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -281,8 +314,12 @@
   .weave-page main button { font-size: 13px; padding: 10px; }
   #drag-hint { font-size: 13px; }
   .reference-header { flex-wrap: wrap; gap: 8px; }
-  .warp-grid, .generalization-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-  .warp-grid figcaption, .generalization-grid figcaption { font-size: 13px; }
+  .warp-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .warp-grid figcaption { font-size: 13px; }
+  .generalization-grid { grid-template-columns: minmax(0,1fr); max-width: 440px; margin-inline: auto; }
+  .generalization-demo .photo-label { font-size: 10px; padding: 4px 6px; }
+  .generalization-demo.hoodie { --photo-width: 100%; }
+  .generalization-demo + .generalization-demo { padding-top: 24px; border-top: 1px solid #b7d9ff38; }
   .inscription-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .inscription-inputs { gap: 5px; }
   .inscription-inputs figcaption { font-size: 12px; }
