@@ -298,6 +298,96 @@
     showBenchmark(picker.querySelector('[aria-pressed=true]'));
   });
 
+  // Reuse the full-size photos for the divider and all three detail views.
+  document.querySelectorAll('.comparison-tip').forEach(tip => tip.hidden = false);
+  document.querySelectorAll('.result-view').forEach(view => {
+    const [baseline, weave, truth] = [...view.querySelectorAll('img')].map(photo => photo.cloneNode());
+    view.prepend(document.querySelector('#result-controls').content.cloneNode(true));
+    const frame = view.querySelector('.comparison');
+    const modes = view.querySelector('.result-mode');
+    const overlay = new Image(512, 512);
+    overlay.alt = '';
+    overlay.className = 'query-mask';
+    overlay.src = view.dataset.mask;
+    frame.prepend(weave);
+    frame.querySelector('.comparison-left').prepend(truth, overlay, baseline);
+    frame.querySelector('input').value = view.dataset.split || 50;
+    const setLabel = setupDivider(frame);
+    modes.firstElementChild.textContent = view.querySelector('.result-details a').textContent.trim();
+    function setMode(button) {
+      baseline.hidden = button.dataset.view !== 'baseline';
+      truth.hidden = !baseline.hidden;
+      overlay.hidden = button.dataset.view !== 'masked';
+      truth.alt = view.getAttribute('aria-label') + ' · ' + button.textContent;
+      setLabel(button.textContent);
+    }
+    choose(modes, setMode);
+    setMode(modes.firstElementChild);
+    setupZoom(view, frame);
+  });
+
+  function setupZoom(view, frame) {
+    const box = frame.querySelector('.zoom-box');
+    const picker = view.querySelector('.zoom-picker');
+    const initial = picker.querySelector('[aria-pressed=true]');
+    let x, y, zoom;
+    // The box and every crop use coordinates relative to the uncropped image.
+    function move(cx, cy) {
+      const half = 0.5 / zoom;
+      x = Math.max(half, Math.min(1 - half, cx));
+      y = Math.max(half, Math.min(1 - half, cy));
+      view.style.setProperty('--crop-x', (x - half) * 100 + '%');
+      view.style.setProperty('--crop-y', (y - half) * 100 + '%');
+    }
+    function magnify(button) {
+      zoom = Number(button.value);
+      view.style.setProperty('--zoom', zoom);
+      move(x, y);
+    }
+    function reset() {
+      x = view.dataset.x / 100;
+      y = view.dataset.y / 100;
+      markSelected(picker, initial);
+      magnify(initial);
+    }
+    choose(picker, magnify);
+    view.querySelector('.reset-zoom').addEventListener('click', reset);
+    reset();
+
+    // Wait for a click outside the box so scrolling on touchscreens won't move it.
+    frame.addEventListener('click', event => {
+      if (event.target !== frame) return;
+      const rect = frame.getBoundingClientRect();
+      move((event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
+    });
+    let offsetX, offsetY;
+    box.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      const rect = frame.getBoundingClientRect();
+      offsetX = (event.clientX - rect.left) / rect.width - x;
+      offsetY = (event.clientY - rect.top) / rect.height - y;
+      box.setPointerCapture(event.pointerId);
+    });
+    box.addEventListener('pointermove', event => {
+      if (!box.hasPointerCapture(event.pointerId)) return;
+      const rect = frame.getBoundingClientRect();
+      move((event.clientX - rect.left) / rect.width - offsetX,
+        (event.clientY - rect.top) / rect.height - offsetY);
+    });
+    box.addEventListener('keydown', event => {
+      const step = event.shiftKey ? 0.1 : 0.02;
+      switch (event.key) {
+        case 'ArrowLeft': move(x - step, y); break;
+        case 'ArrowRight': move(x + step, y); break;
+        case 'ArrowUp': move(x, y - step); break;
+        case 'ArrowDown': move(x, y + step); break;
+        case 'Home': reset(); break;
+        default: return;
+      }
+      event.preventDefault();
+    });
+  }
+
   // RealBench architecture ablation (tables/4_ablations.tex).
   // Bit flags: raw references = 1, Q-Warp = 2, R-Warps = 4.
   // Columns: masked PSNR, masked SSIM, masked LPIPS, DreamSim.
@@ -321,57 +411,37 @@
       7: [15.58, 0.450, 0.342, 0.077],
     },
   };
-  const metric = document.querySelector('#ablation-metric');
   const inputs = [...document.querySelectorAll('.ablation-inputs input')];
-  const bars = document.querySelector('#ablation-bars');
+  const bars = document.querySelectorAll('#ablation-bars > div');
   const backbone = document.querySelector('.backbone-picker');
   const summary = document.querySelector('#ablation-summary');
-  const maxima = [20, 0.6, 0.5, 0.15]; // Shared scales keep the backbones comparable.
-  const rows = [1, 2, 4, 3, 5, 6, 7].map(id => {
-    const row = document.createElement('button');
-    const name = document.createElement('span');
-    name.textContent = inputs.filter(input => id & input.value).map(input => input.parentElement.textContent).join(' + ');
-    const track = document.createElement('span');
-    track.className = 'bar-track';
-    const value = document.createElement('strong');
-    row.append(name, track, value);
-    row.addEventListener('click', () => {
-      inputs.forEach(input => input.checked = Boolean(id & input.value));
-      renderAblation();
-    });
-    bars.append(row);
-    return {id, row, track, value};
-  });
 
   function renderAblation() {
     const selected = inputs.reduce((key, input) => input.checked ? key | input.value : key, 0);
     const model = backbone.querySelector('[aria-pressed=true]');
     const scores = measurements[model.dataset.backbone];
-    const index = metric.selectedIndex;
-    const format = n => n.toFixed(index === 0 ? 2 : 3) + (index === 0 ? ' dB' : '');
-    for (const {id, row, track, value} of rows) {
-      const score = scores[id][index];
-      row.setAttribute('aria-pressed', String(id === selected));
-      value.textContent = format(score);
-      track.style.setProperty('--length', score / maxima[index] * 100 + '%');
-    }
-    if (selected) {
-      const score = scores[selected][index];
-      const compare = selected === 1 ? 7 : 1;
-      const diff = score - scores[compare][index];
-      const sign = diff > 0 ? '+' : diff < 0 ? '−' : '';
-      const base = compare === 7 ? 'all inputs' : 'raw references alone';
-      summary.textContent = model.textContent + ' · ' + metric.value.slice(0, -2) + ' ' +
-        format(score) + ' (' + sign + format(Math.abs(diff)) + ' vs. ' + base + ')';
-    } else {
-      summary.textContent = 'We did not evaluate WEAVE without any inputs. Select an input or a bar to see its score.';
-    }
-    document.querySelector('#metric-note').textContent = (index < 2 ? 'Higher' : 'Lower') +
-      ' is better. Bars start at zero and use the same scale for both backbones.';
+    const values = scores[selected];
+    const baseline = scores[1];
+    bars.forEach((bar, index) => {
+      const format = n => n.toFixed(index === 0 ? 2 : 3) + (index === 0 ? ' dB' : '');
+      const change = bar.querySelector('small');
+      const maximum = Number(bar.dataset.max);
+      bar.style.setProperty('--height', values ? values[index] / maximum * 100 + '%' : '0%');
+      bar.style.setProperty('--baseline', baseline[index] / maximum * 100 + '%');
+      bar.querySelector('strong').textContent = values ? format(values[index]) : '—';
+      if (!values) {
+        change.textContent = '';
+        return;
+      }
+      const diff = values[index] - baseline[index];
+      const better = index < 2 ? diff > 0 : diff < 0;
+      change.dataset.direction = diff === 0 ? 'same' : better ? 'better' : 'worse';
+      change.textContent = diff === 0 ? 'No change' : (diff > 0 ? '+' : '−') + format(Math.abs(diff));
+    });
+    summary.textContent = values ? '' : 'We did not evaluate WEAVE without any inputs. Select at least one input to see scores.';
   }
   choose(backbone, renderAblation);
   inputs.forEach(input => input.addEventListener('change', renderAblation));
-  metric.addEventListener('change', renderAblation);
   renderAblation();
   document.querySelector('.ablation-chart').hidden = false;
 

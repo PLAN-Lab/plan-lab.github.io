@@ -360,81 +360,152 @@
   font-size: 15px !important;
   line-height: 1.6;
 }
-.weave-page .result-photos {
+.comparison-tip { color: var(--studio-turquoise); font-size: 14px; margin: 8px 0 20px; }
+.result-pair {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
 }
-.result-photos a { color: var(--studio-muted); cursor: zoom-in; font-size: 14px; text-decoration: none; }
-.result-photos a:nth-child(3) { color: var(--studio-turquoise); font-weight: 700; }
-.result-photos img { width: 100%; display: block; margin-bottom: 7px; border-radius: 8px; }
-.result-photos a:hover img, .example-reference:hover img { outline: 2px solid var(--studio-turquoise); }
-#realbench .result-photos img { clip-path: inset(7.5% round 8px); margin: -7% 0 -4%; }
-#realbench .result-photos { gap: 0; margin-inline: -1.75%; }
-#realbench .result-photos span { margin-left: 7.5%; }
+.weave-page .result-view { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.weave-page .result-mode { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 5px; }
+.weave-page .result-view button { font-size: 13px; padding: 8px 4px; border-radius: 8px; }
+.result-view .photo-label { top: 10px; padding: 5px 8px; font-size: 12px; }
+.result-view .comparison { cursor: crosshair; }
+.result-view .comparison img { pointer-events: none; }
+.result-view .comparison :is(.comparison-left, .comparison-right) { pointer-events: none; }
+/* Reserve a strip for the native slider even when the zoom box crosses it. */
+.result-view input[type=range] {
+  clip-path: inset(0 calc(100% - var(--split) - 22px) 0 calc(var(--split) - 22px));
+}
+.zoom-box {
+  position: absolute;
+  left: var(--crop-x);
+  top: var(--crop-y);
+  width: calc(100% / var(--zoom));
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 2px solid var(--studio-turquoise);
+  box-shadow: 0 0 0 1px #00142799, inset 0 0 0 1px #00142799;
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+}
+.zoom-box:active { cursor: grabbing; }
+.zoom-box:focus-visible { outline: 3px solid var(--studio-orange); }
+.zoom-controls { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--studio-muted); }
+.weave-page .zoom-picker { gap: 5px; }
+.weave-page .zoom-controls button { padding: 6px 12px; }
+.reset-zoom { margin-left: auto; }
+.result-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+}
+.result-details a {
+  color: var(--studio-muted);
+  cursor: zoom-in;
+  font-size: 13px;
+  text-decoration: none;
+}
+.result-details a:nth-child(2) { color: var(--studio-turquoise); font-weight: 700; }
+.result-details span { display: block; overflow: hidden; border-radius: 8px; margin-bottom: 6px; }
+.result-details img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: top left;
+  transform: scale(var(--zoom, 1)) translate(calc(-1 * var(--crop-x, 0%)), calc(-1 * var(--crop-y, 0%)));
+}
+.result-details a:hover span, .example-reference:hover img { outline: 2px solid var(--studio-turquoise); }
 #generalization .studio-result-description a { color: var(--studio-turquoise); text-decoration: underline; }
 
-.chart-controls, .chart-controls label, .weave-page .ablation-inputs, .ablation-inputs label {
+.chart-controls, .weave-page .ablation-inputs, .ablation-inputs label {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .chart-controls { flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-.chart-controls label { color: var(--studio-muted); font-size: 14px; }
-#ablation-metric {
-  font: inherit;
-  color: var(--studio-ink);
-  background: #0c1c32;
-  border: 1px solid #b7d9ff50;
-  border-radius: 8px;
-  padding: 10px;
-}
-.weave-page .ablation-inputs { margin: 22px 0 12px; gap: 6px 22px; }
+.weave-page .ablation-inputs { gap: 6px 22px; }
 .ablation-inputs label { cursor: pointer; min-height: 36px; font-size: 15px; }
 .ablation-inputs input { width: 18px; height: 18px; margin: 0; accent-color: var(--studio-turquoise); cursor: pointer; }
-#ablation-summary {
-  color: var(--studio-turquoise);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.6;
-  margin-bottom: 14px;
-  font-variant-numeric: tabular-nums;
-}
-#ablation-bars { display: grid; gap: 5px; }
-.weave-page #ablation-bars button {
+#ablation-summary { color: var(--studio-orange); font-size: 15px; }
+#ablation-bars {
   display: grid;
-  grid-template-columns: minmax(200px, 290px) minmax(0, 1fr) 80px;
-  align-items: center;
-  gap: 18px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  text-align: left;
-  font-weight: 500;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 26px 0 18px;
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
-#ablation-bars strong { color: inherit; text-align: right; }
-.bar-track { background: #081121; border-radius: 4px; }
+#ablation-bars > div {
+  --color: var(--studio-turquoise);
+  display: grid;
+  gap: 6px;
+  color: var(--studio-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+#ablation-bars > div:nth-child(n+3) { --color: var(--studio-orange); }
+#ablation-bars strong { color: var(--studio-ink); font-size: 24px; }
+#ablation-bars small { font-size: 14px; }
+#ablation-bars [data-direction=better] { color: #74e6bc; }
+#ablation-bars [data-direction=worse] { color: #ff9c99; }
+.bar-track {
+  position: relative;
+  height: 192px;
+  margin: 8px 0;
+  background: repeating-linear-gradient(to bottom, #b7d9ff24 0 1px, transparent 1px 25%);
+  border-bottom: 1px solid #b7d9ff66;
+}
 .bar-track::before {
   content: "";
-  display: block;
-  height: 12px;
-  width: var(--length);
-  background: #557da5;
-  border-radius: inherit;
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  width: 40%;
+  height: var(--height);
+  background: linear-gradient(var(--color), color-mix(in srgb, var(--color) 60%, #09162b));
+  border-radius: 6px 6px 0 0;
 }
-#ablation-bars [aria-pressed=true] .bar-track::before { background: var(--studio-turquoise); }
+.bar-track::after {
+  content: "";
+  position: absolute;
+  inset: auto 18% var(--baseline);
+  border-top: 2px dashed #f8fdff;
+  filter: drop-shadow(0 1px 1px #071321);
+}
+#ablation-bars > div::before, #ablation-bars > div::after {
+  grid-area: 3 / 1;
+  justify-self: start;
+  align-self: start;
+  font-size: 11px;
+  font-weight: 500;
+  background: #09162b;
+  z-index: 1;
+}
+#ablation-bars > div::before { content: attr(data-max); }
+#ablation-bars > div::after { content: "0"; align-self: end; }
+#ablation-bars .bar-track { grid-area: 3 / 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .bar-track::before { transition: width .22s, background-color .22s; }
+  .bar-track::before { transition: height .4s ease; }
+  .bar-track::after { transition: bottom .4s ease; }
 }
-@media (max-width: 760px) {
-  .weave-page .result-photos { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 8px; }
-  .result-photos a { font-size: 12px; }
-  .weave-page #realbench .result-photos { row-gap: 10px; }
-  .result-photos + .result-photos { padding-top: 16px; border-top: 1px solid #b7d9ff38; }
-  .weave-page #ablation-bars button { grid-template-columns: 1fr auto; gap: 6px; padding: 8px; font-size: 12px; }
-  .bar-track { grid-column: 1 / -1; grid-row: 2; }
-  .bar-track::before { height: 8px; }
-  #ablation-summary { font-size: 14px; }
+@media (max-width: 800px) {
+  .result-pair { grid-template-columns: minmax(0, 1fr); max-width: 512px; margin-inline: auto; }
+  .result-view + .result-view { padding-top: 24px; border-top: 1px solid #b7d9ff38; }
   .ablation-inputs label { gap: 6px; font-size: 13px; }
+  #ablation-bars { gap: 14px; }
+  #ablation-bars strong { font-size: 19px; }
+}
+@media (max-width: 600px) {
+  #ablation-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  #ablation-bars > div { font-size: 13px; }
+  .bar-track { height: 128px; }
+}
+@media (max-width: 440px) {
+  .weave-page .result-view button, .result-details a, .result-view .photo-label { font-size: 11px; }
+  .weave-page .zoom-controls button { padding: 7px 9px; }
+  .zoom-controls { gap: 6px; font-size: 12px; }
+  .result-details { gap: 5px; }
 }

@@ -19,10 +19,10 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/projects.css?v=project-pages-static-v4">
   <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
-  <link rel="stylesheet" href="static/weave.css?v=6">
+  <link rel="stylesheet" href="static/weave.css?v=7">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
   <script src="../../assets/js/project-pages.js?v=project-pages-static-v4" defer></script>
-  <script src="static/weave.js?v=6" defer></script>
+  <script src="static/weave.js?v=7" defer></script>
 </head>
 
 <body class="page-project project-studio weave-page" data-project-presentation="static">
@@ -465,33 +465,36 @@
             <h3 class="comparison-heading">Visual comparisons</h3>
             <p class="comparison-intro">Nano Banana Pro has the highest masked PSNR among the competing methods without
               per-scene fine-tuning. Compare the horse’s outline and the stair rails.</p>
-            <div class="result-photos" role="group" aria-label="Horse sculpture">
-              <a href="static/images/comparisons/realbench-0-masked.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/realbench-0-masked.jpg"
-                  alt="Horse sculpture · Masked input"><span>Masked input</span></a>
-              <a href="static/images/comparisons/realbench-0-nano.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/realbench-0-nano.jpg"
-                  alt="Horse sculpture · Nano Banana Pro"><span>Nano Banana Pro</span></a>
-              <a href="static/images/comparisons/realbench-0-flux.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/realbench-0-flux.jpg"
-                  alt="Horse sculpture · WEAVE"><span>WEAVE</span></a>
-              <a href="static/images/comparisons/realbench-0-gt.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/realbench-0-gt.jpg" alt="Horse sculpture · Ground truth"><span>Ground
-                  truth</span></a>
-            </div>
-            <div class="result-photos" role="group" aria-label="Outdoor staircase">
-              <a href="static/images/comparisons/realbench-2-masked.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/realbench-2-masked.jpg"
-                  alt="Outdoor staircase · Masked input"><span>Masked input</span></a>
-              <a href="static/images/comparisons/realbench-2-nano.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/realbench-2-nano.jpg"
-                  alt="Outdoor staircase · Nano Banana Pro"><span>Nano Banana Pro</span></a>
-              <a href="static/images/comparisons/realbench-2-flux.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/realbench-2-flux.jpg"
-                  alt="Outdoor staircase · WEAVE"><span>WEAVE</span></a>
-              <a href="static/images/comparisons/realbench-2-gt.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/realbench-2-gt.jpg" alt="Outdoor staircase · Ground truth"><span>Ground
-                  truth</span></a>
+            <div class="comparison-tip" hidden>Drag the divider to compare images. Drag the blue square or tap the photo to see the same detail in all three close-ups.</div>
+            <div class="result-pair">
+              <div class="result-view" role="group" aria-label="Horse sculpture"
+                data-mask="static/images/comparisons/horse-mask.webp" data-x="29" data-y="54">
+                <div class="result-details">
+                  <a href="static/images/comparisons/horse-baseline.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/horse-baseline.webp"
+                        alt="Horse sculpture · Nano Banana Pro"></span>Nano Banana Pro</a>
+                  <a href="static/images/comparisons/horse-weave.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/horse-weave.webp"
+                        alt="Horse sculpture · WEAVE"></span>WEAVE</a>
+                  <a href="static/images/comparisons/horse-truth.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/horse-truth.webp"
+                        alt="Horse sculpture · Ground truth"></span>Ground truth</a>
+                </div>
+              </div>
+              <div class="result-view" role="group" aria-label="Outdoor staircase"
+                data-mask="static/images/comparisons/steps-mask.webp" data-x="39" data-y="40" data-split="60">
+                <div class="result-details">
+                  <a href="static/images/comparisons/steps-baseline.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/steps-baseline.webp"
+                        alt="Outdoor staircase · Nano Banana Pro"></span>Nano Banana Pro</a>
+                  <a href="static/images/comparisons/steps-weave.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/steps-weave.webp"
+                        alt="Outdoor staircase · WEAVE"></span>WEAVE</a>
+                  <a href="static/images/comparisons/steps-truth.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/steps-truth.webp"
+                        alt="Outdoor staircase · Ground truth"></span>Ground truth</a>
+                </div>
+              </div>
             </div>
           </div>
           <div id="single" class="benchmark-panel">
@@ -626,33 +629,36 @@
             <h3 class="comparison-heading">Visual comparisons</h3>
             <p class="comparison-intro">LeftRefill and CorrFill tie for the lowest LPIPS among the baselines. Look at
               the façade behind the square and the figure at the center of the sculpture.</p>
-            <div class="result-photos" role="group" aria-label="St. Peter’s Square">
-              <a href="static/images/comparisons/single-0-masked.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/single-0-masked.jpg"
-                  alt="St. Peter’s Square · Masked input"><span>Masked input</span></a>
-              <a href="static/images/comparisons/single-0-leftrefill.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/single-0-leftrefill.jpg"
-                  alt="St. Peter’s Square · LeftRefill"><span>LeftRefill</span></a>
-              <a href="static/images/comparisons/single-0-flux.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/single-0-flux.jpg"
-                  alt="St. Peter’s Square · WEAVE"><span>WEAVE</span></a>
-              <a href="static/images/comparisons/single-0-gt.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/single-0-gt.jpg" alt="St. Peter’s Square · Ground truth"><span>Ground
-                  truth</span></a>
-            </div>
-            <div class="result-photos" role="group" aria-label="Brandenburg Gate sculpture">
-              <a href="static/images/comparisons/single-2-masked.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/single-2-masked.jpg"
-                  alt="Brandenburg Gate sculpture · Masked input"><span>Masked input</span></a>
-              <a href="static/images/comparisons/single-2-corrfill.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/single-2-corrfill.jpg"
-                  alt="Brandenburg Gate sculpture · CorrFill"><span>CorrFill</span></a>
-              <a href="static/images/comparisons/single-2-flux.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/single-2-flux.jpg"
-                  alt="Brandenburg Gate sculpture · WEAVE"><span>WEAVE</span></a>
-              <a href="static/images/comparisons/single-2-gt.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/single-2-gt.jpg"
-                  alt="Brandenburg Gate sculpture · Ground truth"><span>Ground truth</span></a>
+            <div class="comparison-tip" hidden>Drag the divider to compare images. Drag the blue square or tap the photo to see the same detail in all three close-ups.</div>
+            <div class="result-pair">
+              <div class="result-view" role="group" aria-label="St. Peter’s Square"
+                data-mask="static/images/comparisons/basilica-mask.webp" data-x="35" data-y="62">
+                <div class="result-details">
+                  <a href="static/images/comparisons/basilica-baseline.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/basilica-baseline.webp"
+                        alt="St. Peter’s Square · LeftRefill"></span>LeftRefill</a>
+                  <a href="static/images/comparisons/basilica-weave.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/basilica-weave.webp"
+                        alt="St. Peter’s Square · WEAVE"></span>WEAVE</a>
+                  <a href="static/images/comparisons/basilica-truth.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/basilica-truth.webp"
+                        alt="St. Peter’s Square · Ground truth"></span>Ground truth</a>
+                </div>
+              </div>
+              <div class="result-view" role="group" aria-label="Brandenburg Gate sculpture"
+                data-mask="static/images/comparisons/sculpture-mask.webp" data-x="51" data-y="49" data-split="34">
+                <div class="result-details">
+                  <a href="static/images/comparisons/sculpture-baseline.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/sculpture-baseline.webp"
+                        alt="Brandenburg Gate sculpture · CorrFill"></span>CorrFill</a>
+                  <a href="static/images/comparisons/sculpture-weave.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/sculpture-weave.webp"
+                        alt="Brandenburg Gate sculpture · WEAVE"></span>WEAVE</a>
+                  <a href="static/images/comparisons/sculpture-truth.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/sculpture-truth.webp"
+                        alt="Brandenburg Gate sculpture · Ground truth"></span>Ground truth</a>
+                </div>
+              </div>
             </div>
           </div>
           <div id="multi" class="benchmark-panel">
@@ -777,38 +783,65 @@
             <h3 class="comparison-heading">Visual comparisons</h3>
             <p class="comparison-intro">Nano Banana Pro has the highest PSNR among the competing methods. Both models
               receive the same four reference photos. Compare the carved frieze and the column edges.</p>
-            <div class="result-photos" role="group" aria-label="Brandenburg Gate frieze">
-              <a href="static/images/comparisons/multi-1-masked.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/multi-1-masked.jpg"
-                  alt="Brandenburg Gate frieze · Masked input"><span>Masked input</span></a>
-              <a href="static/images/comparisons/multi-1-nano.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/multi-1-nano.jpg"
-                  alt="Brandenburg Gate frieze · Nano Banana Pro"><span>Nano Banana Pro</span></a>
-              <a href="static/images/comparisons/multi-1-flux.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/multi-1-flux.jpg"
-                  alt="Brandenburg Gate frieze · WEAVE"><span>WEAVE</span></a>
-              <a href="static/images/comparisons/multi-1-gt.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/multi-1-gt.jpg"
-                  alt="Brandenburg Gate frieze · Ground truth"><span>Ground truth</span></a>
-            </div>
-            <div class="result-photos" role="group" aria-label="Brandenburg Gate columns">
-              <a href="static/images/comparisons/multi-3-masked.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/multi-3-masked.jpg"
-                  alt="Brandenburg Gate columns · Masked input"><span>Masked input</span></a>
-              <a href="static/images/comparisons/multi-3-nano.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/multi-3-nano.jpg"
-                  alt="Brandenburg Gate columns · Nano Banana Pro"><span>Nano Banana Pro</span></a>
-              <a href="static/images/comparisons/multi-3-flux.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/multi-3-flux.jpg"
-                  alt="Brandenburg Gate columns · WEAVE"><span>WEAVE</span></a>
-              <a href="static/images/comparisons/multi-3-gt.jpg"><img loading="lazy" width="352" height="352"
-                  src="static/images/comparisons/multi-3-gt.jpg"
-                  alt="Brandenburg Gate columns · Ground truth"><span>Ground truth</span></a>
+            <div class="comparison-tip" hidden>Drag the divider to compare images. Drag the blue square or tap the photo to see the same detail in all three close-ups.</div>
+            <div class="result-pair">
+              <div class="result-view" role="group" aria-label="Brandenburg Gate frieze"
+                data-mask="static/images/comparisons/frieze-mask.webp" data-x="42" data-y="79" data-split="60">
+                <div class="result-details">
+                  <a href="static/images/comparisons/frieze-baseline.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/frieze-baseline.webp"
+                        alt="Brandenburg Gate frieze · Nano Banana Pro"></span>Nano Banana Pro</a>
+                  <a href="static/images/comparisons/frieze-weave.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/frieze-weave.webp"
+                        alt="Brandenburg Gate frieze · WEAVE"></span>WEAVE</a>
+                  <a href="static/images/comparisons/frieze-truth.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/frieze-truth.webp"
+                        alt="Brandenburg Gate frieze · Ground truth"></span>Ground truth</a>
+                </div>
+              </div>
+              <div class="result-view" role="group" aria-label="Brandenburg Gate columns"
+                data-mask="static/images/comparisons/columns-mask.webp" data-x="72" data-y="58">
+                <div class="result-details">
+                  <a href="static/images/comparisons/columns-baseline.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/columns-baseline.webp"
+                        alt="Brandenburg Gate columns · Nano Banana Pro"></span>Nano Banana Pro</a>
+                  <a href="static/images/comparisons/columns-weave.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/columns-weave.webp"
+                        alt="Brandenburg Gate columns · WEAVE"></span>WEAVE</a>
+                  <a href="static/images/comparisons/columns-truth.webp">
+                    <span><img loading="lazy" width="512" height="512" src="static/images/comparisons/columns-truth.webp"
+                        alt="Brandenburg Gate columns · Ground truth"></span>Ground truth</a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <template id="result-controls">
+      <div class="result-mode" role="group" aria-label="Image on the left">
+        <button aria-pressed="true" data-view="baseline"></button>
+        <button aria-pressed="false" data-view="masked">Masked input</button>
+        <button aria-pressed="false" data-view="truth">Ground truth</button>
+      </div>
+      <div class="comparison">
+        <div class="comparison-left"><span class="photo-label"></span></div>
+        <div class="comparison-right"><span class="photo-label">WEAVE</span></div>
+        <span class="zoom-box" tabindex="0" role="group" aria-label="Move close-up with arrow keys. Press Home to reset."></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparison divider">
+        <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
+      </div>
+      <div class="zoom-controls">
+        <span>Zoom</span>
+        <div class="zoom-picker" role="group" aria-label="Close-up magnification">
+          <button aria-pressed="false" value="3">3×</button>
+          <button aria-pressed="true" value="4">4×</button>
+          <button aria-pressed="false" value="6">6×</button>
+        </div>
+        <button class="reset-zoom">Reset</button>
+      </div>
+    </template>
 
     <section class="section studio-quantitative" id="ablation" data-studio-section="ablation"
       aria-labelledby="ablation-title">
@@ -823,24 +856,21 @@
               <button aria-pressed="true" data-backbone="dit">MM-DiT</button>
               <button aria-pressed="false" data-backbone="unet">U-Net</button>
             </div>
-            <label>Metric
-              <select id="ablation-metric">
-                <option>Mask PSNR ↑</option>
-                <option>Mask SSIM ↑</option>
-                <option>Mask LPIPS ↓</option>
-                <option>DreamSim ↓</option>
-              </select>
-            </label>
+            <div class="ablation-inputs" role="group" aria-label="Include inputs">
+              <label><input type="checkbox" value="1" checked>Raw references</label>
+              <label><input type="checkbox" value="2" checked>Q-Warp</label>
+              <label><input type="checkbox" value="4" checked>R-Warps</label>
+            </div>
           </div>
-          <div class="ablation-inputs" role="group" aria-label="Include inputs">
-            <label><input type="checkbox" value="1" checked>Raw references</label>
-            <label><input type="checkbox" value="2" checked>Q-Warp</label>
-            <label><input type="checkbox" value="4" checked>R-Warps</label>
+          <div id="ablation-bars" role="group" aria-label="RealBench scores" aria-live="polite" aria-atomic="true" aria-describedby="metric-note">
+            <div data-max="20"><span>Mask PSNR ↑</span><strong></strong><div class="bar-track"></div><small></small></div>
+            <div data-max="0.6"><span>Mask SSIM ↑</span><strong></strong><div class="bar-track"></div><small></small></div>
+            <div data-max="0.5"><span>Mask LPIPS ↓</span><strong></strong><div class="bar-track"></div><small></small></div>
+            <div data-max="0.15"><span>DreamSim ↓</span><strong></strong><div class="bar-track"></div><small></small></div>
           </div>
           <div id="ablation-summary" role="status" aria-atomic="true"></div>
-          <div id="ablation-bars" role="group" aria-label="Select an input combination"></div>
-          <p class="studio-result-note" id="metric-note">Higher PSNR is better. Bars start at zero and use the same
-            scale for both backbones.</p>
+          <p class="studio-result-note" id="metric-note">Dashed lines mark scores with raw references alone. Changes are
+            relative to that baseline. Higher PSNR and SSIM are better. Lower LPIPS and DreamSim are better.</p>
         </div>
       </div>
     </section>
