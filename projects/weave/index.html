@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/projects.css?v=project-pages-static-v4">
   <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
-  <link rel="stylesheet" href="static/weave.css?v=9">
+  <link rel="stylesheet" href="static/weave.css?v=10">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
   <script src="../../assets/js/project-pages.js?v=project-pages-static-v4" defer></script>
   <script src="static/weave.js?v=9" defer></script>
@@ -281,9 +281,9 @@
                 <thead>
                   <tr>
                     <th scope="col">Method</th>
-                    <th scope="col">PSNR ↑</th>
-                    <th scope="col">SSIM ↑</th>
-                    <th scope="col">LPIPS ↓</th>
+                    <th scope="col">PSNR<sub>mask</sub> ↑</th>
+                    <th scope="col">SSIM<sub>mask</sub> ↑</th>
+                    <th scope="col">LPIPS<sub>mask</sub> ↓</th>
                     <th scope="col">DreamSim ↓</th>
                     <th scope="col">CLIP ↑</th>
                     <th scope="col">DINO ↑</th>
@@ -909,9 +909,9 @@
             <span>Axis ranges depend on the selected backbone.</span>
           </div>
           <div id="ablation-bars" role="group" aria-label="RealBench scores" aria-live="polite" aria-atomic="true" aria-describedby="metric-note">
-            <div><span>Mask PSNR ↑</span><strong></strong><div class="bar-track"></div><small></small></div>
-            <div><span>Mask SSIM ↑</span><strong></strong><div class="bar-track"></div><small></small></div>
-            <div><span>Mask LPIPS ↓</span><strong></strong><div class="bar-track"></div><small></small></div>
+            <div><span>PSNR<sub>mask</sub> ↑</span><strong></strong><div class="bar-track"></div><small></small></div>
+            <div><span>SSIM<sub>mask</sub> ↑</span><strong></strong><div class="bar-track"></div><small></small></div>
+            <div><span>LPIPS<sub>mask</sub> ↓</span><strong></strong><div class="bar-track"></div><small></small></div>
             <div><span>DreamSim ↓</span><strong></strong><div class="bar-track"></div><small></small></div>
           </div>
           <div class="ablation-inputs" role="group" aria-label="Toggle model inputs">
@@ -1033,9 +1033,9 @@
                 <thead>
                   <tr>
                     <th scope="col">Method</th>
-                    <th scope="col">PSNR ↑</th>
-                    <th scope="col">SSIM ↑</th>
-                    <th scope="col">LPIPS ↓</th>
+                    <th scope="col">PSNR<sub>mask</sub> ↑</th>
+                    <th scope="col">SSIM<sub>mask</sub> ↑</th>
+                    <th scope="col">LPIPS<sub>mask</sub> ↓</th>
                     <th scope="col">DINO ↑</th>
                     <th scope="col">DreamSim ↓</th>
                     <th scope="col">CLIP-I ↑</th>

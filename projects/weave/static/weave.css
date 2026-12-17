@@ -242,7 +242,11 @@
   font-variant-numeric: tabular-nums;
 }
 .inscription-scores strong { margin-left: 4px; color: var(--studio-turquoise); }
-.inscription-scores sub { vertical-align: sub; font-size: .75em; line-height: 0; }
+.weave-page :is(.inscription-scores, .studio-native-table, #ablation-bars) sub {
+  vertical-align: sub;
+  font-size: .75em;
+  line-height: 0;
+}
 .weave-page #inscription .studio-result-note { max-width: 1080px; margin: 18px auto 0; }
 @media (prefers-reduced-motion: no-preference) {
   .inscription-inputs figure { transition: opacity .5s; }
