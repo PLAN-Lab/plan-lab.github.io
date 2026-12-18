@@ -149,10 +149,32 @@
   margin: 24px 0 16px;
 }
 .weave-page .detail-picker { margin-bottom: 24px; }
-#warp-playback, .detail-playback { min-width: 84px; }
-.weave-page #warp-playback { color: var(--studio-turquoise); }
+.weave-page main button.playback {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--studio-turquoise);
+}
+.playback::before {
+  content: "";
+  width: 14px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+}
+.playback[aria-label="Play"]::before {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translateX(1px);
+}
+.warp-controls button:disabled { opacity: .5; cursor: default; }
 .warp-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 26px; }
 .warp-grid figure { margin: 0; }
+.warp-stack { display: grid; isolation: isolate; aspect-ratio: 1; }
+.warp-stack img { grid-area: 1 / 1; }
+.warp-stack img[inert] { opacity: 0; pointer-events: none; }
 .warp-grid img, .architecture img { display: block; width: 100%; border-radius: 10px; }
 .warp-grid figcaption { color: var(--studio-muted); margin-top: 8px; font-size: 15px; }
 .warp-grid figure:last-child figcaption { color: var(--studio-turquoise); }

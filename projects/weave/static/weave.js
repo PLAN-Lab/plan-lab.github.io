@@ -144,9 +144,22 @@
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Fade the outgoing frame over the new one so the background never flashes through.
+  function crossfade(previous, next) {
+    if (previous === next) return;
+    next.getAnimations().forEach(animation => animation.cancel());
+    next.inert = false;
+    if (!previous) return;
+    previous.inert = true;
+    if (!reducedMotion.matches) {
+      previous.animate([{opacity: 1, zIndex: 1}, {opacity: 0, zIndex: 1}],
+        {duration: 400, easing: 'ease-in-out'});
+    }
+  }
+
   // Only cycle through predictions. Ground truth is available for manual inspection.
   function setupCycle(picker, playback, viewport, show) {
-    const steps = [...picker.querySelectorAll('button:not([data-photo="gt"])')];
+    const steps = [...picker.querySelectorAll('button:enabled:not([data-photo="gt"])')];
     let playing = !reducedMotion.matches;
     let inView = false;
     let timer;
@@ -162,7 +175,8 @@
     }
     function update() {
       clearInterval(timer);
-      playback.textContent = playing ? 'Pause' : 'Play';
+      playback.title = playing ? 'Pause' : 'Play';
+      playback.setAttribute('aria-label', playback.title);
       if (playing && inView && !document.hidden) {
         timer = setInterval(advance, 2000);
       }
@@ -224,16 +238,7 @@
     let activeSlide;
     function showDetail(button, index) {
       const slide = slides.get(button);
-      if (activeSlide === slide) return;
-      if (activeSlide) {
-        activeSlide.inert = true;
-        if (!reducedMotion.matches) {
-          activeSlide.animate([{opacity: 1, zIndex: 1}, {opacity: 0, zIndex: 1}],
-            {duration: 400, easing: 'ease-in-out'});
-        }
-      }
-      slide.getAnimations().forEach(animation => animation.cancel());
-      slide.inert = false;
+      crossfade(activeSlide, slide);
       activeSlide = slide;
       const truth = button.dataset.photo === 'gt';
       fullPhoto.querySelector('figcaption').textContent = truth ? 'Ground truth' : 'WEAVE · ' + button.textContent.trim();
@@ -245,23 +250,39 @@
       });
     }
     grid.querySelector('.crop-hint').hidden = false;
-    const pause = setupCycle(crops, grid.querySelector('.detail-playback'), fullPhoto, showDetail);
+    const pause = setupCycle(crops, grid.querySelector('.playback'), fullPhoto, showDetail);
     grid.addEventListener('click', event => {
       if (event.target.closest('a, .masked-photo')) pause();
     });
   });
 
-  document.querySelector('.warp-controls').hidden = false;
-  const views = document.querySelector('.warp-picker');
-  const raw = document.querySelector('#raw');
-  const warp = document.querySelector('#warp');
-  setupCycle(views, document.querySelector('#warp-playback'), document.querySelector('.warp-grid'), (_, index) => {
-    const view = index + 1;
-    raw.src = images + 'horse-ref-' + view + '.webp';
-    raw.alt = 'Horse sculpture, view ' + view;
-    warp.src = images + 'horse-warp-' + view + '.webp';
-    warp.alt = 'Pixels from view ' + view + ' projected into the target view';
-  });
+  async function setupWarps() {
+    const views = document.querySelector('.warp-picker');
+    const playback = document.querySelector('#warp-playback');
+    const grid = document.querySelector('.warp-grid');
+    const stacks = [...grid.querySelectorAll('.warp-stack')];
+    const buttons = [...views.children];
+    buttons.forEach(button => button.disabled = true);
+    document.querySelector('.warp-controls').hidden = false;
+
+    // Decode both images for every view before starting the timer. Skip incomplete pairs.
+    const pairs = buttons.map((_, index) => stacks.map(stack => stack.children[index]));
+    const ready = await Promise.allSettled(pairs.map(pair => Promise.all(pair.map(img => img.decode()))));
+    buttons.forEach((button, i) => button.disabled = ready[i].status === 'rejected');
+    const available = buttons.filter(button => !button.disabled);
+    function showView(button) {
+      const pair = pairs[buttons.indexOf(button)];
+      stacks.forEach((stack, i) => crossfade(stack.querySelector('img:not([inert])'), pair[i]));
+    }
+    if (available.length < 2) {
+      document.querySelector('.warp-controls').hidden = true;
+      if (available.length) showView(available[0]);
+      return;
+    }
+    playback.disabled = false;
+    setupCycle(views, playback, grid, showView);
+  }
+  setupWarps();
 
   document.querySelectorAll('.generalization-demo').forEach(demo => {
     const update = setupDivider(demo.querySelector('.comparison'));
