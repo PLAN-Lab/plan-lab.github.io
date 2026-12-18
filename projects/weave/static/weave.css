@@ -134,14 +134,23 @@
 #scene-note { color: var(--studio-muted); margin: 0; }
 .reference-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .reference-header h3 { margin: 0; font-size: 16px; }
-.weave-page #counts button { min-width: 38px; padding: 8px; }
 .references { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; }
 .references a { display: block; cursor: zoom-in; border-radius: 8px; }
 .references img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .weave-page .unused { opacity: .32; }
 .references a:hover { outline: 2px solid var(--studio-turquoise); }
 #drag-hint { margin-top: 12px; color: var(--studio-muted); font-size: 14px; line-height: 1.5; }
-.warp-picker { margin: 24px 0 16px; }
+.warp-controls, .weave-page .detail-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 24px 0 16px;
+}
+.weave-page .detail-picker { margin-bottom: 24px; }
+#warp-playback, .detail-playback { min-width: 84px; }
+.weave-page #warp-playback { color: var(--studio-turquoise); }
 .warp-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 26px; }
 .warp-grid figure { margin: 0; }
 .warp-grid img, .architecture img { display: block; width: 100%; border-radius: 10px; }
@@ -165,30 +174,23 @@
   display: block;
   width: 100%;
   margin: 0 auto 6px;
-  clip-path: inset(var(--reference-padding, 8%) round 6px);
+  border-radius: 6px;
 }
 .example-reference i { margin-left: 3px; font-size: 11px; }
 .generalization-demo .compare-mode button { width: 100%; padding: 8px 4px; font-size: 13px; }
 .generalization-demo .photo-label { top: 10px; padding: 5px 8px; font-size: 12px; }
 .generalization-demo .comparison-left .photo-label { left: 10px; }
 .generalization-demo .comparison-right .photo-label { right: 10px; }
-/* Each paper figure has square padding. Align its photo area in the two layers. */
-.generalization-demo .comparison img { transform: scale(1.18); }
-.street { --reference-padding: 2% 0; --photo-width: 483; }
+/* Every method uses the same pixel grid and the same known region. */
 .street .divider i { top: 72%; }
-.henley { --reference-padding: 2% 0; --photo-width: 451; }
+.street { --photo-width: 483; }
+.henley { --photo-width: 451; }
 #completeme .comparison {
   width: calc(100% * var(--photo-width) / 640);
   justify-self: center;
   aspect-ratio: var(--photo-width) / 640;
 }
-#completeme .comparison img {
-  max-width: none;
-  width: calc(100% * 640 / var(--photo-width));
-  left: 50%;
-  transform: translateX(-50%) scaleX(1.01);
-}
-#completeme .comparison > img { transform: translateX(-50%) scaleX(1.04); }
+.generalization-demo .comparison img { height: 100% !important; }
 .inscription-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -276,8 +278,7 @@
   .inscription-scores span, .inscription-photo figcaption { font-size: 10px; padding: 4px 5px; line-height: 1.4; }
   .inscription-photo figcaption { top: 6px; left: 6px; }
 }
-#crop-hint { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--studio-muted); font-size: 15px; }
-#playback { min-width: 86px; }
+.crop-hint { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--studio-muted); font-size: 15px; }
 .weave-page .crop-picker { display: grid; }
 .weave-page .crop-picker button {
   display: grid;
@@ -307,8 +308,44 @@
   background: #462b26;
   color: #fff1e8;
 }
-.inscription-photo a[href$="/gt.webp"] .inscription-detail {
+.inscription-photo .ground-truth :is(.inscription-detail, .pastry-box) {
   border-color: var(--studio-orange);
+}
+#dessert .inscription-inputs { grid-template-columns: repeat(4, 1fr); }
+#dessert-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#dessert-steps button {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  text-align: center;
+  margin: 0;
+}
+#dessert-steps [data-photo="gt"]::before { display: none; }
+#dessert-steps i { display: inline; margin-right: 6px; }
+/* The paper's pastry crop starts at (265, 250) and spans 210 × 210 of 512 pixels. */
+#dessert {
+  --crop-width: calc(210 / 512);
+  --crop-top: calc(250 / 512);
+  --crop-left: calc(265 / 512);
+}
+.pastry-detail { display: block; overflow: hidden; aspect-ratio: 1; border-radius: 6px; }
+.pastry-detail img {
+  aspect-ratio: 1;
+  transform-origin: top left;
+  transform: scale(calc(1 / var(--crop-width))) translate(calc(-100% * var(--crop-left)), calc(-100% * var(--crop-top)));
+}
+.pastry-box {
+  position: absolute;
+  top: calc(100% * var(--crop-top));
+  left: calc(100% * var(--crop-left));
+  width: calc(100% * var(--crop-width));
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 2px solid var(--studio-turquoise);
+  border-radius: 8px;
+}
+#dessert .inscription-scores {
+  bottom: calc(100% * (1 - var(--crop-top)) + 6px);
+  right: calc(100% * (1 - var(--crop-left) - var(--crop-width)));
 }
 .architecture { display: block; margin-top: 28px; cursor: zoom-in; }
 .lightbox-photo { position: relative; margin: 12px auto; width: fit-content; max-width: 100%; }
@@ -365,8 +402,13 @@
   .inscription-inputs { gap: 5px; }
   .inscription-inputs figcaption { font-size: 12px; }
   .weave-page .crop-picker button { font-size: 12px; padding: 6px; gap: 4px; min-height: 44px; }
-  #crop-hint { font-size: 13px; margin-bottom: 8px; }
+  .crop-hint { font-size: 13px; margin-bottom: 8px; }
+  .warp-controls { gap: 8px; }
+  .weave-page .warp-picker { flex: 1 1 230px; gap: 4px; }
   .weave-page .warp-picker button { flex: 1; padding-inline: 4px; }
+  .weave-page .detail-picker { gap: 6px; }
+  .weave-page .detail-picker button { font-size: 12px; padding: 10px 6px; }
+  #dessert-steps { gap: 8px; }
   .weave-page .benchmark-picker button { width: 100%; }
 }
 @media (max-width: 380px) {

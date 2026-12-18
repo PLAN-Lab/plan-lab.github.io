@@ -19,10 +19,10 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/projects.css?v=project-pages-static-v4">
   <link rel="stylesheet" href="../../assets/css/project-studio.css?v=project-pages-static-v4">
-  <link rel="stylesheet" href="static/weave.css?v=11">
+  <link rel="stylesheet" href="static/weave.css?v=12">
   <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
   <script src="../../assets/js/project-pages.js?v=project-pages-static-v4" defer></script>
-  <script src="static/weave.js?v=10" defer></script>
+  <script src="static/weave.js?v=11" defer></script>
 </head>
 
 <body class="page-project project-studio weave-page" data-project-presentation="static">
@@ -98,8 +98,8 @@
       <div class="scene-picker" role="group" aria-label="Select a scene" hidden>
         <button data-scene="milan" aria-pressed="true"><img src="static/images/milan-weave-3.webp" alt="">Milan</button>
         <button data-scene="arch" aria-pressed="false"><img src="static/images/arch-weave-4.webp" alt="">Paris</button>
-        <button data-scene="dessert" aria-pressed="false"><img src="static/images/dessert-weave-3.webp"
-            alt="">Dessert</button>
+        <button data-scene="petra" aria-pressed="false"><img src="static/images/petra-weave-4.webp"
+            alt="">Petra</button>
         <button data-scene="venice" aria-pressed="false"><img src="static/images/venice-weave-4.webp"
             alt="">Venice</button>
         <button data-scene="horse" aria-pressed="false"><img src="static/images/horse-weave-4.webp?v=2"
@@ -158,7 +158,6 @@
           <div class="reference-set">
             <div class="reference-header">
               <h3 id="ref-heading">Reference photos</h3>
-              <div id="counts" role="group" aria-label="Number of reference photos" hidden></div>
             </div>
             <div class="references" aria-labelledby="ref-heading">
               <a href="static/images/milan-ref-1.webp"><img src="static/images/milan-ref-1.webp"
@@ -213,13 +212,16 @@
           <p>Each reference shows a different part of the horse sculpture. A frozen geometry model, VGGT-Ω, estimates
             camera poses and depth so WEAVE can project the visible surfaces into the target view.</p>
         </div>
-        <div class="warp-picker" role="group" aria-label="Choose a reference for the R-Warp" hidden>
-          <button aria-pressed="true">View 1</button>
-          <button aria-pressed="false">View 2</button>
-          <button aria-pressed="false">View 3</button>
-          <button aria-pressed="false">View 4</button>
+        <div class="warp-controls" hidden>
+          <div class="warp-picker" role="group" aria-label="Choose a reference for the R-Warp">
+            <button aria-pressed="true">View 1</button>
+            <button aria-pressed="false">View 2</button>
+            <button aria-pressed="false">View 3</button>
+            <button aria-pressed="false">View 4</button>
+          </div>
+          <button id="warp-playback" aria-controls="warp-views">Pause</button>
         </div>
-        <div class="warp-grid">
+        <div class="warp-grid" id="warp-views">
           <figure>
             <img id="raw" src="static/images/horse-ref-1.webp" alt="Reference photo of a horse sculpture under a lamp">
             <figcaption>Reference photo</figcaption>
@@ -923,80 +925,152 @@
     <section class="section" id="inscription" data-studio-section="qualitative" aria-labelledby="inscription-title">
       <div class="container is-max-desktop">
         <h2 class="title is-3" id="inscription-title">WEAVE recovers finer details with more reference photos</h2>
-        <div class="content">
-          <p>The mask hides the start of the inscription <strong>DEM DEUTSCHEN VOLKE</strong> on the Reichstag in
-            Berlin. The first reference shows the façade at a steep angle. As WEAVE gets more frontal views, the marks
-            on the stone become recognizable letters.</p>
-          <p>The second view makes the lettering easier to read even as both PSNR scores dip. By the fourth view, the
-            reconstruction is closest to the original photo on both measures.</p>
+        <div class="detail-picker" role="group" aria-label="Choose a scene" hidden>
+          <button aria-pressed="true" aria-controls="reichstag">Reichstag inscription</button>
+          <button aria-pressed="false" aria-controls="dessert">Dessert tray</button>
         </div>
-        <div class="inscription-grid">
-          <div>
-            <div class="inscription-inputs">
-              <figure>
-                <button class="masked-photo" aria-label="Enlarge the masked input">
-                  <img loading="lazy" src="static/images/inscription/gt.webp"
-                    alt="The purple mask hides the left side of the Reichstag façade">
-                  <img loading="lazy" class="query-mask" src="static/images/inscription/mask.webp" alt="">
-                </button>
-                <figcaption>Input</figcaption>
-              </figure>
-              <figure><a href="static/images/inscription/added1.webp"><img loading="lazy"
-                    src="static/images/inscription/added1.webp"
-                    alt="First reference, a steep side view of the columns"></a>
-                <figcaption>Ref 1</figcaption>
-              </figure>
-              <figure><a href="static/images/inscription/added2.webp"><img loading="lazy"
-                    src="static/images/inscription/added2.webp" alt="Second reference of the Reichstag"></a>
-                <figcaption>Ref 2</figcaption>
-              </figure>
-              <figure><a href="static/images/inscription/added3.webp"><img loading="lazy"
-                    src="static/images/inscription/added3.webp" alt="Third reference of the Reichstag"></a>
-                <figcaption>Ref 3</figcaption>
-              </figure>
-              <figure><a href="static/images/inscription/added4.webp"><img loading="lazy"
-                    src="static/images/inscription/added4.webp"
-                    alt="Fourth reference, a frontal view of the inscription"></a>
-                <figcaption>Ref 4</figcaption>
-              </figure>
-            </div>
-            <figure class="inscription-photo">
-              <a href="static/images/inscription/flux_pred4.webp">
-                <img loading="lazy" width="512" height="512" src="static/images/inscription/flux_pred4.webp"
-                  alt="Reichstag façade reconstructed with four references">
-                <img loading="lazy" class="inscription-detail" src="static/images/inscription/flux_zoom4.webp" alt="">
-              </a>
-              <div class="inscription-scores">
-                <span>PSNR<sub>mask</sub> <strong id="mask-psnr">16.99 dB</strong></span>
-                <span>PSNR <strong id="full-psnr">21.24 dB</strong></span>
-              </div>
-              <figcaption>WEAVE · 4 references</figcaption>
-            </figure>
+        <div id="reichstag">
+          <div class="content">
+            <p>The mask hides the start of the inscription <strong>DEM DEUTSCHEN VOLKE</strong> on the Reichstag in
+              Berlin. The first reference shows the façade at a steep angle. As WEAVE gets more frontal views, the marks
+              on the stone become recognizable letters.</p>
+            <p>The second view makes the lettering easier to read even as both PSNR scores dip. By the fourth view, the
+              reconstruction is closest to the original photo on both measures.</p>
           </div>
-          <div class="inscription-crops">
-            <div id="crop-hint" hidden>
-              <button id="playback" aria-controls="inscription-steps">Pause</button>
-              <span>Select a detail to pause and inspect the full photo.</span>
+          <div class="inscription-grid" data-prefix="inscription/" data-title="Reichstag façade">
+            <div>
+              <div class="inscription-inputs">
+                <figure>
+                  <button class="masked-photo" aria-label="Enlarge the masked input">
+                    <img loading="lazy" src="static/images/inscription/gt.webp?v=2"
+                      alt="The purple mask hides the left side of the Reichstag façade">
+                    <img loading="lazy" class="query-mask" src="static/images/inscription/mask.webp" alt="">
+                  </button>
+                  <figcaption>Input</figcaption>
+                </figure>
+                <figure><a href="static/images/inscription/added1.webp"><img loading="lazy"
+                      src="static/images/inscription/added1.webp"
+                      alt="First reference, a steep side view of the columns"></a>
+                  <figcaption>Ref 1</figcaption>
+                </figure>
+                <figure><a href="static/images/inscription/added2.webp"><img loading="lazy"
+                      src="static/images/inscription/added2.webp" alt="Second reference of the Reichstag"></a>
+                  <figcaption>Ref 2</figcaption>
+                </figure>
+                <figure><a href="static/images/inscription/added3.webp"><img loading="lazy"
+                      src="static/images/inscription/added3.webp" alt="Third reference of the Reichstag"></a>
+                  <figcaption>Ref 3</figcaption>
+                </figure>
+                <figure><a href="static/images/inscription/added4.webp"><img loading="lazy"
+                      src="static/images/inscription/added4.webp"
+                      alt="Fourth reference, a frontal view of the inscription"></a>
+                  <figcaption>Ref 4</figcaption>
+                </figure>
+              </div>
+              <figure class="inscription-photo">
+                <a href="static/images/inscription/flux_pred4.webp?v=2">
+                  <img loading="lazy" width="512" height="512" src="static/images/inscription/flux_pred4.webp?v=2"
+                    alt="Reichstag façade reconstructed with four references">
+                  <img loading="lazy" class="inscription-detail" src="static/images/inscription/flux_zoom4.webp" alt="">
+                </a>
+                <div class="inscription-scores">
+                  <span>PSNR<sub>mask</sub> <strong id="mask-psnr" class="mask-psnr">16.99 dB</strong></span>
+                  <span>PSNR <strong id="full-psnr" class="full-psnr">21.24 dB</strong></span>
+                </div>
+                <figcaption>WEAVE · 4 references</figcaption>
+              </figure>
             </div>
-            <!-- RGB PSNR from md_diverse/034/pred_flux_ord1–4.png and target.png, preserving known pixels. -->
-            <div id="inscription-steps" class="crop-picker" role="group"
-              aria-label="Show a full view of the inscription">
-              <button data-photo="flux_pred1" data-full-psnr="19.53" data-mask-psnr="15.28" aria-pressed="false">1
-                reference<img loading="lazy" src="static/images/inscription/flux_zoom1.webp"
-                  alt="Distorted lettering"></button>
-              <button data-photo="flux_pred2" data-full-psnr="19.09" data-mask-psnr="14.84" aria-pressed="false">2
-                references<img loading="lazy" src="static/images/inscription/flux_zoom2.webp"
-                  alt="The first word becomes clearer"></button>
-              <button data-photo="flux_pred3" data-full-psnr="20.21" data-mask-psnr="15.96" aria-pressed="false">3
-                references<img loading="lazy" src="static/images/inscription/flux_zoom3.webp"
-                  alt="The letter shapes approach the original"></button>
-              <button data-photo="flux_pred4" data-full-psnr="21.24" data-mask-psnr="16.99" aria-pressed="true">4
-                references<img loading="lazy" src="static/images/inscription/flux_zoom4.webp"
-                  alt="DEM DEUTSCHEN"></button>
-              <button data-photo="gt" aria-pressed="false">
-                <span><i class="fa-solid fa-camera" aria-hidden="true"></i>Ground truth</span><img loading="lazy"
-                  src="static/images/inscription/gt_zoom.webp"
-                  alt="Original inscription reading DEM DEUTSCHEN"></button>
+            <div class="inscription-crops">
+              <div class="crop-hint" hidden>
+                <button id="playback" class="detail-playback" aria-controls="inscription-steps">Pause</button>
+                <span>Select a detail to pause and inspect the full photo.</span>
+              </div>
+              <!-- RGB PSNR from md_diverse/034/pred_flux_ord1–4.png and target.png, preserving known pixels. -->
+              <div id="inscription-steps" class="crop-picker" role="group"
+                aria-label="Show a full view of the inscription">
+                <button data-photo="flux_pred1" data-full-psnr="19.53" data-mask-psnr="15.28" aria-pressed="false">1
+                  reference<img loading="lazy" src="static/images/inscription/flux_zoom1.webp"
+                    alt="Distorted lettering"></button>
+                <button data-photo="flux_pred2" data-full-psnr="19.09" data-mask-psnr="14.84" aria-pressed="false">2
+                  references<img loading="lazy" src="static/images/inscription/flux_zoom2.webp"
+                    alt="The first word becomes clearer"></button>
+                <button data-photo="flux_pred3" data-full-psnr="20.21" data-mask-psnr="15.96" aria-pressed="false">3
+                  references<img loading="lazy" src="static/images/inscription/flux_zoom3.webp"
+                    alt="The letter shapes approach the original"></button>
+                <button data-photo="flux_pred4" data-full-psnr="21.24" data-mask-psnr="16.99" aria-pressed="true">4
+                  references<img loading="lazy" src="static/images/inscription/flux_zoom4.webp"
+                    alt="DEM DEUTSCHEN"></button>
+                <button data-photo="gt" aria-pressed="false">
+                  <span><i class="fa-solid fa-camera" aria-hidden="true"></i>Ground truth</span><img loading="lazy"
+                    src="static/images/inscription/gt_zoom.webp"
+                    alt="Original inscription reading DEM DEUTSCHEN"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="dessert">
+          <div class="content">
+            <p>Watch the pastries in the lower-right bowl. With one reference, WEAVE gives them rounded ends.
+              The second view reveals their flat edges. The third helps recover the folds where the pastries meet.</p>
+          </div>
+          <div class="inscription-grid" data-prefix="dessert-" data-title="Dessert tray">
+            <div>
+              <div class="inscription-inputs">
+                <figure>
+                  <button class="masked-photo" aria-label="Enlarge the masked input">
+                    <img loading="lazy" width="512" height="512" src="static/images/dessert-input.webp?v=2"
+                      alt="Dessert tray with the two bowls on the right partially masked">
+                    <img loading="lazy" class="query-mask" src="static/images/dessert-mask.webp" alt="">
+                  </button>
+                  <figcaption>Input</figcaption>
+                </figure>
+                <figure><a href="static/images/dessert-ref-1.webp"><img loading="lazy"
+                      src="static/images/dessert-ref-1.webp" alt="Dessert tray · Reference 1"></a>
+                  <figcaption>Ref 1</figcaption>
+                </figure>
+                <figure><a href="static/images/dessert-ref-2.webp"><img loading="lazy"
+                      src="static/images/dessert-ref-2.webp" alt="Dessert tray · Reference 2"></a>
+                  <figcaption>Ref 2</figcaption>
+                </figure>
+                <figure><a href="static/images/dessert-ref-3.webp"><img loading="lazy"
+                      src="static/images/dessert-ref-3.webp" alt="Dessert tray · Reference 3"></a>
+                  <figcaption>Ref 3</figcaption>
+                </figure>
+              </div>
+              <figure class="inscription-photo">
+                <a href="static/images/dessert-weave-3.webp?v=4">
+                  <img loading="lazy" width="512" height="512" src="static/images/dessert-weave-3.webp?v=4"
+                    alt="Dessert tray reconstructed with three references">
+                  <span class="pastry-box" aria-hidden="true"></span>
+                </a>
+                <div class="inscription-scores">
+                  <span>PSNR<sub>mask</sub> <strong class="mask-psnr">20.16 dB</strong></span>
+                  <span>PSNR <strong class="full-psnr">26.29 dB</strong></span>
+                </div>
+                <figcaption>WEAVE · 3 references</figcaption>
+              </figure>
+            </div>
+            <div class="inscription-crops">
+              <div class="crop-hint" hidden>
+                <button class="detail-playback" aria-controls="dessert-steps">Pause</button>
+                <span>Select a detail to pause and inspect the full photo.</span>
+              </div>
+              <!-- RealBench 17, seed 4, ordered references 0, 2, 3. Scores use the original 512 px mask. -->
+              <div id="dessert-steps" class="crop-picker" role="group" aria-label="Show a full view of the dessert tray">
+                <button data-photo="weave-1" data-mask-psnr="17.09" data-full-psnr="23.22" aria-pressed="false">
+                  1 reference<span class="pastry-detail"><img loading="lazy" width="512" height="512"
+                      src="static/images/dessert-weave-1.webp?v=4" alt=""></span></button>
+                <button data-photo="weave-2" data-mask-psnr="19.88" data-full-psnr="26.01" aria-pressed="false">
+                  2 references<span class="pastry-detail"><img loading="lazy" width="512" height="512"
+                      src="static/images/dessert-weave-2.webp?v=4" alt=""></span></button>
+                <button data-photo="weave-3" data-mask-psnr="20.16" data-full-psnr="26.29" aria-pressed="true">
+                  3 references<span class="pastry-detail"><img loading="lazy" width="512" height="512"
+                      src="static/images/dessert-weave-3.webp?v=4" alt=""></span></button>
+                <button data-photo="gt" aria-pressed="false">
+                  <span><i class="fa-solid fa-camera" aria-hidden="true"></i>Ground truth</span>
+                  <span class="pastry-detail"><img loading="lazy" width="512" height="512"
+                      src="static/images/dessert-gt.webp" alt=""></span></button>
+              </div>
             </div>
           </div>
         </div>
@@ -1111,16 +1185,16 @@
             <div class="generalization-grid">
               <div class="generalization-demo street" role="group" aria-label="Street portrait">
                 <div class="comparison" style="--split: 54%">
-                  <img loading="lazy" width="640" height="640" src="static/images/generalization/street-weave.jpg"
+                  <img loading="lazy" width="483" height="640" src="static/images/generalization/street-weave.webp"
                     alt="WEAVE reconstruction of the sleeve, watch and hand">
                   <div class="comparison-left">
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/street-completeme.jpg"
+                    <img loading="lazy" width="483" height="640" src="static/images/generalization/street-completeme.webp"
                       alt="Street portrait · CompleteMe">
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/street-leftrefill.jpg"
+                    <img loading="lazy" width="483" height="640" src="static/images/generalization/street-leftrefill.webp"
                       alt="Street portrait · LeftRefill" hidden>
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/street-masked-input.jpg"
+                    <img class="query-mask" loading="lazy" width="483" height="640" src="static/images/generalization/street-mask.webp"
                       alt="Street portrait · Masked input" hidden>
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/street-ground-truth.jpg"
+                    <img loading="lazy" width="483" height="640" src="static/images/generalization/street-ground-truth.webp"
                       alt="Street portrait · Ground truth" hidden>
                     <span class="photo-label">CompleteMe</span>
                   </div>
@@ -1129,8 +1203,8 @@
                   <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
                 </div>
                 <div class="example-options">
-                  <a class="example-reference" href="static/images/generalization/street-reference.jpg">
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/street-reference.jpg"
+                  <a class="example-reference" href="static/images/generalization/street-reference.webp">
+                    <img loading="lazy" width="512" height="494" src="static/images/generalization/street-reference.webp"
                       alt="A man in red shorts crouching on a city street">
                     <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
                   </a>
@@ -1144,16 +1218,16 @@
               </div>
               <div class="generalization-demo henley" role="group" aria-label="White shirt">
                 <div class="comparison" style="--split: 43%">
-                  <img loading="lazy" width="640" height="640" src="static/images/generalization/henley-weave.jpg"
+                  <img loading="lazy" width="451" height="640" src="static/images/generalization/henley-weave.webp"
                     alt="WEAVE reconstruction of the sleeve, arm and hand">
                   <div class="comparison-left">
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/henley-completeme.jpg"
+                    <img loading="lazy" width="451" height="640" src="static/images/generalization/henley-completeme.webp"
                       alt="White shirt · CompleteMe">
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/henley-leftrefill.jpg"
+                    <img loading="lazy" width="451" height="640" src="static/images/generalization/henley-leftrefill.webp"
                       alt="White shirt · LeftRefill" hidden>
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/henley-masked-input.jpg"
+                    <img class="query-mask" loading="lazy" width="451" height="640" src="static/images/generalization/henley-mask.webp"
                       alt="White shirt · Masked input" hidden>
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/henley-ground-truth.jpg"
+                    <img loading="lazy" width="451" height="640" src="static/images/generalization/henley-ground-truth.webp"
                       alt="White shirt · Ground truth" hidden>
                     <span class="photo-label">CompleteMe</span>
                   </div>
@@ -1162,8 +1236,8 @@
                   <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
                 </div>
                 <div class="example-options">
-                  <a class="example-reference" href="static/images/generalization/henley-reference.jpg">
-                    <img loading="lazy" width="640" height="640" src="static/images/generalization/henley-reference.jpg"
+                  <a class="example-reference" href="static/images/generalization/henley-reference.webp">
+                    <img loading="lazy" width="512" height="504" src="static/images/generalization/henley-reference.webp"
                       alt="A man sitting cross-legged in a white shirt">
                     <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
                   </a>
@@ -1330,14 +1404,14 @@
             <div class="generalization-grid">
               <div class="generalization-demo realestate10k" role="group" aria-label="Patio">
                 <div class="comparison" style="--split: 55%">
-                  <img loading="lazy" width="352" height="352" src="static/images/generalization/realestate10k-weave.jpg"
+                  <img loading="lazy" width="256" height="256" src="static/images/generalization/realestate10k-weave.webp"
                     alt="WEAVE reconstruction of the window and doorway">
                   <div class="comparison-left">
-                    <img loading="lazy" width="352" height="352" src="static/images/generalization/realestate10k-transfill.jpg"
+                    <img loading="lazy" width="256" height="256" src="static/images/generalization/realestate10k-transfill.webp"
                       alt="Patio · TransFill">
-                    <img loading="lazy" width="352" height="352" src="static/images/generalization/realestate10k-masked-input.jpg"
+                    <img class="query-mask" loading="lazy" width="256" height="256" src="static/images/generalization/realestate10k-mask.webp"
                       alt="Patio · Masked input" hidden>
-                    <img loading="lazy" width="352" height="352" src="static/images/generalization/realestate10k-ground-truth.jpg"
+                    <img loading="lazy" width="256" height="256" src="static/images/generalization/realestate10k-ground-truth.webp"
                       alt="Patio · Ground truth" hidden>
                     <span class="photo-label">TransFill</span>
                   </div>
@@ -1346,8 +1420,8 @@
                   <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
                 </div>
                 <div class="example-options">
-                  <a class="example-reference" href="static/images/generalization/realestate10k-reference.jpg">
-                    <img loading="lazy" width="352" height="352" src="static/images/generalization/realestate10k-reference.jpg"
+                  <a class="example-reference" href="static/images/generalization/realestate10k-reference.webp">
+                    <img loading="lazy" width="256" height="256" src="static/images/generalization/realestate10k-reference.webp"
                       alt="Patio and house viewed from a nearby camera position">
                     <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
                   </a>
@@ -1360,14 +1434,14 @@
               </div>
               <div class="generalization-demo window" role="group" aria-label="Sunlit room">
                 <div class="comparison" style="--split: 58%">
-                  <img loading="lazy" width="352" height="352" src="static/images/generalization/window-weave.jpg"
+                  <img loading="lazy" width="256" height="256" src="static/images/generalization/window-weave.webp"
                     alt="WEAVE reconstruction of the windows and snowy background">
                   <div class="comparison-left">
-                    <img loading="lazy" width="352" height="352" src="static/images/generalization/window-transfill.jpg"
+                    <img loading="lazy" width="256" height="256" src="static/images/generalization/window-transfill.webp"
                       alt="Sunlit room · TransFill">
-                    <img loading="lazy" width="352" height="352" src="static/images/generalization/window-masked-input.jpg"
+                    <img class="query-mask" loading="lazy" width="256" height="256" src="static/images/generalization/window-mask.webp"
                       alt="Sunlit room · Masked input" hidden>
-                    <img loading="lazy" width="352" height="352" src="static/images/generalization/window-ground-truth.jpg"
+                    <img loading="lazy" width="256" height="256" src="static/images/generalization/window-ground-truth.webp"
                       alt="Sunlit room · Ground truth" hidden>
                     <span class="photo-label">TransFill</span>
                   </div>
@@ -1376,8 +1450,8 @@
                   <span class="divider" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
                 </div>
                 <div class="example-options">
-                  <a class="example-reference" href="static/images/generalization/window-reference.jpg">
-                    <img loading="lazy" width="352" height="352" src="static/images/generalization/window-reference.jpg"
+                  <a class="example-reference" href="static/images/generalization/window-reference.webp">
+                    <img loading="lazy" width="256" height="256" src="static/images/generalization/window-reference.webp"
                       alt="A neighboring frame of the room with sunlight on the carpet">
                     <span>Reference <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
                   </a>

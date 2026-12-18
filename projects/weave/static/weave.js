@@ -5,43 +5,43 @@
   // MegaDepth IDs are the archived md_diverse directories in display order.
   const scenes = {
     milan: {
-      title: 'Milan Cathedral', counts: [3], split: 46,
+      title: 'Milan Cathedral', count: 3, split: 46,
       note: document.querySelector('#scene-note').textContent,
     },
     arch: { // 009
-      title: 'Arc de Triomphe', counts: [4], split: 48, dataset: 'MegaDepth',
+      title: 'Arc de Triomphe', count: 4, split: 48, dataset: 'MegaDepth',
       note: 'Follow the curve of the arch through the missing region. Look for the carved relief on the left pillar.',
     },
-    dessert: {
-      title: 'Dessert tray', counts: [1, 2, 3], split: 61,
-      note: 'Compare the three examples from the paper’s teaser. Look at the shape of the pastries in the lower-right bowl as you switch reference counts.',
+    petra: {
+      title: 'The Treasury at Petra', count: 4, split: 45,
+      note: 'The mask hides the upper half of the façade. Follow the columns up to the round pavilion between the two triangular pediments.',
     },
     venice: { // 021
-      title: 'Venice canal', counts: [4], split: 63, dataset: 'MegaDepth',
+      title: 'Venice canal', count: 4, split: 63, dataset: 'MegaDepth',
       note: 'A long stroke crosses the canal and hides a row of façades. Compare the windows on the right and their reflections in the water.',
     },
     horse: {
-      title: 'Horse sculpture', counts: [4], split: 34,
+      title: 'Horse sculpture', count: 4, split: 34,
       note: 'The lamp and framed print are visible in the input. Look at how the horse’s silhouette fits beneath the lamp.',
     },
     louvre: { // 005
-      title: 'The Louvre', counts: [4], split: 42, dataset: 'MegaDepth',
+      title: 'The Louvre', count: 4, split: 42, dataset: 'MegaDepth',
       note: 'Follow the roofline from the sky to the central pavilion. Look for the carved figures between the windows.',
     },
     trevi: { // 026
-      title: 'Trevi Fountain', counts: [4], split: 36, dataset: 'MegaDepth',
+      title: 'Trevi Fountain', count: 4, split: 36, dataset: 'MegaDepth',
       note: 'Look at the folds of the drapery on the central statue and the shadows between them.',
     },
     mural: { // 007
-      title: 'Artwork beneath an arch', counts: [4], split: 57, dataset: 'MegaDepth',
+      title: 'Artwork beneath an arch', count: 4, split: 57, dataset: 'MegaDepth',
       note: 'Two separate regions are missing. Drag across the figures at the bottom, then compare the gold background on the right.',
     },
     munich: { // 043
-      title: 'Munich skyline', counts: [4], split: 67, dataset: 'MegaDepth',
+      title: 'Munich skyline', count: 4, split: 67, dataset: 'MegaDepth',
       note: 'The twin towers on the left are visible in the input. The mask covers the spire on the right and the rooftops around it.',
     },
     skyline: { // RealBench 18
-      title: 'Manhattan skyline', counts: [3], split: 32,
+      title: 'Manhattan skyline', count: 3, split: 32,
       note: 'The three views look past a rooftop railing. Follow the rows of windows on the stone tower and the dark glass building beside it.',
     },
   };
@@ -53,9 +53,7 @@
   const maskedInput = document.querySelector('#masked-input');
   const prediction = document.querySelector('#prediction');
   const completion = document.querySelector('#completion');
-  const counts = document.querySelector('#counts');
   const references = document.querySelector('.references');
-  let current = 'milan';
 
   function setupDivider(frame) {
     const range = frame.querySelector('input[type="range"]');
@@ -95,24 +93,9 @@
     });
   }
 
-  function showPrediction(count) {
-    const title = scenes[current].title;
-    const file = current + '-weave-' + count + '.webp';
-    const versions = {'horse-weave-4.webp': '?v=2', 'dessert-weave-1.webp': '?v=3'};
-    prediction.src = images + file + (versions[file] || '');
-    prediction.alt = title + ' reconstructed by WEAVE with ' + count + (count === 1 ? ' reference' : ' references');
-    renderCompletion(prediction.src);
-    [...references.children].forEach((link, index) => {
-      link.classList.toggle('unused', index >= count);
-      link.querySelector('img').alt = title + ', reference ' + (index + 1) + (index >= count ? ' (unused)' : '');
-    });
-  }
-
-  // Composite the raw MegaDepth runs at native resolution before scaling.
-  // Only the prediction supplies pixels inside the white part of the mask.
+  // Use the same input pixels on both sides of every preview divider.
   async function renderCompletion(src) {
     completion.hidden = true;
-    if (scenes[current].dataset !== 'MegaDepth') return;
     try {
       await Promise.all([mask.decode(), maskedInput.decode(), prediction.decode()]);
     } catch {
@@ -131,9 +114,8 @@
   }
 
   function loadScene(name) {
-    current = name;
     const scene = scenes[name];
-    const total = scene.counts[scene.counts.length - 1];
+    const total = scene.count;
     document.querySelector('#dataset').textContent = scene.dataset || 'RealBench';
     document.querySelector('#scene-title').textContent = scene.title;
     document.querySelector('#scene-note').textContent = scene.note;
@@ -143,114 +125,138 @@
     mask.src = images + name + '-mask.webp';
     updateSplit('Masked input');
 
-    counts.hidden = scene.counts.length === 1;
-    counts.replaceChildren(...scene.counts.map(count => {
-      const button = document.createElement('button');
-      button.textContent = count;
-      button.setAttribute('aria-label', count + (count === 1 ? ' reference' : ' references'));
-      button.setAttribute('aria-pressed', String(count === total));
-      return button;
-    }));
+    prediction.src = images + name + '-weave-' + total + '.webp' + (name === 'horse' ? '?v=2' : '');
+    prediction.alt = scene.title + ' reconstructed by WEAVE with ' + total + ' references';
+    renderCompletion(prediction.src);
     references.replaceChildren(...Array.from({length: total}, (_, i) => {
       const link = document.createElement('a');
       link.href = images + name + '-ref-' + (i + 1) + '.webp';
       const photo = new Image();
       photo.src = link.href;
+      photo.alt = scene.title + ', reference ' + (i + 1);
       link.append(photo);
       return link;
     }));
-    showPrediction(total);
   }
 
-  choose(counts, button => showPrediction(Number(button.textContent)));
   choose(document.querySelector('.scene-picker'), button => loadScene(button.dataset.scene));
-  loadScene(current);
+  loadScene('milan');
 
-  const crops = document.querySelector('.crop-picker');
-  const fullPhoto = document.querySelector('.inscription-photo');
-  const playback = document.querySelector('#playback');
-  const steps = [...crops.children];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = !reducedMotion.matches;
-  let inView = false;
-  let timer;
-  let step = -1;
 
-  // Stack the lazy-loaded views so the full image and its crop fade together.
-  const template = fullPhoto.querySelector('a');
-  const slides = new Map();
-  for (const button of steps) {
-    const slide = template.cloneNode(true);
-    const photo = slide.querySelector('img');
-    slide.href = photo.src = images + 'inscription/' + button.dataset.photo + '.webp';
-    photo.alt = 'Reichstag façade · ' + button.textContent.trim();
-    slide.querySelector('.inscription-detail').src = button.querySelector('img').src;
-    slide.inert = true;
-    slides.set(button, slide);
-  }
-  template.replaceWith(...slides.values());
-  let activeSlide;
+  // Only cycle through predictions. Ground truth is available for manual inspection.
+  function setupCycle(picker, playback, viewport, show) {
+    const steps = [...picker.querySelectorAll('button:not([data-photo="gt"])')];
+    let playing = !reducedMotion.matches;
+    let inView = false;
+    let timer;
+    let index = 0;
 
-  function showInscription(button) {
-    step = steps.indexOf(button);
-    const truth = button.dataset.photo === 'gt';
-    const slide = slides.get(button);
-    if (activeSlide === slide) return;
-    if (activeSlide) {
-      activeSlide.inert = true;
-      if (!reducedMotion.matches) {
-        activeSlide.animate([{opacity: 1, zIndex: 1}, {opacity: 0, zIndex: 1}],
-          {duration: 400, easing: 'ease-in-out'});
+    function select(button) {
+      index = steps.indexOf(button);
+      markSelected(picker, button);
+      show(button, index);
+    }
+    function advance() {
+      select(steps[(index + 1) % steps.length]);
+    }
+    function update() {
+      clearInterval(timer);
+      playback.textContent = playing ? 'Pause' : 'Play';
+      if (playing && inView && !document.hidden) {
+        timer = setInterval(advance, 2000);
       }
     }
-    slide.getAnimations().forEach(animation => animation.cancel());
-    slide.inert = false;
-    activeSlide = slide;
-    fullPhoto.querySelector('figcaption').textContent = truth ? 'Ground truth' : 'WEAVE · ' + button.textContent.trim();
-    fullPhoto.querySelector('.inscription-scores').hidden = truth;
-    document.querySelector('#full-psnr').textContent = truth ? '—' : button.dataset.fullPsnr + ' dB';
-    document.querySelector('#mask-psnr').textContent = truth ? '—' : button.dataset.maskPsnr + ' dB';
-    document.querySelectorAll('.inscription-inputs figure').forEach((figure, i) => {
-      figure.classList.toggle('unused', i > step + 1);
+    function pause() {
+      playing = false;
+      update();
+    }
+    playback.addEventListener('click', () => {
+      playing = !playing;
+      if (playing && index < 0) advance();
+      if (playing && !inView) viewport.scrollIntoView({block: 'center'});
+      update();
     });
+    choose(picker, button => {
+      pause();
+      select(button);
+    });
+    select(steps[0]);
+    update();
+    document.addEventListener('visibilitychange', update);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .5;
+      update();
+    }, {threshold: .5}).observe(viewport);
+    return pause;
   }
 
-  function advanceInscription() {
-    const next = steps[(step + 1) % steps.length];
-    markSelected(crops, next);
-    showInscription(next);
-  }
-
-  function updatePlayback() {
-    clearInterval(timer);
-    playback.textContent = playing ? 'Pause' : 'Play';
-    if (playing && inView && !document.hidden) {
-      timer = setInterval(advanceInscription, 2000);
+  const detailPicker = document.querySelector('.detail-picker');
+  function selectDetail(button) {
+    for (const option of detailPicker.children) {
+      document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
     }
   }
-  playback.addEventListener('click', () => {
-    playing = !playing;
-    if (playing && !inView) fullPhoto.scrollIntoView({block: 'center'});
-    updatePlayback();
-  });
-  choose(crops, button => {
-    playing = false;
-    updatePlayback();
-    showInscription(button);
-  });
-  document.querySelector('#crop-hint').hidden = false;
-  advanceInscription();
-  document.addEventListener('visibilitychange', updatePlayback);
-  new IntersectionObserver(([entry]) => {
-    inView = entry.intersectionRatio >= .5;
-    updatePlayback();
-  }, {threshold: .5}).observe(fullPhoto);
+  choose(detailPicker, selectDetail);
+  selectDetail(detailPicker.firstElementChild);
 
+  document.querySelectorAll('.inscription-grid').forEach(grid => {
+    const crops = grid.querySelector('.crop-picker');
+    const fullPhoto = grid.querySelector('.inscription-photo');
+    const template = fullPhoto.querySelector('a');
+    const slides = new Map();
+    for (const button of crops.children) {
+      const slide = template.cloneNode(true);
+      const photo = slide.querySelector('img');
+      const zoom = slide.querySelector('.inscription-detail');
+      const preview = button.querySelector('img');
+      // Dessert uses a CSS crop of the full frame. The inscription has separate close-ups.
+      slide.href = photo.src = zoom
+        ? images + grid.dataset.prefix + button.dataset.photo + '.webp?v=2'
+        : preview.src;
+      photo.alt = grid.dataset.title + ' · ' + button.textContent.trim();
+      if (zoom) zoom.src = preview.src;
+      slide.inert = true;
+      slide.classList.toggle('ground-truth', button.dataset.photo === 'gt');
+      slides.set(button, slide);
+    }
+    template.replaceWith(...slides.values());
+    let activeSlide;
+    function showDetail(button, index) {
+      const slide = slides.get(button);
+      if (activeSlide === slide) return;
+      if (activeSlide) {
+        activeSlide.inert = true;
+        if (!reducedMotion.matches) {
+          activeSlide.animate([{opacity: 1, zIndex: 1}, {opacity: 0, zIndex: 1}],
+            {duration: 400, easing: 'ease-in-out'});
+        }
+      }
+      slide.getAnimations().forEach(animation => animation.cancel());
+      slide.inert = false;
+      activeSlide = slide;
+      const truth = button.dataset.photo === 'gt';
+      fullPhoto.querySelector('figcaption').textContent = truth ? 'Ground truth' : 'WEAVE · ' + button.textContent.trim();
+      fullPhoto.querySelector('.inscription-scores').hidden = truth;
+      fullPhoto.querySelector('.full-psnr').textContent = truth ? '—' : button.dataset.fullPsnr + ' dB';
+      fullPhoto.querySelector('.mask-psnr').textContent = truth ? '—' : button.dataset.maskPsnr + ' dB';
+      grid.querySelectorAll('.inscription-inputs figure').forEach((figure, i) => {
+        figure.classList.toggle('unused', i > index + 1);
+      });
+    }
+    grid.querySelector('.crop-hint').hidden = false;
+    const pause = setupCycle(crops, grid.querySelector('.detail-playback'), fullPhoto, showDetail);
+    grid.addEventListener('click', event => {
+      if (event.target.closest('a, .masked-photo')) pause();
+    });
+  });
+
+  document.querySelector('.warp-controls').hidden = false;
   const views = document.querySelector('.warp-picker');
-  choose(views, button => {
-    const view = [...views.children].indexOf(button) + 1;
-    const raw = document.querySelector('#raw');
-    const warp = document.querySelector('#warp');
+  const raw = document.querySelector('#raw');
+  const warp = document.querySelector('#warp');
+  setupCycle(views, document.querySelector('#warp-playback'), document.querySelector('.warp-grid'), (_, index) => {
+    const view = index + 1;
     raw.src = images + 'horse-ref-' + view + '.webp';
     raw.alt = 'Horse sculpture, view ' + view;
     warp.src = images + 'horse-warp-' + view + '.webp';
@@ -439,10 +445,6 @@
     const link = event.target.closest('main a[href*=".webp"], main a[href$=".jpg"], .masked-photo');
     if (!link || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (link.closest('#inscription')) {
-      playing = false;
-      updatePlayback();
-    }
     const frame = dialog.querySelector('.lightbox-photo');
     const image = link.querySelector('img').cloneNode();
     image.loading = 'eager';
