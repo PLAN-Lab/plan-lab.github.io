@@ -47,7 +47,8 @@
       "doi": "",
       "links": {
         "website": "/projects/weave/",
-        "paper": "/projects/weave/static/weave.pdf",
+        "paper": "https://arxiv.org/pdf/2612.31360",
+        "arxiv": "https://arxiv.org/abs/2612.31360",
         "code": "",
         "video": "",
         "data": ""
