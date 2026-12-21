@@ -300,9 +300,9 @@
       "avatar": "assets/images/team/kiet-nguyen.webp",
       "email": "kietan2@illinois.edu",
       "github": "https://github.com/kanguyen-vn",
-      "website": "",
-      "linkedin": "",
-      "googleScholar": "https://scholar.google.com/citations?user=ECznem4AAAAJ",
+      "website": "https://kiet.here/",
+      "linkedin": "https://www.linkedin.com/in/kanguyen-vn/",
+      "googleScholar": "https://scholar.google.com/citations?user=Lv_qA9gAAAAJ",
       "twitter": "",
       "bio": "Kiet A. Nguyen is a Computer Science Ph.D. student at the University of Illinois Urbana-Champaign (Fall 2024 - present). His research interests include vision-language models, visual grounding (e.g., pixel-level segmentation), and multi-image image understanding, generation, and editing. He has industry research experience as an Applied Scientist Intern at Amazon Science and a Machine Learning Research Intern at Netflix, with work spanning diffusion-based image generation and multi-image reference-guided image completion. Outside research, he enjoys baking, reading, and attempting to make various types of art (musical, visual, and/or literary)."
     },
