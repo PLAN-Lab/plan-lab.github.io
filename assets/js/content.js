@@ -178,7 +178,7 @@
   }
 
   async function getNews() {
-    const data = await loadJson('assets/data/news.json?v=20261222-large');
+    const data = await loadJson('assets/data/news.json?v=20261222-figures');
     const items = Array.isArray(data.news) ? data.news.slice() : [];
     items.sort((a, b) => newsDateValue(b) - newsDateValue(a));
     return items;
