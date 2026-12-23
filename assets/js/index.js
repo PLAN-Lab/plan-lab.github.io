@@ -32,30 +32,29 @@
   }
 
   function buildVidCard(pub) {
-    const card = document.createElement('div');
+    const card = document.createElement('a');
     card.className = 'vid-card';
-    card.addEventListener('click', () => {
-      window.location.href = `publications.html#pub-${pub.id}`;
-    });
+    card.href = `publications.html#pub-${pub.id}`;
+    card.dataset.project = pub.projectName || '';
 
     const inner = document.createElement('div');
     inner.className = 'vid-card-inner';
+    // The caption already names the project. Keep the descriptive title above the figure.
+    const title = document.createElement('p');
+    title.className = 'vid-card-title';
+    const fullTitle = String(pub.title || '').trim();
+    const prefix = `${pub.projectName}:`;
+    title.textContent = fullTitle.startsWith(prefix) ? fullTitle.slice(prefix.length).trim() : fullTitle;
+    if (title.textContent) inner.appendChild(title);
+
     const cardCover = pub.cardCover || pub.cover;
     if (cardCover) {
       const img = document.createElement('img');
       img.className = 'vid-card-img';
-      img.alt = cardTitle(pub);
+      img.alt = pub.cardCoverAlt || (!pub.cardCover && pub.coverAlt) || '';
       img.decoding = 'async';
       img.loading = 'lazy';
-      const tagOrientation = () => {
-        if (!img.naturalWidth || !img.naturalHeight) return;
-        img.classList.add(
-          img.naturalHeight > img.naturalWidth ? 'is-portrait' : 'is-landscape'
-        );
-      };
-      img.addEventListener('load', tagOrientation);
       img.src = cardCover;
-      if (img.complete) tagOrientation();
       inner.appendChild(img);
     }
     card.appendChild(inner);
@@ -128,10 +127,11 @@
 	    const pubs = (await window.PLANContent.getPublications()).slice().sort(byDateDesc);
 	    const pubById = new Map(pubs.map((p) => [p.id, p]));
 	    const featuredIds = [
+	      '2026-Yu-coda', // CoDA
+	      '2026-Yuan-dextacwam', // DexTacWAM
+	      '2026-Xiong-wddq', // WDDQ
 	      '2026-Shen-phantom-latent-physics-video', // PHANTOM
 	      '2025-Liu-palm-progress-aware', // PALM
-	      '2026-Susladkar-best-of-both-worlds-unidflow', // UniDFlow
-	      '2026-Yu-dreampartgen-semantically-grounded-part', // DreamPartGen
 	    ];
 
 	    const featured = featuredIds.map((id) => pubById.get(id)).filter(Boolean);

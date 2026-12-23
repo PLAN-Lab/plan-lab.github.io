@@ -316,7 +316,7 @@
       // Allow the news entry to add a note on top of the publication record.
       return entry.note ? Object.assign({}, pub, { newsNote: entry.note }) : pub;
     }
-    return entry; // inline paper object
+    return window.PLANContent.withAuthorContributions(entry);
   }
 
   function buildPaperCard(paper) {

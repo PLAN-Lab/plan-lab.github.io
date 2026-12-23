@@ -9,9 +9,9 @@
         "Ying Shen",
         "Ismini Lourentzou"
       ],
-      "year": 2026,
+      "year": 2027,
       "date": "2026-12-03",
-      "venue": "arXiv",
+      "venue": "International Conference on Learning Representations",
       "type": "paper",
       "cover": "projects/wddq/static/images/teaser.webp",
       "doi": "10.48550/arXiv.2612.06312",
@@ -23,7 +23,7 @@
         "data": "https://huggingface.co/PLAN-Lab/WDDQ",
         "arxiv": "https://arxiv.org/abs/2612.06312"
       },
-      "venueAbbr": "arXiv",
+      "venueAbbr": "ICLR 2027",
       "coverAlt": "WDDQ architecture and Minecraft world model overview",
       "pinned": true,
       "pinnedOrder": 1
@@ -179,9 +179,9 @@
         "Fan Wang",
         "Ismini Lourentzou"
       ],
-      "year": 2026,
+      "year": 2027,
       "date": "2026-10-15",
-      "venue": "arXiv",
+      "venue": "International Conference on Learning Representations",
       "type": "paper",
       "cover": "assets/images/publications/coda.webp",
       "doi": "10.48550/arXiv.2610.22362",
@@ -192,9 +192,11 @@
         "video": "",
         "data": ""
       },
-      "venueAbbr": "arXiv",
+      "venueAbbr": "ICLR 2027",
       "pinned": true,
-      "pinnedOrder": 2
+      "pinnedOrder": 2,
+      "cardCover": "projects/coda/static/images/teaser.webp",
+      "cardCoverAlt": "An embodied scene generator and an action policy share records of tasks and their difficulty."
     },
     {
       "id": "2026-Yuan-dextacwam",
@@ -230,7 +232,9 @@
       "jointSeniorAuthors": [
         "Ismini Lourentzou",
         "Wei Zhan"
-      ]
+      ],
+      "cardCover": "assets/images/cards/dextacwam.webp",
+      "cardCoverAlt": "Visuo-tactile training, the model architecture, and real-world dexterous manipulation results."
     },
     {
       "id": "2026-Yu-silsa-sliding-window-slice-latents",
@@ -366,9 +370,9 @@
         "Peter Stone",
         "Marco Pavone"
       ],
-      "year": 2026,
+      "year": 2027,
       "date": "2026-09-29",
-      "venue": "arXiv",
+      "venue": "International Conference on Learning Representations",
       "type": "paper",
       "cover": "assets/images/publications/libero-max.webp",
       "doi": "10.48550/arXiv.2609.36518",
@@ -379,7 +383,11 @@
         "video": "",
         "data": ""
       },
-      "venueAbbr": "arXiv"
+      "venueAbbr": "ICLR 2027",
+      "jointFirstAuthors": [
+        "Yunbei Zhang",
+        "Zijian Jin"
+      ]
     },
     {
       "id": "2026-Juvekar-editvid-one-editor-many-edits",
@@ -577,7 +585,8 @@
         "data": ""
       },
       "cardCover": "assets/images/cards/palmteaser.webp",
-      "venueAbbr": "CVPR 2026"
+      "venueAbbr": "CVPR 2026",
+      "cardCoverAlt": "The policy uses future visual subgoals and action progress to guide a robot through a multi-step task."
     },
     {
       "id": "2026-Shen-phantom-latent-physics-video",
@@ -603,7 +612,8 @@
         "data": ""
       },
       "cardCover": "assets/images/cards/phantom.webp",
-      "venueAbbr": "CVPR 2026"
+      "venueAbbr": "CVPR 2026",
+      "cardCoverAlt": "Video generation with visual and physical predictions, with examples of point-force control."
     },
     {
       "id": "2026-Susladkar-pyratok-language-aligned",
@@ -1598,9 +1608,9 @@
         "James Matthew Rehg",
         "Ismini Lourentzou"
       ],
-      "year": 2026,
+      "year": 2027,
       "date": "2026-06-30",
-      "venue": "arXiv",
+      "venue": "International Conference on Learning Representations",
       "type": "paper",
       "cover": "assets/images/publications/cogniroute.webp",
       "doi": "10.48550/arXiv.2606.20970",
@@ -1611,7 +1621,7 @@
         "video": "",
         "data": ""
       },
-      "venueAbbr": "arXiv"
+      "venueAbbr": "ICLR 2027"
     },
     {
       "id": "2026-Li-toward-cognitive-supersensing-multimodal-llm",

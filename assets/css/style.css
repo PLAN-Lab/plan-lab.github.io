@@ -400,65 +400,85 @@ body {
         .intro-text-block p { font-size: var(--text-xl); color: var(--text-secondary); line-height: var(--lh-normal); }
 
         .vid-card {
-            position: relative; 
-            width: 100%; 
-            max-width: 1400px; 
-            height: 100%; 
+            display: block;
+            position: relative;
+            width: min(80vw, 120vh, 1400px);
+            height: min(100%, 52vw, 900px);
             flex-shrink: 0;
-            border-radius: 40px; 
-            perspective: 1000px; 
-            cursor: pointer;
+            container-type: inline-size;
+            border-radius: 40px;
+            text-decoration: none;
         }
         .vid-card-inner {
-            position: relative; 
-            width: 100%; 
-            height: 100%; 
-            border-radius: 40px; 
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.12); 
-            background: #ffffff;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.5); 
+            display: grid;
+            grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+            place-items: center;
+            gap: 1.25cqw;
+            width: 100%;
+            height: 100%;
+            /* Leave the entire figure visible above the floating caption. */
+            padding: 2.5cqw 2.65cqw 11.2cqw;
+            border-radius: inherit;
+            background: #fff;
+            border: 1px solid transparent;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
             transition: border-color 0.3s;
         }
-	        .vid-card:hover .vid-card-inner { border-color: var(--accent-orange); }
-		        .vid-card-img {
-		            position: absolute;
-		            inset: 3%;
-		            width: 94%;
-		            height: 94%;
-		            display: block;
-		            object-fit: contain;
-		            object-position: center;
-		            transition: filter 0.3s;
-		        }
-		        .vid-card-img.is-portrait {
-		            object-fit: contain;
-		        }
+        .vid-card:hover .vid-card-inner { border-color: var(--accent-orange); }
+        .vid-card:focus-visible { outline: 3px solid var(--accent-orange); outline-offset: 4px; }
+        .vid-card-title {
+            color: var(--bg-color);
+            font-size: 3.17cqw;
+            font-weight: 700;
+            text-align: center;
+            text-wrap: balance;
+            line-height: 1.2;
+        }
+        .vid-card-img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            min-width: 0;
+            min-height: 0;
+            object-fit: contain;
+        }
+        /* The original PHANTOM poster includes a masthead above its three panels. */
+        .vid-card[data-project="Phantom"] .vid-card-img {
+            clip-path: polygon(0 11%, 11.5% 11%, 11.5% 8.4%, 100% 8.4%, 100% 100%, 0 100%);
+            transform: translateY(-4.2%);
+        }
+        .vid-card[data-project="Phantom"] h3 { text-transform: uppercase; }
 
-        .vid-card-caption { 
-            position: absolute; 
-            bottom: -30px; 
-            left: 50%; 
-            transform: translateX(-50%);
-            z-index: 10; 
-            width: 60%; 
-            pointer-events: none; 
+        .vid-card-caption {
+            position: absolute;
+            bottom: -3.4cqw;
+            left: 18%;
+            width: 64%;
+            z-index: 10;
+            pointer-events: none;
         }
         .caption-box {
-            background: rgba(11, 26, 51, 0.8); 
-            backdrop-filter: blur(20px); 
-            padding: 30px 40px;
-            border-radius: 20px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 12.7cqw;
+            padding: 0 3.7cqw;
+            gap: 0.9cqw;
+            background: rgba(11, 26, 51, 0.94);
+            backdrop-filter: blur(20px);
+            border-radius: 2cqw;
             border: 1px solid rgba(255,255,255,0.15);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             transition: transform 0.3s, background 0.3s;
         }
-        .vid-card:hover .caption-box { 
-            background: rgba(11, 26, 51, 0.95); 
-            transform: translateY(-5px); 
+        .vid-card:hover .caption-box {
+            background: rgba(11, 26, 51, 0.98);
+            transform: translateY(-5px);
         }
-        .caption-box h3 { font-size: var(--text-9xl); color: white; margin-bottom: 10px; line-height: 1; }
-        .caption-box p { font-size: var(--text-3xl); color: var(--accent-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        .caption-box h3 { font-size: 5.33cqw; color: white; line-height: 1; }
+        .caption-box p { font-size: 2.41cqw; color: var(--accent-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; line-height: 1.2; }
 
         /* --- UPDATED VIEW ALL CARD STYLES --- */
         .view-all-wrapper {
@@ -582,44 +602,33 @@ body {
 
             .vid-card {
                 width: 100%;
-                max-width: 440px;
+                max-width: 560px;
                 height: auto;
-                flex-shrink: 0;
-                margin-left: 0;
-                margin-right: auto;
-            }
-
-            .vid-card-inner {
-                height: 220px;
+                margin: 0 auto 18px;
                 border-radius: 24px;
             }
-
-            .vid-card-caption {
-                position: absolute;
-                left: 0%;
-                transform: translateX(-5%);
-                bottom: 10px;
-                width: calc(100% - 32px);
-                margin-top: 0;
-                pointer-events: none;
+            .vid-card-inner {
+                grid-template-rows: auto auto;
+                height: auto;
+                gap: 12px;
+                padding: 18px 12px 64px;
             }
-
+            .vid-card-title { font-size: clamp(1rem, 4cqw, 1.35rem); }
+            .vid-card-img { width: 100%; max-height: none; }
+            .vid-card-caption {
+                bottom: -16px;
+                left: 8%;
+                width: 84%;
+            }
             .caption-box {
-                padding: 12px 14px;
+                height: 70px;
+                padding: 0 14px;
                 border-radius: 14px;
                 text-align: center;
             }
+            .caption-box h3 { font-size: var(--text-2xl); }
+            .caption-box p { font-size: var(--text-sm); letter-spacing: 1px; }
 
-            .caption-box h3 {
-                font-size: var(--text-2xl);
-                margin-bottom: 0.3rem;
-            }
-
-            .caption-box p {
-                font-size: var(--text-sm);
-                letter-spacing: 1px;
-            }
-            
             .view-all-wrapper {
                 width: 100%;
                 max-width: 440px;

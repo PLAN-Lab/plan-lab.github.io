@@ -1,6 +1,116 @@
 {
   "news": [
     {
+      "id": "2027-iclr-papers",
+      "date": "2026-12",
+      "title": "9 papers at ICLR 2027!",
+      "description": "Congratulations to our students and collaborators on nine accepted papers! See you in San Francisco.",
+      "cardImage": "assets/images/news/iclr-2027.webp",
+      "papers": [
+        {
+          "pubId": "2026-Xiong-wddq"
+        },
+        {
+          "projectName": "AdaCraft",
+          "title": "AdaCraft: Evolving Reliable Skills for Articulated 3D Generation",
+          "authors": [
+            "Tianjiao Yu",
+            "Zhilin Ou",
+            "Vincent Pun",
+            "Ismini Lourentzou"
+          ],
+          "venueAbbr": "ICLR 2027",
+          "year": 2027,
+          "cover": "assets/images/news/iclr-2027-adacraft.webp"
+        },
+        {
+          "pubId": "2026-Yu-coda"
+        },
+        {
+          "pubId": "2026-Shen-cogniroute-learning-to-route-social-evidence"
+        },
+        {
+          "pubId": "2027-Nguyen-weave"
+        },
+        {
+          "projectName": "CoUPLe",
+          "title": "CoUPLe: Continuous Flow Unifying Pixels and Language",
+          "authors": [
+            "Onkar Kishor Susladkar",
+            "Xiaochen Zhao",
+            "Jie An",
+            "Tushar Prakash",
+            "Kiet A. Nguyen",
+            "Zihan Ding",
+            "Xu Han",
+            "Tiancheng Zhi",
+            "Zenan Li",
+            "Lun Huang",
+            "Shen Sang",
+            "Linjie Luo",
+            "Ismini Lourentzou"
+          ],
+          "jointSeniorAuthors": [
+            "Linjie Luo",
+            "Ismini Lourentzou"
+          ],
+          "venueAbbr": "ICLR 2027",
+          "year": 2027,
+          "cover": "assets/images/news/iclr-2027-couple.webp"
+        },
+        {
+          "projectName": "VOLT",
+          "title": "VOLT: 3D Medical Foundation Model for Volumetric Latent Tokenization",
+          "authors": [
+            "Gayatri Deshmukh",
+            "Onkar Kishor Susladkar",
+            "Kiet A. Nguyen",
+            "Muntasir Wahed",
+            "Halil Ertugrul Aktas",
+            "Gorkem Durak",
+            "Ismini Lourentzou",
+            "Ulas Bagci"
+          ],
+          "jointFirstAuthors": [
+            "Gayatri Deshmukh",
+            "Onkar Kishor Susladkar"
+          ],
+          "correspondingAuthors": [
+            "Ismini Lourentzou",
+            "Ulas Bagci"
+          ],
+          "links": {
+            "website": "https://bagcilab.com/volt/",
+            "paper": "https://arxiv.org/pdf/2612.17316"
+          },
+          "venueAbbr": "ICLR 2027",
+          "year": 2027,
+          "cover": "assets/images/news/iclr-2027-volt.webp"
+        },
+        {
+          "projectName": "SWE-RedAgent",
+          "title": "SWE-RedAgent: Adaptive Red-Teaming of Coding Agents via Utility-Preserving Vulnerability Injection",
+          "authors": [
+            "Haoyu Zhai",
+            "Xinzhuo Li",
+            "Xiaona Zhou",
+            "Zhe Wang",
+            "Yifeng Ding",
+            "Nirav Diwan",
+            "Ismini Lourentzou",
+            "Lingming Zhang",
+            "Gang Wang"
+          ],
+          "venueAbbr": "ICLR 2027",
+          "year": 2027,
+          "cover": "assets/images/news/iclr-2027-swe-redagent.webp"
+        },
+        {
+          "pubId": "2026-Zhang-libero-max"
+        }
+      ]
+    },
+    {
       "id": "2026-neurips-papers",
       "date": "2026-09",
       "title": "5 papers at NeurIPS 2026!",

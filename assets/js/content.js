@@ -173,12 +173,12 @@
   }
 
   async function getPublications() {
-    const data = await loadJson('assets/data/publications.json?v=20261220-weave-arxiv');
+    const data = await loadJson('assets/data/publications.json?v=20261222-iclr');
     return (data.publications || []).map(withAuthorContributions);
   }
 
   async function getNews() {
-    const data = await loadJson('assets/data/news.json');
+    const data = await loadJson('assets/data/news.json?v=20261222-iclr');
     const items = Array.isArray(data.news) ? data.news.slice() : [];
     items.sort((a, b) => newsDateValue(b) - newsDateValue(a));
     return items;
