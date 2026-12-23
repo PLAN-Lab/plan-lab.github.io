@@ -313,22 +313,122 @@
         console.warn('[PLAN news] Unknown pubId in news.json:', entry.pubId);
         return null;
       }
-      // Allow the news entry to add a note on top of the publication record.
-      return entry.note ? Object.assign({}, pub, { newsNote: entry.note }) : pub;
+      // News-specific presentation never changes the publication record.
+      return { ...pub, newsNote: entry.note, figure: entry.figure };
     }
     return window.PLANContent.withAuthorContributions(entry);
   }
 
-  function buildPaperCard(paper) {
+  // Keep ordinary image links usable when the browser has no native dialog.
+  function setupFigureViewer() {
+    const dialog = document.querySelector('.news-figure-viewer');
+    if (!dialog || typeof dialog.showModal !== 'function') return null;
+    const pane = dialog.querySelector('.figure-viewport');
+    const image = pane.querySelector('img');
+    const smaller = dialog.querySelector('[data-zoom="out"]');
+    const larger = dialog.querySelector('[data-zoom="in"]');
+    const levels = [1, 1.5, 2, 3, 4, 6, 8];
+    let level = 0;
+    let ratio = 1;
+
+    // Preserve the point being inspected when changing magnification.
+    function zoom(next, pointer) {
+      const before = image.getBoundingClientRect();
+      const frame = pane.getBoundingClientRect();
+      const x = pointer ? pointer.clientX - frame.left : pane.clientWidth / 2;
+      const y = pointer ? pointer.clientY - frame.top : pane.clientHeight / 2;
+      const u = before.width ? (x + frame.left - before.left) / before.width : 0.5;
+      const v = before.height ? (y + frame.top - before.top) / before.height : 0.5;
+      level = Math.max(0, Math.min(next, levels.length - 1));
+      const fit = Math.min(pane.clientWidth, pane.clientHeight * ratio);
+      image.style.width = Math.floor(fit * levels[level]) + 'px';
+      pane.scrollLeft = image.offsetWidth * u - x;
+      pane.scrollTop = image.offsetHeight * v - y;
+      smaller.disabled = level === 0;
+      larger.disabled = level === levels.length - 1;
+      image.classList.toggle('is-zoomed', level > 0);
+    }
+
+    smaller.onclick = () => zoom(level - 1);
+    larger.onclick = () => zoom(level + 1);
+    dialog.querySelector('[data-zoom="fit"]').onclick = () => zoom(0);
+    dialog.querySelector('.figure-close').onclick = () => dialog.close();
+    dialog.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === '+' || event.key === '=') zoom(level + 1);
+      if (event.key === '-') zoom(level - 1);
+      if (event.key === '0') zoom(0);
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || event.target === pane) dialog.close();
+    });
+    window.addEventListener('resize', () => { if (dialog.open) zoom(level); });
+
+    // Touch and trackpad scrolling are native. Also support dragging with a mouse.
+    let drag = null;
+    let moved = false;
+    image.onpointerdown = (event) => {
+      moved = false;
+      if (!level || event.pointerType !== 'mouse' || event.button !== 0) return;
+      drag = { x: event.clientX, y: event.clientY, left: pane.scrollLeft, top: pane.scrollTop };
+      image.setPointerCapture(event.pointerId);
+    };
+    image.onpointermove = (event) => {
+      if (!drag) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!moved && Math.hypot(dx, dy) < 4) return;
+      moved = true;
+      pane.scrollLeft = drag.left - dx;
+      pane.scrollTop = drag.top - dy;
+    };
+    image.onlostpointercapture = () => { drag = null; };
+    image.onclick = (event) => {
+      if (!moved) zoom(level ? 0 : 2, event);
+    };
+
+    return (event, paper, thumb) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.querySelector('#figure-name').textContent = paper.projectName || paper.title;
+      ratio = paper.figure.width / paper.figure.height;
+      image.width = paper.figure.width;
+      image.height = paper.figure.height;
+      image.alt = thumb.alt;
+      image.src = thumb.src;
+      dialog.showModal();
+      zoom(0);
+      // On phones a fitted image is barely larger than the one on the page.
+      if (pane.clientWidth < 600) zoom(2);
+    };
+  }
+
+  function buildPaperCard(paper, openFigure) {
     const card = document.createElement('article');
     card.className = 'news-paper-card';
 
-    const media = document.createElement('div');
+    const figure = paper.figure;
+    const media = document.createElement(figure ? 'a' : 'div');
     media.className = 'news-paper-media';
-    if (paper.cover) {
+    if (figure || paper.cover) {
       const img = document.createElement('img');
-      img.src = paper.cover;
-      img.alt = paper.coverAlt || (paper.projectName ? `${paper.projectName} cover` : 'Paper cover');
+      img.src = (figure && figure.src) || paper.cover;
+      img.alt = (figure && figure.alt) || paper.coverAlt || (paper.projectName ? `${paper.projectName} cover` : 'Paper cover');
+      if (figure) {
+        card.classList.add('has-figure');
+        img.width = figure.width;
+        img.height = figure.height;
+        media.href = img.src;
+        media.setAttribute('aria-label', 'Enlarge figure for ' + (paper.projectName || paper.title));
+        if (openFigure) {
+          media.setAttribute('aria-haspopup', 'dialog');
+          media.addEventListener('click', (event) => openFigure(event, paper, img));
+        }
+        const action = document.createElement('span');
+        action.className = 'figure-action';
+        action.innerHTML = '<i class="fa-solid fa-expand" aria-hidden="true"></i> Enlarge figure';
+        media.appendChild(action);
+      }
       img.loading = 'lazy';
       img.decoding = 'async';
       media.appendChild(img);
@@ -339,7 +439,7 @@
       icon.setAttribute('aria-hidden', 'true');
       media.appendChild(icon);
     }
-    card.appendChild(media);
+    if (!figure) card.appendChild(media);
 
     const content = document.createElement('div');
     content.className = 'news-paper-content';
@@ -401,6 +501,7 @@
     if (links.childNodes.length) content.appendChild(links);
 
     card.appendChild(content);
+    if (figure) card.appendChild(media);
     return card;
   }
 
@@ -468,7 +569,8 @@
         heading.className = 'news-papers-heading';
         heading.textContent = papers.length === 1 ? 'Paper' : 'Papers';
         list.appendChild(heading);
-        papers.forEach((paper) => list.appendChild(buildPaperCard(paper)));
+        const openFigure = papers.some((p) => p.figure) ? setupFigureViewer() : null;
+        papers.forEach((paper) => list.appendChild(buildPaperCard(paper, openFigure)));
       }
     }
   }
