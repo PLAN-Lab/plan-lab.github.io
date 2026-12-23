@@ -56,6 +56,45 @@
       "venueAbbr": "ICLR 2027"
     },
     {
+      "id": "2027-Deshmukh-volt",
+      "title": "VOLT: 3D Medical Foundation Model for Volumetric Latent Tokenization",
+      "projectName": "VOLT",
+      "authors": [
+        "Gayatri Deshmukh",
+        "Onkar Susladkar",
+        "Kiet A. Nguyen",
+        "Muntasir Wahed",
+        "Halil Ertugrul Aktas",
+        "Gorkem Durak",
+        "Ismini Lourentzou",
+        "Ulas Bagci"
+      ],
+      "jointFirstAuthors": [
+        "Gayatri Deshmukh",
+        "Onkar Susladkar"
+      ],
+      "correspondingAuthors": [
+        "Ismini Lourentzou",
+        "Ulas Bagci"
+      ],
+      "year": 2027,
+      "date": "2026-12-10",
+      "venue": "International Conference on Learning Representations",
+      "venueAbbr": "ICLR 2027",
+      "type": "paper",
+      "cover": "assets/images/news/iclr-2027-volt.webp?v=2",
+      "coverAlt": "VOLT encodes CT and MRI volumes for classification, segmentation, question answering, report generation, and synthesis.",
+      "doi": "10.48550/arXiv.2612.17316",
+      "links": {
+        "website": "https://bagcilab.com/volt/",
+        "paper": "https://arxiv.org/pdf/2612.17316",
+        "arxiv": "https://arxiv.org/abs/2612.17316",
+        "code": "",
+        "video": "",
+        "data": ""
+      }
+    },
+    {
       "id": "2027-Deshmukh-flowshift",
       "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models with FlowShift",
       "projectName": "FlowShift",
@@ -190,7 +229,8 @@
         "paper": "https://arxiv.org/pdf/2610.22362",
         "code": "",
         "video": "",
-        "data": ""
+        "data": "",
+        "arxiv": "https://arxiv.org/abs/2610.22362"
       },
       "venueAbbr": "ICLR 2027",
       "pinned": true,
@@ -381,7 +421,8 @@
         "paper": "https://arxiv.org/pdf/2609.36518",
         "code": "",
         "video": "",
-        "data": ""
+        "data": "",
+        "arxiv": "https://arxiv.org/abs/2609.36518"
       },
       "venueAbbr": "ICLR 2027",
       "jointFirstAuthors": [
@@ -1619,7 +1660,8 @@
         "paper": "https://arxiv.org/pdf/2606.20970",
         "code": "",
         "video": "",
-        "data": ""
+        "data": "",
+        "arxiv": "https://arxiv.org/abs/2606.20970"
       },
       "venueAbbr": "ICLR 2027"
     },
