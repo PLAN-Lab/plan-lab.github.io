@@ -462,7 +462,13 @@
       }
       await buildMemberMap();
 
-      const papers = paperEntries.map((entry) => resolvePaper(entry, pubById)).filter(Boolean);
+      const papers = paperEntries.map((entry) => {
+        const paper = resolvePaper(entry, pubById);
+        // Use the article thumbnail only here, keeping archive and publication covers intact.
+        const thumbnail = entry && entry.thumbnail;
+        if (!paper || !thumbnail || !thumbnail.src) return paper;
+        return { ...paper, cover: thumbnail.src, coverAlt: thumbnail.alt };
+      }).filter(Boolean);
       if (papers.length) {
         const heading = document.createElement('h2');
         heading.className = 'news-papers-heading';
