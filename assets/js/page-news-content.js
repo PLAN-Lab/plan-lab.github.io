@@ -328,7 +328,7 @@
     if (paper.cover) {
       const img = document.createElement('img');
       img.src = paper.cover;
-      img.alt = paper.projectName ? `${paper.projectName} cover` : 'Paper cover';
+      img.alt = paper.coverAlt || (paper.projectName ? `${paper.projectName} cover` : 'Paper cover');
       img.loading = 'lazy';
       img.decoding = 'async';
       media.appendChild(img);
