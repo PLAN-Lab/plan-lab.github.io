@@ -134,15 +134,41 @@
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
 
-    const members = await window.PLANContent.getTeam();
-    const member = window.PLANContent.findMember(members, id) || (!id ? members[0] : null);
-    if (!member) return;
-
-    if (id && id !== member.id && window.history && window.history.replaceState) {
-      params.set('id', member.id);
-      const canonicalUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
-      window.history.replaceState(null, '', canonicalUrl);
+    if (!id) {
+      window.location.replace('/#team');
+      return;
     }
+
+    const members = await window.PLANContent.getTeam();
+    const member = window.PLANContent.findMember(members, id);
+    if (!member) {
+      const robots = document.createElement('meta');
+      robots.name = 'robots';
+      robots.content = 'noindex';
+      document.head.appendChild(robots);
+      const heading = document.getElementById('profile-name');
+      if (heading) heading.textContent = 'Member not found';
+      const bio = document.getElementById('profile-bio');
+      if (bio) bio.innerHTML = '<a href="/#team">View the PLAN Lab team</a>';
+      return;
+    }
+
+    if (id !== member.id && window.history && window.history.replaceState) {
+      params.set('id', member.id);
+      const cleanUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+      window.history.replaceState(null, '', cleanUrl);
+    }
+
+    // Every resolved profile has its own preferred URL, including legacy aliases.
+    const profileUrl = new URL(window.PLANContent.memberProfileUrl(member), 'https://plan-lab.github.io/').href;
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = profileUrl;
+    document.head.appendChild(canonical);
+    const ogUrl = document.createElement('meta');
+    ogUrl.setAttribute('property', 'og:url');
+    ogUrl.content = profileUrl;
+    document.head.appendChild(ogUrl);
 
     const papersSection = document.getElementById('papers');
     const showPapersBtn =
@@ -168,6 +194,16 @@
     }
 
     document.title = (member.name ? `${member.name} | ` : '') + 'PLAN Lab';
+    const summary = String(member.bio || '').trim().replace(/\s+/g, ' ');
+    const description = summary.length > 165
+      ? summary.slice(0, 162).replace(/\s+\S*$/, '') + '…'
+      : summary;
+    if (description) {
+      document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
+        .forEach((tag) => { tag.content = description; });
+    }
+    document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')
+      .forEach((tag) => { tag.content = document.title; });
 
     const emailLink = document.getElementById('profile-email');
     const websiteLink = document.getElementById('profile-website');

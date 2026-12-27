@@ -104,7 +104,7 @@ This folder is a standalone static site. Team members, publications, and news ar
     },
 ```
 - Add profile picture under `assets/images/team/` as `firstname-lastname.jpg`
-- Link project-page authors with `/team/firstname-lastname`; `assets/js/project-pages.js` resolves it to the member profile.
+- Link project-page authors directly to `/member.html?id=firstname-lastname` using the permanent ID from the team data. Do not include a role prefix.
 - To change a member's status, update `group`, `role`, `title`, and `currently` as needed. Do not change `id` or project links.
 - Send a pull request
 
@@ -146,7 +146,13 @@ thumbnail is too big.
 
 ## Short links (plan-lab.github.io/<project>)
 
-Short links redirect through `404.html`. A slug map at the top of that file
-redirects known projects before the page paints. When adding a project,
-add its folder name to the `SLUGS` map in `404.html` (or leave it: unknown
-slugs are probed automatically with a short delay before redirecting).
+Use `/projects/<slug>/` as the preferred URL in new links. For a short URL
+printed in a paper or linked from another site, create `<slug>/index.html`
+using `prima/index.html` as a template. Update the title, canonical URL,
+instant refresh destination, and fallback link. The JavaScript fallback in
+`404.html` still serves other variants, but a crawler can stop at the 404
+before executing it.
+
+GitHub Pages generates `/sitemap.xml` from project index files and member IDs
+at build time. Keep the main page entries in `sitemap.xml` current when
+adding or retiring standalone pages. Leave old aliases out of the sitemap.

@@ -1,0 +1,23 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://plan-lab.github.io/</loc></url>
+  <url><loc>https://plan-lab.github.io/publications.html</loc></url>
+  <url><loc>https://plan-lab.github.io/news.html</loc></url>
+  <url><loc>https://plan-lab.github.io/cvpr2026.html</loc></url>
+  <url><loc>https://plan-lab.github.io/eccv2026.html</loc></url>
+  <url><loc>https://plan-lab.github.io/neurips2026.html</loc></url>
+  <url><loc>https://plan-lab.github.io/game.html</loc></url>
+  {% assign files = site.static_files | sort: "path" %}
+  {% for file in files %}
+    {% assign parts = file.path | split: "/" %}
+    {% if parts.size == 4 and parts[1] == "projects" and parts[2] != "template" and parts[3] == "index.html" %}
+  <url><loc>https://plan-lab.github.io/projects/{{ parts[2] | xml_escape }}/</loc></url>
+    {% endif %}
+  {% endfor %}
+  {% for person in site.data.team.members %}
+  <url><loc>https://plan-lab.github.io/member.html?id={{ person.id | xml_escape }}</loc></url>
+  {% endfor %}
+</urlset>
