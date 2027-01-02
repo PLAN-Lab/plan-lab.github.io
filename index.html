@@ -47,415 +47,154 @@
     <script src="assets/js/index.js?v=20261222-iclr" defer></script>
 
    <style>
-        /* Compact floating conference sign on the homepage hero */
+        /* Homepage conference banner. Keep the two project links visible together. */
         .conference-float-sign {
-            position: absolute;
-            top: clamp(92px, 10vh, 128px);
-            right: clamp(18px, 4vw, 72px);
+            position: relative;
+            flex: none;
+            order: -1;
             z-index: 1000;
-            width: min(292px, calc(100vw - 36px));
-            display: block;
-            text-decoration: none;
-            color: #ffffff;
+            width: 338px;
+            max-width: 100%;
+            color: #fff;
             pointer-events: auto;
+            line-height: 1.2;
+            text-align: center;
+            isolation: isolate;
         }
-
         .conference-float-sign::before {
             content: "";
             position: absolute;
-            inset: -12px;
-            border-radius: 28px;
-            background:
-                radial-gradient(circle at 70% 20%, rgba(157, 98, 255, 0.82), transparent 42%),
-                radial-gradient(circle at 18% 82%, rgba(0, 211, 255, 0.34), transparent 48%);
-            filter: blur(18px);
-            opacity: 0.82;
-            transform: rotate(1.2deg);
-            pointer-events: none;
+            inset: -8px;
             z-index: -1;
+            border-radius: 26px;
+            background: radial-gradient(ellipse at 70% 20%, #a367fdd9, transparent 68%),
+                        radial-gradient(ellipse at 16% 80%, #00d3ff75, transparent 62%);
+            filter: blur(18px);
+            pointer-events: none;
         }
-
         .conference-float-card {
             position: relative;
             overflow: hidden;
-            border-radius: 22px;
-            padding: 15px 16px 14px;
+            padding: 12px 14px 13px;
+            border-radius: 21px;
+            border: 1px solid #ffffff70;
             background:
-                radial-gradient(circle at 92% -18%, rgba(255, 255, 255, 0.50), transparent 30%),
-                radial-gradient(circle at 0% 100%, rgba(19, 41, 75, 0.60), transparent 45%),
-                linear-gradient(135deg, rgba(104, 67, 255, 0.98), rgba(168, 85, 247, 0.94) 48%, rgba(19, 41, 75, 0.82));
-            border: 1px solid rgba(255, 255, 255, 0.42);
-            box-shadow:
-                0 0 0 1px rgba(255, 255, 255, 0.10) inset,
-                0 16px 46px rgba(139, 92, 246, 0.42),
-                0 20px 58px rgba(0, 0, 0, 0.30);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+                linear-gradient(#ffffff09 1px, transparent 1px) 0 0 / 20px 20px,
+                linear-gradient(90deg, #ffffff09 1px, transparent 1px) 0 0 / 20px 20px,
+                radial-gradient(ellipse at 100% -22%, #f3c0ffbb, transparent 42%),
+                radial-gradient(ellipse at 2% 115%, #1c446dba, transparent 56%),
+                linear-gradient(137deg, #593cea, #863ddc 51%, #262d60f5);
+            box-shadow: 0 12px 44px #15112e66, 0 4px 28px #924dff55, inset 0 1px #ffffff2e;
             transform: rotate(1.2deg);
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
-
-        .conference-float-sign:hover::before,
-        .conference-float-sign:focus-visible::before {
-            opacity: 1;
-            filter: blur(22px);
-        }
-
-        .conference-float-sign:hover .conference-float-card,
-        .conference-float-sign:focus-visible .conference-float-card {
-            transform: translateY(-3px) rotate(0deg);
-            border-color: rgba(255, 255, 255, 0.58);
-            box-shadow:
-                0 0 0 1px rgba(255, 255, 255, 0.14) inset,
-                0 18px 58px rgba(168, 85, 247, 0.58),
-                0 25px 72px rgba(0, 0, 0, 0.34);
-        }
-
-        .conference-float-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            opacity: 0.20;
-            background-image:
-                linear-gradient(rgba(255,255,255,0.18) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px);
-            background-size: 20px 20px;
-            pointer-events: none;
-        }
-
-        .conference-float-card::after {
-            content: "";
-            position: absolute;
-            top: -45%;
-            left: -35%;
-            width: 48%;
-            height: 190%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
-            transform: rotate(25deg);
-            pointer-events: none;
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-            .conference-float-sign::before {
-                animation: conferenceGlowPulse 2.8s ease-in-out infinite;
-            }
-
-            .conference-float-card::after {
-                animation: conferenceSheen 4.6s ease-in-out infinite;
-            }
-        }
-
-        @keyframes conferenceGlowPulse {
-            0%, 100% { opacity: 0.58; transform: rotate(1.2deg) scale(0.98); }
-            50% { opacity: 0.98; transform: rotate(1.2deg) scale(1.04); }
-        }
-
-        @keyframes conferenceSheen {
-            0%, 52% { transform: translateX(0) rotate(25deg); opacity: 0; }
-            62% { opacity: 0.65; }
-            82%, 100% { transform: translateX(430%) rotate(25deg); opacity: 0; }
-        }
-
-        .conference-float-topline {
-            position: relative;
+        .conference-float-topline, .conference-float-kicker, .conference-float-count {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 8px;
         }
-
+        .conference-float-topline { justify-content: space-between; gap: 5px; }
         .conference-float-kicker {
-            display: inline-flex;
-            align-items: center;
             gap: 7px;
-            font-size: 0.72rem;
-            font-weight: 900;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.92);
-        }
-
-        .conference-float-count {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex: 0 0 auto;
-            padding: 6px 9px;
-            border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 900;
-            line-height: 1;
-            color: #24113f;
-            background: linear-gradient(135deg, #ffffff, #eadcff);
-            box-shadow: 0 8px 22px rgba(84, 43, 180, 0.28);
-        }
-
-        .conference-float-title {
-            position: relative;
-            margin: 0;
-            font-size: 1.14rem;
-            line-height: 1.08;
-            letter-spacing: -0.035em;
-            font-weight: 900;
-            color: #ffffff;
-        }
-
-        .conference-float-ticker {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            height: 18px;
-            margin-top: 8px;
-            padding: 0 7px;
-            border-radius: 999px;
-            overflow: hidden;
-            background: rgba(255,255,255,0.13);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: rgba(255,255,255,0.90);
-        }
-
-        .conference-ticker-label {
-            flex: 0 0 auto;
-            font-size: 0.60rem;
-            font-weight: 900;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.66);
-        }
-
-        .conference-paper-cycle {
-            position: relative;
-            flex: 1 1 auto;
-            height: 18px;
-            min-width: 0;
-            font-size: 0.75rem;
-            font-weight: 900;
-            line-height: 18px;
-            white-space: nowrap;
-        }
-
-        .conference-paper-cycle span {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transform: translateY(9px);
-            animation: conferencePaperTicker 15s infinite;
-        }
-
-        .conference-paper-cycle span:nth-child(1) { animation-delay: 0s; }
-        .conference-paper-cycle span:nth-child(2) { animation-delay: 3s; }
-        .conference-paper-cycle span:nth-child(3) { animation-delay: 6s; }
-        .conference-paper-cycle span:nth-child(4) { animation-delay: 9s; }
-        .conference-paper-cycle span:nth-child(5) { animation-delay: 12s; }
-
-        @keyframes conferencePaperTicker {
-            0%, 3% { opacity: 0; transform: translateY(9px); }
-            5%, 17% { opacity: 1; transform: translateY(0); }
-            20%, 100% { opacity: 0; transform: translateY(-9px); }
-        }
-
-        .conference-float-meta {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 10px;
-            font-size: 0.79rem;
-            line-height: 1.25;
-            color: rgba(255, 255, 255, 0.86);
-        }
-
-        .conference-float-cta {
-            flex: 0 0 auto;
-            color: #ffffff;
-            font-weight: 900;
-        }
-
-        .conference-float-hover-panel {
-            position: absolute;
-            top: calc(100% + 10px);
-            right: 0;
-            width: min(430px, calc(100vw - 36px));
-            padding: 11px;
-            border-radius: 18px;
-            background:
-                radial-gradient(circle at 88% 0%, rgba(168, 85, 247, 0.20), transparent 32%),
-                linear-gradient(135deg, rgba(19, 34, 91, 0.96), rgba(31, 26, 62, 0.94));
-            border: 1px solid rgba(255,255,255,0.24);
-            box-shadow: 0 18px 56px rgba(0,0,0,0.34), 0 0 34px rgba(168,85,247,0.22);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(-6px) scale(0.985);
-            transition: opacity 0.18s ease, transform 0.18s ease;
-        }
-
-        .conference-float-sign:hover .conference-float-hover-panel,
-        .conference-float-sign:focus-visible .conference-float-hover-panel {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0) scale(1);
-        }
-
-        .conference-hover-copy {
-            margin: 0 0 8px;
-            color: rgba(255,255,255,0.88);
-            font-size: 0.72rem;
-            line-height: 1.28;
+            font-size: .68rem;
             font-weight: 700;
+            letter-spacing: .075em;
+            text-transform: uppercase;
         }
-
-        .conference-hover-schedule {
-            display: grid;
-            gap: 5px;
+        .conference-float-kicker i { font-size: .76rem; }
+        .conference-float-count {
+            color: #321963;
+            background: linear-gradient(135deg, #fff, #eee1ff);
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: .7rem;
+            padding: 4px 9px;
         }
-
-        .conference-hover-row {
+        .conference-float-title {
+            color: #fff;
+            font-size: 1.42rem;
+            line-height: 1.14;
+            font-weight: 800;
+            letter-spacing: -.04em;
+            margin: 8px 0 10px;
+        }
+        .conference-projects {
             display: grid;
-            grid-template-columns: 94px 1fr auto;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
-            align-items: center;
-            min-height: 24px;
-            padding: 5px 7px;
-            border-radius: 11px;
-            background: rgba(255,255,255,0.075);
-            border: 1px solid rgba(255,255,255,0.08);
         }
-
-        .conference-hover-paper {
+        .conference-project {
+            background: #180c486b;
+            border: 1px solid #ffffff40;
+            border-radius: 12px;
+        }
+        .conference-project a {
+            display: block;
+            padding: 6px 2px;
             color: #fff;
-            font-size: 0.67rem;
-            font-weight: 900;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            text-decoration: none;
+            font-size: .76rem;
+            font-weight: 700;
+            border-radius: 10px;
         }
-
-        .conference-hover-time {
-            color: rgba(255,255,255,0.78);
-            font-size: 0.64rem;
-            line-height: 1.12;
-            white-space: nowrap;
+        .conference-project .conference-name {
+            font-size: .98rem;
+            font-weight: 800;
+            letter-spacing: -.02em;
+            padding: 8px 0 3px;
         }
-
-        .conference-hover-loc {
-            color: #271442;
-            font-size: 0.62rem;
-            font-weight: 900;
-            padding: 4px 6px;
-            border-radius: 999px;
-            background: linear-gradient(135deg, #ffffff, #eadcff);
-            white-space: nowrap;
-        }
-
-        .conference-hover-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: 8px;
-            color: rgba(255,255,255,0.62);
-            font-size: 0.60rem;
-            line-height: 1.2;
-        }
-
-        .conference-hover-open {
+        .conference-name span { color: #efe7ff; font-size: .84rem; }
+        .conference-project .conference-oral { color: #e1faff; padding: 4px 0 8px; }
+        .conference-project time {
+            display: block;
+            margin-top: 3px;
+            font-size: .72rem;
             color: #fff;
-            font-weight: 900;
-            white-space: nowrap;
+            font-weight: 500;
         }
-
-        @media (max-width: 1100px) {
-            .conference-float-sign {
-                top: 96px;
-                right: 18px;
-                width: 262px;
-            }
-
-            .conference-float-title {
-                font-size: 1.02rem;
-            }
-
-            .conference-float-meta {
-                font-size: 0.73rem;
-            }
-
-            .conference-float-hover-panel {
-                width: min(386px, calc(100vw - 36px));
-            }
-
-            .conference-hover-row {
-                grid-template-columns: 86px 1fr auto;
-            }
+        .conference-project .conference-poster {
+            border-top: 1px solid #ffffff42;
+            border-radius: 0 0 11px 11px;
+            background: #ffffff0f;
+            font-size: .72rem;
+            padding: 7px 0;
         }
-
-        @media (max-width: 760px) {
+        .conference-project a:is(:hover, :focus-visible) {
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            background: #180b45a8;
+        }
+        .conference-project a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+        .conference-room { margin-top: 10px; font-size: .75rem; font-weight: 500; }
+        .conference-room i { margin-right: 4px; font-size: .7rem; }
+        @media (prefers-reduced-motion: no-preference) {
+            .conference-float-card, .conference-project a { transition: transform .2s ease, background-color .2s ease; }
+            .conference-float-sign:is(:hover, :focus-within) .conference-float-card { transform: none; }
+        }
+        @media (min-width: 769px) {
+            /* Let the banner reserve its height, including when text is enlarged. */
+            .hero:has(.conference-float-sign) { padding-top: 102px; justify-content: flex-start; }
+            .hero:has(.conference-float-sign) h1 { margin-bottom: auto; }
             .conference-float-sign {
-                position: absolute;
-                top: 92px;
-                right: 12px;
-                left: auto;
-                width: 218px;
-            }
-
-            .conference-float-card {
-                padding: 12px 13px;
-                border-radius: 18px;
-                transform: none;
-            }
-
-            .conference-float-kicker {
-                font-size: 0.63rem;
-            }
-
-            .conference-float-count {
-                padding: 5px 7px;
-                font-size: 0.63rem;
-            }
-
-            .conference-float-title {
-                font-size: 0.90rem;
-            }
-
-            .conference-float-ticker {
-                height: 17px;
-                margin-top: 6px;
-            }
-
-            .conference-ticker-label {
-                display: none;
-            }
-
-            .conference-paper-cycle {
-                height: 17px;
-                font-size: 0.64rem;
-                line-height: 17px;
-            }
-
-            .conference-float-meta {
-                margin-top: 8px;
-                font-size: 0.66rem;
-            }
-
-            .conference-float-hover-panel {
-                display: none;
+                align-self: flex-end;
+                margin-right: clamp(0px, calc(4vw - 2rem), 40px);
+                margin-bottom: max(-82px, -5vw);
             }
         }
-
-        @media (max-width: 480px) {
-            .conference-float-sign {
-                top: 84px;
-                right: 10px;
-                width: 190px;
+        @media (max-width: 768px) {
+            .hero:has(.conference-float-sign) {
+                padding: 22px 1rem calc(134px + env(safe-area-inset-bottom, 0px));
+                gap: clamp(10px, 2vh, 20px);
             }
-
-            .conference-float-meta span:first-child {
-                display: inline;
-            }
+            .hero:has(.conference-float-sign) h1 { margin: 0; font-size: min(20vw, 9rem); }
+            .hero:has(.conference-float-sign) .scroll-hint { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+            .conference-float-card { transform: none; }
+            .conference-project .conference-name { padding: 9px 0 6px; }
+            .conference-project .conference-poster { padding: 10px 0; }
+        }
+        @media (max-width: 360px) {
+            .conference-float-card { padding: 10px; }
+            .conference-float-title { font-size: 1.22rem; }
+            .conference-float-kicker { letter-spacing: .04em; gap: 5px; }
+            .conference-project .conference-poster, .conference-project time { font-size: .67rem; }
         }
     </style>
 
@@ -567,42 +306,34 @@
         </h1>
         <p> The Perception and LANguage (PLAN) Lab develops multimodal generative models that perceive, generate, and reason across language, vision, video, and 3D worlds. 
 			Our research spans vision-language models, 2D/3D generative models, and reasoning-centered methods for grounding AI in visual, physical, and interactive environments.</p>
-        <a class="conference-float-sign" href="neurips2026.html" aria-label="Explore PLAN Lab at NeurIPS 2026: 5 papers, poster schedule, project links, and presentation times">
+        <aside class="conference-float-sign" aria-labelledby="wacv-title">
             <div class="conference-float-card">
                 <div class="conference-float-topline">
-                    <span class="conference-float-kicker"><i class="fa-solid fa-location-dot"></i> NeurIPS'26</span>
-                    <span class="conference-float-count">5 papers</span>
+                    <span class="conference-float-kicker"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Orlando, FL <span aria-hidden="true">·</span> Jan 4–8</span>
+                    <span class="conference-float-count">2 papers</span>
                 </div>
-                <h2 class="conference-float-title">PLAN Lab in Atlanta</h2>
-                <div class="conference-float-ticker" aria-label="Cycling through PLAN Lab NeurIPS 2026 paper names">
-                    <span class="conference-ticker-label"></span>
-                    <span class="conference-paper-cycle">
-                        <span>Cognitive Supersensing</span>
-                        <span>Tiny but Trusted</span>
-                        <span>RAVEL</span>
-                        <span>ELSA3D</span>
-                        <span>SILSA</span>
-                    </span>
+                <h2 class="conference-float-title" id="wacv-title">PLAN Lab at WACV 2027</h2>
+                <div class="conference-projects">
+                    <div class="conference-project">
+                        <a class="conference-name" href="/projects/FlowShift/">FlowShift <span aria-hidden="true">↗</span></a>
+                        <a class="conference-oral" href="https://wacv.thecvf.com/virtual/2027/oral/3041" aria-label="FlowShift, Oral Session 1A, January 6 at 10:48 AM Eastern">
+                            Oral Session 1A
+                            <time datetime="2027-01-06T10:48:00-05:00">Jan 6 · 10:48 AM ET</time>
+                        </a>
+                        <a class="conference-poster" href="https://wacv.thecvf.com/virtual/2027/poster/2336" aria-label="FlowShift Poster #2336">Poster #2336</a>
+                    </div>
+                    <div class="conference-project">
+                        <a class="conference-name" href="/projects/prima/">PRIMA <span aria-hidden="true">↗</span></a>
+                        <a class="conference-oral" href="https://wacv.thecvf.com/virtual/2027/oral/4096" aria-label="PRIMA, Oral Session 4A, January 7 at 2:03 PM Eastern">
+                            Oral Session 4A
+                            <time datetime="2027-01-07T14:03:00-05:00">Jan 7 · 2:03 PM ET</time>
+                        </a>
+                        <a class="conference-poster" href="https://wacv.thecvf.com/virtual/2027/poster/2312" aria-label="PRIMA Poster #2312">Poster #2312</a>
+                    </div>
                 </div>
-                <div class="conference-float-meta">
-                    <span>Explore our papers</span>
-                    <span class="conference-float-cta">Click for full page →</span>
-                </div>
+                <div class="conference-room"><i class="fa-solid fa-microphone" aria-hidden="true"></i> Grand Ballroom · Salon IV–V</div>
             </div>
-            <div class="conference-float-hover-panel" aria-hidden="true">
-                <div class="conference-hover-schedule" aria-label="Compact PLAN Lab NeurIPS 2026 poster schedule">
-                    <div class="conference-hover-row"><span class="conference-hover-paper">Supersensing</span><span class="conference-hover-time">Wed Dec 9 · 10:00–13:00</span><span class="conference-hover-loc">Hall C1 · #A808</span></div>
-                    <div class="conference-hover-row"><span class="conference-hover-paper">Tiny but Trusted</span><span class="conference-hover-time">Wed Dec 9 · 10:00–13:00</span><span class="conference-hover-loc">Hall C1 · #A811</span></div>
-                    <div class="conference-hover-row"><span class="conference-hover-paper">RAVEL</span><span class="conference-hover-time">Thu Dec 10 · 10:00–13:00</span><span class="conference-hover-loc">Hall C1 · #A819</span></div>
-                    <div class="conference-hover-row"><span class="conference-hover-paper">ELSA3D</span><span class="conference-hover-time">Fri Dec 11 · 10:00–13:00</span><span class="conference-hover-loc">Hall C1 · #A827</span></div>
-                    <div class="conference-hover-row"><span class="conference-hover-paper">SILSA</span><span class="conference-hover-time">Fri Dec 11 · 16:30–19:30</span><span class="conference-hover-loc">Hall C1 · #A716</span></div>
-                </div>
-                <div class="conference-hover-footer">
-                    <span>Atlanta local time (EST)</span>
-                    <span class="conference-hover-open">Open full page →</span>
-                </div>
-            </div>
-        </a>
+        </aside>
 
         <div class="scroll-hint">
             <span class="hint-text">Scroll to Explore</span>
